@@ -7,6 +7,7 @@ import httpx
 
 TWOGIS_PLACES_URL = "https://twogis-proxy.zherdevdenis25.workers.dev/3.0/items"
 TWOGIS_ROUTE_URL = "https://routing.api.2gis.com/routing/7.0.0/global"
+TWOGIS_MATRIX_URL = "https://routing.api.2gis.com/get_dist_matrix"
 WALK_KMH = 5
 
 
@@ -29,7 +30,12 @@ def _same_place(left: str, right: str) -> bool:
     return bool(first and second and (first in second or second in first))
 
 
-async def locate_restaurant(name: str, latitude: float, longitude: float) -> Dict[str, Any]:
+async def locate_restaurant(
+    name: str,
+    latitude: float,
+    longitude: float,
+    client: Optional[httpx.AsyncClient] = None,
+) -> Dict[str, Any]:
     key = _key()
     if not name:
         return {"warning": "place_not_found"}
@@ -47,15 +53,20 @@ async def locate_restaurant(name: str, latitude: float, longitude: float) -> Dic
         "sort": "distance",
     }
 
+    owns_client = client is None
+    if owns_client:
+        client = httpx.AsyncClient()
     try:
-        async with httpx.AsyncClient() as client:
-            response = await client.get(TWOGIS_PLACES_URL, params=params, timeout=8.0)
-            data = response.json()
-            if data.get("meta", {}).get("code") != 200:
-                return {"warning": "location_failed"}
+        response = await client.get(TWOGIS_PLACES_URL, params=params, timeout=8.0)
+        data = response.json()
+        if data.get("meta", {}).get("code") != 200:
+            return {"warning": "location_failed"}
     except Exception as error:
         print(f"Ошибка 2GIS: {error}")
         return {"warning": "location_failed"}
+    finally:
+        if owns_client:
+            await client.aclose()
 
     items = (data.get("result") or {}).get("items") or []
     chosen = next((item for item in items if _same_place(name, item.get("name", ""))), None)
@@ -92,6 +103,46 @@ def _osrm_meters(data: Dict[str, Any]) -> Optional[float]:
     if data.get("code") != "Ok" or not data.get("routes"):
         return None
     return float(data["routes"][0]["distance"])
+
+
+async def walk_matrix(
+    start_lat: float,
+    start_lon: float,
+    targets: list,
+) -> list:
+    """Один запрос матрицы на пачку целей вместо отдельного маршрута на каждую."""
+    summaries = [None] * len(targets)
+    key = _key()
+    if not key or not targets:
+        return summaries
+    async with httpx.AsyncClient() as client:
+        for offset in range(0, len(targets), 25):
+            chunk = targets[offset:offset + 25]
+            points = [{"lat": start_lat, "lon": start_lon}]
+            points.extend({"lat": lat, "lon": lon} for lat, lon in chunk)
+            try:
+                response = await client.post(
+                    TWOGIS_MATRIX_URL,
+                    params={"key": key, "version": "2.0"},
+                    json={
+                        "points": points,
+                        "sources": [0],
+                        "targets": list(range(1, len(chunk) + 1)),
+                        "transport": "walking",
+                    },
+                    timeout=20.0,
+                )
+                routes = response.json().get("routes") or []
+            except Exception as error:
+                print(f"Ошибка матрицы 2ГИС: {error}")
+                continue
+            for route in routes:
+                if route.get("status") != "OK" or route.get("distance") is None:
+                    continue
+                index = int(route.get("target_id") or 0) - 1
+                if 0 <= index < len(chunk):
+                    summaries[offset + index] = _walk_summary(float(route["distance"]))
+    return summaries
 
 
 async def route_between(

@@ -131,19 +131,15 @@ def session_body():
     }
 
 
-def eligible_restaurants():
+def eligible_restaurants(payload):
+    by_name = {}
+    for row in payload.get("places") or []:
+        by_name[str(row.get("name") or "").lower()] = row
     dishes = serve.dish_records()
-    times = serve.run_async(
-        serve.travel_by_restaurant(
-            {dish["restaurant"] for dish in dishes},
-            PROBE_LAT,
-            PROBE_LON,
-        )
-    )
     for dish in dishes:
-        info = times.get(dish["restaurant"].lower(), {})
-        dish["travel_min"] = info.get("travel_min")
-        dish["place_found"] = bool(info.get("place_found"))
+        info = by_name.get(dish["restaurant"].lower(), {})
+        dish["travel_min"] = info.get("travelMin")
+        dish["place_found"] = bool(info.get("placeFound"))
     eligible = serve.eligible_dishes(dishes, PROBE_BUDGETS, PROBE_HUNGER)
     by_name = {}
     for dish in eligible:
@@ -218,7 +214,7 @@ def collect():
     quality = None
     warnings = payload.get("warnings") or []
     if ok:
-        quality = ranking_metrics(returned_restaurants(payload), eligible_restaurants())
+        quality = ranking_metrics(returned_restaurants(payload), eligible_restaurants(payload))
     report = {
         "uptime": availability["uptime"],
         "up": availability["up"],

@@ -10,6 +10,8 @@ from agents.preference import build_profile
 from agents.ranking import rank_dishes
 import asyncio
 
+import httpx
+
 _LOOP = asyncio.new_event_loop()
 
 
@@ -215,10 +217,11 @@ class Handler(BaseHTTPRequestHandler):
             return
         from_database = True
         warnings = []
+        places = []
         args = {"lat": 55.7905, "lon": 37.5315}
         try:
             args = pipeline_args(session)
-            offers, from_database, warnings = run_async(local_recommend(session, args))
+            offers, from_database, warnings, places = run_async(local_recommend(session, args))
         except Exception as error:
             print("recommend failed:", error)
             offers = []
@@ -241,6 +244,7 @@ class Handler(BaseHTTPRequestHandler):
             "offers": offers,
             "fromDatabase": from_database,
             "warnings": warnings,
+            "places": places,
         })
 
     def respond(self, payload, status=200):
@@ -273,58 +277,20 @@ async def locate_place(name, latitude, longitude):
 
 
 async def with_travel(offers, latitude, longitude):
-    agent = location_agent()
-    gate = asyncio.Semaphore(4)
-
-    async def locate(card):
-        async with gate:
-            try:
-                found = await asyncio.wait_for(
-                    agent.locate_restaurant(card.get("name") or "", latitude, longitude),
-                    8,
-                )
-            except Exception:
-                found = {}
-            point_lat = found.get("lat") if isinstance(found, dict) else None
-            point_lon = found.get("lon") if isinstance(found, dict) else None
-            card["_missing"] = isinstance(found, dict) and found.get("warning") == "place_not_found"
-            if point_lat is None or point_lon is None:
-                card["_meters"] = None
-                card["_point"] = None
-                return
-            meters = int(round(agent.haversine_km(latitude, longitude, point_lat, point_lon) * 1000))
-            card["_meters"] = meters
-            card["_point"] = (point_lat, point_lon)
-
-    await asyncio.gather(*(locate(card) for card in offers))
-
-    async def route(card):
-        meters = card.get("_meters")
-        point = card.get("_point")
-        missing = card.pop("_missing", False)
-        card.pop("_point", None)
-        card.pop("_meters", None)
-        if meters is None or point is None:
-            card["travelTime"] = "-1 min" if missing else "0 min"
-            return
-        card["distanceMeters"] = meters
-        async with gate:
-            try:
-                path = await asyncio.wait_for(
-                    agent.route_between(latitude, longitude, point[0], point[1]),
-                    8,
-                )
-            except Exception:
-                path = None
-        if not path or path.get("duration_min") is None:
+    times = await travel_by_restaurant(
+        {card.get("name") or "" for card in offers},
+        latitude,
+        longitude,
+    )
+    for card in offers:
+        info = times.get(str(card.get("name") or "").lower(), {})
+        travel = info.get("travel_min")
+        if info.get("distance_m") is not None:
+            card["distanceMeters"] = info["distance_m"]
+        if travel is None:
             card["travelTime"] = "0 min"
-            return
-        if path.get("distance_km") is not None:
-            card["distanceMeters"] = int(round(path["distance_km"] * 1000))
-        minutes = max(1, int(round(path["duration_min"])))
-        card["travelTime"] = f"{minutes} min"
-
-    await asyncio.gather(*(route(card) for card in offers))
+        else:
+            card["travelTime"] = f"{int(travel)} min"
 
     def order(card):
         label = str(card.get("travelTime") or "")
@@ -411,16 +377,51 @@ def repair_ranked(ranked, known):
     return repaired
 
 
+_TRAVEL_CACHE = {}
+
+
+def _travel_key(name, latitude, longitude):
+    return (str(name).strip().lower(), round(float(latitude), 4), round(float(longitude), 4))
+
+
+def _remember_travel(name, latitude, longitude, info):
+    if info.get("travel_min") is None and info.get("place_found"):
+        return
+    stored = {key: value for key, value in info.items() if key != "point"}
+    _TRAVEL_CACHE[_travel_key(name, latitude, longitude)] = stored
+
+
+def place_rows(times):
+    rows = []
+    for info in times.values():
+        rows.append({
+            "name": info.get("name") or "",
+            "travelMin": info.get("travel_min"),
+            "placeFound": bool(info.get("place_found")),
+            "distanceMeters": info.get("distance_m"),
+        })
+    return rows
+
+
 async def travel_by_restaurant(names, latitude, longitude):
     agent = location_agent()
-    gate = asyncio.Semaphore(4)
+    gate = asyncio.Semaphore(8)
     found_points = {}
+    pending = []
+    for name in names:
+        if not name:
+            continue
+        cached = _TRAVEL_CACHE.get(_travel_key(name, latitude, longitude))
+        if cached is not None:
+            found_points[name.lower()] = dict(cached)
+        else:
+            pending.append(name)
 
-    async def locate(name):
+    async def locate(name, client):
         async with gate:
             try:
                 found = await asyncio.wait_for(
-                    agent.locate_restaurant(name, latitude, longitude),
+                    agent.locate_restaurant(name, latitude, longitude, client),
                     8,
                 )
             except Exception:
@@ -428,42 +429,45 @@ async def travel_by_restaurant(names, latitude, longitude):
         point_lat = found.get("lat") if isinstance(found, dict) else None
         point_lon = found.get("lon") if isinstance(found, dict) else None
         missing = isinstance(found, dict) and found.get("warning") == "place_not_found"
-        if point_lat is None or point_lon is None:
-            found_points[name.lower()] = {"place_found": not missing, "missing": missing}
-            return
-        found_points[name.lower()] = {
-            "place_found": True,
-            "missing": False,
-            "point": (point_lat, point_lon),
-            "distance_m": int(round(agent.haversine_km(latitude, longitude, point_lat, point_lon) * 1000)),
+        info = {
+            "name": name,
+            "place_found": point_lat is not None and point_lon is not None,
+            "missing": missing,
         }
+        if info["place_found"]:
+            info["point"] = (point_lat, point_lon)
+            info["distance_m"] = int(round(
+                agent.haversine_km(latitude, longitude, point_lat, point_lon) * 1000
+            ))
+        return info
 
-    await asyncio.gather(*(locate(name) for name in names))
+    routed = []
+    async with httpx.AsyncClient() as client:
+        located = await asyncio.gather(*(locate(name, client) for name in pending))
+    for info in located:
+        if info.get("point"):
+            routed.append(info)
+            continue
+        info["travel_min"] = -1 if info.get("missing") else None
+        info.pop("point", None)
+        found_points[info["name"].lower()] = info
+        _remember_travel(info["name"], latitude, longitude, info)
 
-    async def route(name, info):
-        point = info.get("point")
-        if not point:
-            info["travel_min"] = -1 if info.get("missing") else None
-            return
-        async with gate:
-            try:
-                path = await asyncio.wait_for(
-                    agent.route_between(latitude, longitude, point[0], point[1]),
-                    8,
-                )
-            except Exception:
-                path = None
-        if not path or path.get("duration_min") is None:
-            info["travel_min"] = None
-            return
-        if path.get("distance_km") is not None:
-            info["distance_m"] = int(round(path["distance_km"] * 1000))
-        info["travel_min"] = max(1, int(round(path["duration_min"])))
-
-    await asyncio.gather(*(
-        route(name, info)
-        for name, info in list(found_points.items())
-    ))
+    if routed:
+        paths = await agent.walk_matrix(
+            latitude,
+            longitude,
+            [info["point"] for info in routed],
+        )
+        for info, path in zip(routed, paths):
+            info.pop("point", None)
+            if path and path.get("duration_min") is not None:
+                info["distance_m"] = int(round(path["distance_km"] * 1000))
+                info["travel_min"] = max(1, int(round(path["duration_min"])))
+            else:
+                info["travel_min"] = None
+            found_points[info["name"].lower()] = info
+            _remember_travel(info["name"], latitude, longitude, info)
     return found_points
 
 
@@ -520,7 +524,7 @@ def order_offers(ranked, eligible):
 async def local_recommend(session, args):
     dishes = dish_records()
     if not dishes:
-        return [], True, ["no_menu"]
+        return [], True, ["no_menu"], []
     hidden = marked_keys(args["hidden"])
     liked = marked_keys(args["liked"])
     history = marked_keys(args["history"])
@@ -544,7 +548,7 @@ async def local_recommend(session, args):
     hunger = hunger_target(session, args["hunger"])
     eligible = eligible_dishes(visible, args["budgets"], hunger)
     if not eligible:
-        return [], True, ["nothing_nearby"]
+        return [], True, ["nothing_nearby"], place_rows(times)
     ranked = []
     warnings = []
     try:
@@ -565,11 +569,12 @@ async def local_recommend(session, args):
         print("agents skipped:", error)
         warnings.append("model_failed")
     offers = order_offers(ranked, eligible)
+    rows = place_rows(times)
     if offers:
-        return offers, bool(warnings), warnings
+        return offers, bool(warnings), warnings, rows
     if not warnings:
         warnings.append("model_empty")
-    return [], True, warnings
+    return [], True, warnings, rows
 
 
 def sections(restaurant, dish):
