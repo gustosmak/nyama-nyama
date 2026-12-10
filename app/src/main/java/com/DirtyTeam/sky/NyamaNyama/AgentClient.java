@@ -207,7 +207,10 @@ final class AgentClient {
                     List<String> names = new ArrayList<>();
                     for (int k = 0; k < parts.length(); k++) {
                         JSONObject part = parts.optJSONObject(k);
-                        if (part != null) names.add(part.optString("name"));
+                        if (part != null) {
+                            names.add(part.optString("name"));
+                            MenuDb.remember(offer.name, part.optString("name"), item.optLong("restaurant_id"), part.optLong("dish_id"));
+                        }
                     }
                     String title = "Сет · " + android.text.TextUtils.join(" + ", names);
                     offer.dishes.add(new Dish(title, "", set.optInt("satiety", -1),
@@ -221,6 +224,7 @@ final class AgentClient {
                     if (dish == null) {
                         continue;
                     }
+                    MenuDb.remember(offer.name, dish.optString("name"), item.optLong("restaurant_id"), dish.optLong("dish_id"));
                     offer.dishes.add(new Dish(
                             dish.optString("name"),
                             dish.optString("description", ""),

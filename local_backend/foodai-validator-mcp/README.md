@@ -1,6 +1,3 @@
-# FoodAI Validator MCP Server
+# FoodAI Validator MCP
 
-Этот MCP-сервер предоставляет инструмент `validate_recommendation` для проверки безопасности блюд и защиты от Prompt Injection.
-
-## Инструменты
-- `validate_recommendation(name, price, user_budget)` — проверяет блюдо на соответствие бюджету и наличие вредоносных паттернов.
+`validate_recommendation(set, user_budget)` перепроверяет состав, идентификатор, действующие цены и лимит в копейках по серверной БД. Записи с истёкшим сроком проверки исключаются. Для общей БД задайте тот же `DATABASE_URL`, что у FastAPI.
