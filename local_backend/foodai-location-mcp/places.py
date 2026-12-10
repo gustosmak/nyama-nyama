@@ -5,7 +5,7 @@ from typing import Any, Dict, Optional
 
 import httpx
 
-TWOGIS_PLACES_URL = "https://twogis-proxy.zherdevdenis25.workers.dev/3.0/items"
+TWOGIS_PLACES_URL = "https://catalog.api.2gis.com/3.0/items"
 TWOGIS_ROUTE_URL = "https://routing.api.2gis.com/routing/7.0.0/global"
 TWOGIS_MATRIX_URL = "https://routing.api.2gis.com/get_dist_matrix"
 WALK_KMH = 5

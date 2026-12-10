@@ -1,604 +1,109 @@
-import importlib.util
-import json
-import sqlite3
-import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
-from urllib.parse import parse_qs, urlparse
-
-from agents.preference import build_profile
-from agents.ranking import rank_dishes
 import asyncio
-
+from contextlib import asynccontextmanager
+from decimal import Decimal
+import logging
+from typing import Annotated
 import httpx
+import sqlalchemy as sa
+import uvicorn
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+from agents.orchestrator import Pipeline
+from agents.matching import distance_m, normalized
+from database.store import open_engine,migrate,get_menu_batch
+from database.schema_v1 import restaurants
 
-_LOOP = asyncio.new_event_loop()
+class Coordinates(BaseModel):
+    latitude: float = Field(ge=-90,le=90)
+    longitude: float = Field(ge=-180,le=180)
 
+class Category(BaseModel):
+    amount: Decimal = Field(gt=0,le=20_000_000,decimal_places=2,allow_inf_nan=False)
 
-def _run_loop():
-    asyncio.set_event_loop(_LOOP)
-    _LOOP.run_forever()
+class Request(BaseModel):
+    coordinates: Coordinates | None = None
+    categories: list[Category] = Field(default_factory=list,max_length=12)
+    frames: list[Category] = Field(default_factory=list,max_length=12)
+    hunger: int | str = 50
+    phrase: str = ""
+    user_id: int | str | None = None
+    comment: str = Field("",max_length=2000)
+    liked: list[dict | str | int] = Field(default_factory=list,max_length=300)
+    hidden: list[dict | str | int] = Field(default_factory=list,max_length=300)
+    history: list[dict | str | int] = Field(default_factory=list,max_length=300)
+    avoid: list[str] = Field(default_factory=list,max_length=100)
+    prefer: list[str] = Field(default_factory=list,max_length=100)
+    vegetarian: bool = False
+    no_spicy: bool = False
+    satiety_bias: str = "any"
 
-
-threading.Thread(target=_run_loop, daemon=True).start()
-
-
-def run_async(coro):
-    return asyncio.run_coroutine_threadsafe(coro, _LOOP).result()
-
-
-DATABASES = Path(__file__).resolve().parent / "databases"
-MENU_DB = DATABASES / "foodai_menu.db"
-HOST = "0.0.0.0"
-PORT = 8765
-
-
-def ensure_generated_column(connection):
-    columns = [row[1] for row in connection.execute("PRAGMA table_info(dishes)")]
-    if "generated" not in columns:
-        try:
-            connection.execute(
-                "ALTER TABLE dishes ADD COLUMN generated INTEGER NOT NULL DEFAULT 0"
-            )
-        except sqlite3.OperationalError:
-            return
-        connection.execute(
-            """
-            UPDATE dishes
-            SET generated = 1
-            WHERE lower(COALESCE(section, '')) LIKE '%сгенер%'
-            """
-        )
-        connection.commit()
-
-
-def menu_rows():
-    if not MENU_DB.is_file():
-        return []
-    connection = sqlite3.connect(MENU_DB)
-    try:
-        ensure_generated_column(connection)
-        cursor = connection.execute(
-            """
-            SELECT restaurants.name, dishes.name, dishes.description, dishes.satiety,
-                   dishes.price, dishes.calories, COALESCE(sections.name, dishes.section, ''),
-                   COALESCE(dishes.generated, 0)
-            FROM dishes
-            JOIN restaurants ON restaurants.id = dishes.restaurant_id
-            LEFT JOIN sections ON sections.id = dishes.section_id
-            ORDER BY restaurants.name, dishes.id
-            """
-        )
-        return cursor.fetchall()
-    finally:
-        connection.close()
-
-
-def offers_from_rows(rows):
-    offers = []
-    current = None
-    for restaurant, name, description, satiety, price, calories, _section, generated in rows:
-        if current is None or current["name"] != restaurant:
-            current = {"name": restaurant, "travelTime": "", "dishes": []}
-            offers.append(current)
-        current["dishes"].append(dish_payload(
-            name,
-            description or "",
-            satiety,
-            price,
-            calories,
-            bool(generated),
-        ))
-    return offers
-
-
-def dish_payload(name, satiety, level, price, calories, generated=False):
-    calorie_text = calories if isinstance(calories, str) else f"{calories} ккал"
-    return {
-        "name": name,
-        "satiety": satiety or "",
-        "satietyLevel": int(level or 0),
-        "price": int(round(float(price or 0))),
-        "calories": calorie_text,
-        "generated": bool(generated),
-    }
-
-
-def ranked_offers(budget_recs, budgets):
-    grouped = []
-    by_name = {}
-    seen = set()
-    lists = []
-    for budget in budgets:
-        lists.append(budget_recs.get(budget) or budget_recs.get(str(budget)) or [])
-    if not any(lists):
-        lists = list(budget_recs.values())
-    for dishes in lists:
-        for dish in dishes or []:
-            if not isinstance(dish, dict):
+def cards(result):
+    offers,seen = {},set()
+    for candidates in result["sets_by_budget"].values():
+        for candidate in candidates:
+            sid,rid = candidate["set_id"],candidate["restaurant_id"]
+            if sid in seen:
                 continue
-            restaurant = str(dish.get("restaurant") or "")
-            name = str(dish.get("dish") or dish.get("name") or "")
-            if not restaurant or not name:
-                continue
-            key = (restaurant.lower(), name.lower())
-            if key in seen:
-                continue
-            seen.add(key)
-            card = by_name.get(restaurant)
-            if card is None:
-                card = {"name": restaurant, "travelTime": "", "dishes": []}
-                by_name[restaurant] = card
-                grouped.append(card)
-            reason = dish.get("reason") or dish.get("description") or ""
-            card["dishes"].append(dish_payload(
-                name,
-                reason,
-                dish.get("satiety") or 0,
-                dish.get("price") or 0,
-                dish.get("calories") or 0,
-                dish.get("generated"),
-            ))
-            if not card.get("travelTime") and dish.get("travel_min") is not None:
-                card["travelTime"] = f"{int(dish['travel_min'])} min"
-                if dish.get("distance_m") is not None:
-                    card["distanceMeters"] = int(dish["distance_m"])
-    return grouped
+            seen.add(sid)
+            place = result["matches"][rid]
+            card = offers.setdefault(rid,dict(restaurant_id=rid,name=candidate["restaurant_name"],travelTime="",
+                distanceMeters=place.get("distance_m"),sets=[]))
+            card["sets"].append(candidate)
+    return list(offers.values())
 
+def make_app(engine=None,find=None,model=None):
+    engine = engine or open_engine()
+    @asynccontextmanager
+    async def lifespan(app):
+        await asyncio.to_thread(migrate,engine)
+        async with httpx.AsyncClient(timeout=httpx.Timeout(2.2,connect=.8),trust_env=False) as client:
+            app.state.pipeline = Pipeline(engine,client,find,model)
+            yield
+        engine.dispose()
+    app = FastAPI(title="Няма-Няма",lifespan=lifespan)
 
-def pipeline_args(session):
-    coordinates = session.get("coordinates")
-    if not isinstance(coordinates, dict):
-        coordinates = {}
-    categories = session.get("categories") or session.get("frames") or []
-    budgets = []
-    for item in categories:
-        if isinstance(item, dict) and item.get("amount"):
-            budgets.append(float(item["amount"]))
-    if not budgets:
-        budgets = [300.0, 500.0, 1000.0]
-    hunger = session.get("phrase") or session.get("hunger") or "средний"
-    return {
-        "lat": float(coordinates.get("latitude") or 55.7905),
-        "lon": float(coordinates.get("longitude") or 37.5315),
-        "budgets": budgets,
-        "hunger": str(hunger),
-        "user_id": int(session.get("user_id") or 1),
-        "comment": session.get("comment") or "",
-        "liked": session.get("liked") or [],
-        "history": session.get("history") or [],
-        "hidden": session.get("hidden") or [],
-    }
+    @app.post("/recommend")
+    async def recommend(request:Request):
+        if request.coordinates is None:
+            return dict(offers=[],sets_by_budget={},warnings=["coordinates_required"],places=[],degraded=False,fromDatabase=True)
+        req = request.model_dump(exclude={"coordinates","categories","frames"})
+        req.update(lat=request.coordinates.latitude,lon=request.coordinates.longitude,
+                   budgets=list(dict.fromkeys(int(c.amount*100) for c in request.categories or request.frames)) or [30000,50000,100000])
+        result = await app.state.pipeline.run(req)
+        result["offers"] = cards(result)
+        result.pop("matches")
+        return dict(result,fromDatabase=True)
 
+    @app.get("/menu")
+    def menu():
+        menus = get_menu_batch(engine)
+        return {"offers":[dict(restaurant_id=rid,name=m["restaurant"]["name"],dishes=m["dishes"]) for rid,m in menus.items()]}
 
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        parsed = urlparse(self.path)
-        if parsed.path == "/menu":
-            self.respond({"offers": offers_from_rows(menu_rows())})
-            return
-        if parsed.path == "/locate":
-            query = parse_qs(parsed.query)
-            name = (query.get("restaurant") or [""])[0]
+    @app.get("/sections")
+    def section(restaurant:str,dish:str):
+        with engine.connect() as conn:
+            ids = conn.scalars(sa.select(restaurants.c.id).where(restaurants.c.normalized_name==normalized(restaurant))).all()
+        return {"sections":sorted({d["section"] for m in get_menu_batch(engine,ids).values() for d in m["dishes"]
+                                    if d["name"].casefold()==dish.casefold()})}
+
+    @app.get("/locate")
+    async def locate(restaurant:str,latitude:float,longitude:float):
+        from agents import location
+        key = f"{latitude:.5f},{longitude:.5f}"
+        places = await asyncio.to_thread(location.cached,engine,key)
+        if places is None:
             try:
-                lat = float((query.get("latitude") or ["55.7905"])[0])
-                lon = float((query.get("longitude") or ["37.5315"])[0])
-            except ValueError:
-                lat, lon = 55.7905, 37.5315
-            found = {}
-            try:
-                found = run_async(locate_place(name, lat, lon))
-            except Exception as error:
-                print("locate failed:", error)
-                found = {"warning": "location_failed"}
-            payload = {"lat": found.get("lat"), "lon": found.get("lon")}
-            if found.get("warning"):
-                payload["warning"] = found["warning"]
-            self.respond(payload)
-            return
-        if parsed.path == "/sections":
-            query = parse_qs(parsed.query)
-            restaurant = (query.get("restaurant") or [""])[0]
-            dish = (query.get("dish") or [""])[0]
-            self.respond({"sections": sections(restaurant, dish)})
-            return
-        self.respond({"error": "not found"}, 404)
-
-    def do_POST(self):
-        if urlparse(self.path).path != "/recommend":
-            self.respond({"error": "not found"}, 404)
-            return
-        length = int(self.headers.get("Content-Length") or 0)
-        raw = self.rfile.read(length).decode("utf-8")
-        try:
-            session = json.loads(raw or "{}")
-        except json.JSONDecodeError:
-            self.respond({"error": "bad json"}, 400)
-            return
-        from_database = True
-        warnings = []
-        places = []
-        args = {"lat": 55.7905, "lon": 37.5315}
-        try:
-            args = pipeline_args(session)
-            offers, from_database, warnings, places = run_async(local_recommend(session, args))
-        except Exception as error:
-            print("recommend failed:", error)
-            offers = []
-            warnings = ["model_failed"]
-        if not offers and "nothing_nearby" not in warnings:
-            offers = offers_from_rows(menu_rows())
-            from_database = True
-            if not offers:
-                warnings = ["no_menu"]
-            elif not warnings:
-                warnings = ["model_empty"]
-        try:
-            if any(not str(card.get("travelTime") or "").strip() for card in offers):
-                offers = run_async(with_travel(offers, args["lat"], args["lon"]))
-        except Exception as error:
-            print("travel failed:", error)
-            for card in offers:
-                card["travelTime"] = card.get("travelTime") or "0 min"
-        self.respond({
-            "offers": offers,
-            "fromDatabase": from_database,
-            "warnings": warnings,
-            "places": places,
-        })
-
-    def respond(self, payload, status=200):
-        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-
-    def log_message(self, fmt, *args):
-        print(fmt % args)
-
-
-def location_agent():
-    from dotenv import load_dotenv
-
-    load_dotenv(Path(__file__).resolve().parent / ".env")
-    path = Path(__file__).resolve().parent / "foodai-location-mcp" / "places.py"
-    spec = importlib.util.spec_from_file_location("location_agent", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-async def locate_place(name, latitude, longitude):
-    agent = location_agent()
-    found = await agent.locate_restaurant(name, latitude, longitude)
-    return found if isinstance(found, dict) else {}
-
-
-async def with_travel(offers, latitude, longitude):
-    times = await travel_by_restaurant(
-        {card.get("name") or "" for card in offers},
-        latitude,
-        longitude,
-    )
-    for card in offers:
-        info = times.get(str(card.get("name") or "").lower(), {})
-        travel = info.get("travel_min")
-        if info.get("distance_m") is not None:
-            card["distanceMeters"] = info["distance_m"]
-        if travel is None:
-            card["travelTime"] = "0 min"
-        else:
-            card["travelTime"] = f"{int(travel)} min"
-
-    def order(card):
-        label = str(card.get("travelTime") or "")
-        if label == "-1 min":
-            return 10 ** 9
-        parts = label.split()
-        if not parts or parts[0] in {"0", ""}:
-            return 10 ** 8
-        try:
-            return int(parts[0])
-        except ValueError:
-            return 10 ** 8
-
-    return sorted(offers, key=order)
-
-
-def dish_records():
-    records = []
-    for restaurant, name, description, satiety, price, calories, section, generated in menu_rows():
-        records.append({
-            "dish": name,
-            "restaurant": restaurant,
-            "description": description or "",
-            "section": section or "",
-            "generated": bool(generated),
-            "price": int(round(float(price or 0))),
-            "calories": calories or 0,
-            "satiety": int(satiety or 0),
-        })
-    return records
-
-
-def marked_keys(items):
-    keys = set()
-    for item in items or []:
-        if not isinstance(item, dict):
-            continue
-        restaurant = str(item.get("restaurant") or "").lower()
-        name = str(item.get("name") or item.get("dish") or "").lower()
-        if restaurant and name:
-            keys.add((restaurant, name))
-    return keys
-
-
-def hunger_target(session, hunger_text):
-    try:
-        return int(session.get("hunger"))
-    except (TypeError, ValueError):
-        text = str(hunger_text or "").lower()
-        if "сильн" in text or "очен" in text:
-            return 80
-        if "слаб" in text or "легк" in text:
-            return 25
-        return 50
-
-
-def repair_ranked(ranked, known):
-    by_pair = {}
-    by_dish = {}
-    for dish in known:
-        by_pair[(dish["restaurant"].lower(), dish["dish"].lower())] = dish
-        by_dish.setdefault(dish["dish"].lower(), dish)
-    repaired = []
-    for item in ranked or []:
-        if not isinstance(item, dict):
-            continue
-        restaurant = str(item.get("restaurant") or "")
-        name = str(item.get("dish") or item.get("name") or "")
-        match = by_pair.get((restaurant.lower(), name.lower()))
-        if match is None and name:
-            match = by_dish.get(name.lower())
-        if match is None:
-            continue
-        item = dict(item)
-        item["dish"] = match["dish"]
-        item["restaurant"] = match["restaurant"]
-        item["price"] = match["price"]
-        item["calories"] = match["calories"]
-        item["satiety"] = match["satiety"]
-        item["generated"] = match.get("generated")
-        item["travel_min"] = match.get("travel_min")
-        item["distance_m"] = match.get("distance_m")
-        repaired.append(item)
-    return repaired
-
-
-_TRAVEL_CACHE = {}
-
-
-def _travel_key(name, latitude, longitude):
-    return (str(name).strip().lower(), round(float(latitude), 4), round(float(longitude), 4))
-
-
-def _remember_travel(name, latitude, longitude, info):
-    if info.get("travel_min") is None and info.get("place_found"):
-        return
-    stored = {key: value for key, value in info.items() if key != "point"}
-    _TRAVEL_CACHE[_travel_key(name, latitude, longitude)] = stored
-
-
-def place_rows(times):
-    rows = []
-    for info in times.values():
-        rows.append({
-            "name": info.get("name") or "",
-            "travelMin": info.get("travel_min"),
-            "placeFound": bool(info.get("place_found")),
-            "distanceMeters": info.get("distance_m"),
-        })
-    return rows
-
-
-async def travel_by_restaurant(names, latitude, longitude):
-    agent = location_agent()
-    gate = asyncio.Semaphore(8)
-    found_points = {}
-    pending = []
-    for name in names:
-        if not name:
-            continue
-        cached = _TRAVEL_CACHE.get(_travel_key(name, latitude, longitude))
-        if cached is not None:
-            found_points[name.lower()] = dict(cached)
-        else:
-            pending.append(name)
-
-    async def locate(name, client):
-        async with gate:
-            try:
-                found = await asyncio.wait_for(
-                    agent.locate_restaurant(name, latitude, longitude, client),
-                    8,
-                )
+                places = await asyncio.wait_for(app.state.pipeline.find(latitude,longitude),2.6)
             except Exception:
-                found = {}
-        point_lat = found.get("lat") if isinstance(found, dict) else None
-        point_lon = found.get("lon") if isinstance(found, dict) else None
-        missing = isinstance(found, dict) and found.get("warning") == "place_not_found"
-        info = {
-            "name": name,
-            "place_found": point_lat is not None and point_lon is not None,
-            "missing": missing,
-        }
-        if info["place_found"]:
-            info["point"] = (point_lat, point_lon)
-            info["distance_m"] = int(round(
-                agent.haversine_km(latitude, longitude, point_lat, point_lon) * 1000
-            ))
-        return info
+                return {"warning":"location_failed"}
+        hits = [p for p in places if normalized(p["name"])==normalized(restaurant)]
+        if not hits:
+            return {"warning":"place_not_found"}
+        best = min(hits,key=lambda p:distance_m(latitude,longitude,p["lat"],p["lon"]))
+        return {"lat":best["lat"],"lon":best["lon"]}
+    return app
 
-    routed = []
-    async with httpx.AsyncClient() as client:
-        located = await asyncio.gather(*(locate(name, client) for name in pending))
-    for info in located:
-        if info.get("point"):
-            routed.append(info)
-            continue
-        info["travel_min"] = -1 if info.get("missing") else None
-        info.pop("point", None)
-        found_points[info["name"].lower()] = info
-        _remember_travel(info["name"], latitude, longitude, info)
-
-    if routed:
-        paths = await agent.walk_matrix(
-            latitude,
-            longitude,
-            [info["point"] for info in routed],
-        )
-        for info, path in zip(routed, paths):
-            info.pop("point", None)
-            if path and path.get("duration_min") is not None:
-                info["distance_m"] = int(round(path["distance_km"] * 1000))
-                info["travel_min"] = max(1, int(round(path["duration_min"])))
-            else:
-                info["travel_min"] = None
-            found_points[info["name"].lower()] = info
-            _remember_travel(info["name"], latitude, longitude, info)
-    return found_points
-
-
-MAX_WALK_MIN = 60
-SATIETY_SLACK = 15
-BUDGET_SLACK = 100
-
-
-def within_budget(dish, budgets):
-    if not budgets:
-        return True
-    return any(dish["price"] <= float(amount) + BUDGET_SLACK for amount in budgets)
-
-
-def eligible_dishes(dishes, budgets, hunger):
-    picked = []
-    for dish in dishes:
-        travel = dish.get("travel_min")
-        if not dish.get("place_found") or travel is None or travel < 0 or travel > MAX_WALK_MIN:
-            continue
-        if not within_budget(dish, budgets):
-            continue
-        if abs(int(dish.get("satiety") or 0) - int(hunger)) > SATIETY_SLACK:
-            continue
-        picked.append(dish)
-    return picked
-
-
-def order_offers(ranked, eligible):
-    ranked = repair_ranked(ranked, eligible)
-    groups = {}
-    hint = {}
-    for item in ranked:
-        key = item["restaurant"].lower()
-        groups.setdefault(key, []).append(item)
-        hint.setdefault(key, len(hint))
-    for dish in eligible:
-        key = dish["restaurant"].lower()
-        bucket = groups.setdefault(key, [])
-        if not any(row["dish"].lower() == dish["dish"].lower() for row in bucket):
-            bucket.append(dish)
-        hint.setdefault(key, len(hint))
-
-    def travel(key):
-        return int(groups[key][0].get("travel_min") or 0)
-
-    names = sorted(groups, key=lambda key: (travel(key) // 5, hint[key], travel(key)))
-    ordered = []
-    for key in names:
-        ordered.extend(groups[key])
-    return ranked_offers({0: ordered}, [0])
-
-
-async def local_recommend(session, args):
-    dishes = dish_records()
-    if not dishes:
-        return [], True, ["no_menu"], []
-    hidden = marked_keys(args["hidden"])
-    liked = marked_keys(args["liked"])
-    history = marked_keys(args["history"])
-    visible = [
-        dish for dish in dishes
-        if (dish["restaurant"].lower(), dish["dish"].lower()) not in hidden
-    ]
-    times = await travel_by_restaurant(
-        {dish["restaurant"] for dish in visible},
-        args["lat"],
-        args["lon"],
-    )
-    for dish in visible:
-        info = times.get(dish["restaurant"].lower(), {})
-        dish["travel_min"] = info.get("travel_min")
-        dish["distance_m"] = info.get("distance_m")
-        dish["place_found"] = bool(info.get("place_found"))
-        key = (dish["restaurant"].lower(), dish["dish"].lower())
-        dish["liked"] = key in liked
-        dish["in_history"] = key in history
-    hunger = hunger_target(session, args["hunger"])
-    eligible = eligible_dishes(visible, args["budgets"], hunger)
-    if not eligible:
-        return [], True, ["nothing_nearby"], place_rows(times)
-    ranked = []
-    warnings = []
-    try:
-        profile = await asyncio.wait_for(build_profile(
-            comment=args["comment"],
-            liked=args["liked"],
-            history=args["history"],
-            hidden=args["hidden"],
-            menu_db=str(MENU_DB),
-        ), 18)
-        ranked = await asyncio.wait_for(
-            rank_dishes(eligible, args["budgets"], hunger, profile),
-            45,
-        )
-    except asyncio.TimeoutError:
-        warnings.append("model_timeout")
-    except Exception as error:
-        print("agents skipped:", error)
-        warnings.append("model_failed")
-    offers = order_offers(ranked, eligible)
-    rows = place_rows(times)
-    if offers:
-        return offers, bool(warnings), warnings, rows
-    if not warnings:
-        warnings.append("model_empty")
-    return [], True, warnings, rows
-
-
-def sections(restaurant, dish):
-    if not MENU_DB.is_file():
-        return []
-    connection = sqlite3.connect(MENU_DB)
-    try:
-        cursor = connection.execute(
-            """
-            SELECT DISTINCT sections.name
-            FROM dishes
-            JOIN restaurants ON restaurants.id = dishes.restaurant_id
-            JOIN sections ON sections.id = dishes.section_id
-            WHERE lower(restaurants.name) = lower(?) AND lower(dishes.name) = lower(?)
-            ORDER BY sections.name
-            """,
-            (restaurant, dish),
-        )
-        return [row[0] for row in cursor.fetchall() if row[0]]
-    finally:
-        connection.close()
-
-
+app = make_app()
 if __name__ == "__main__":
-    print(f"Базы: {DATABASES}")
-    print(f"Слушаю {HOST}:{PORT}")
-    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
+    logging.basicConfig(level=logging.INFO)
+    uvicorn.run(app,host="0.0.0.0",port=8765)

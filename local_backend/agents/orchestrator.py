@@ -1,405 +1,176 @@
-# agents/orchestrator.py
 import asyncio
-import functools
-import logging
-import time
 import json
-import ast
-import re
-import operator
-from typing import Annotated, TypedDict, Any
-
+import logging
+import os
+import time
+from collections import OrderedDict
+from contextvars import ContextVar
+from typing import TypedDict
+import sqlalchemy as sa
 from langgraph.graph import StateGraph, START, END
-from sqlalchemy.orm import Session
-from langchain_core.prompts import ChatPromptTemplate
+from agents import location, preference, ranking
+from agents.matching import match_places
+from agents.set import build_sets
+from agents.validator import validated
+from database.schema_v1 import imports
+from database.store import get_menu_batch
 
-from agents.preference import build_profile
-from agents.ranking import rank_dishes
-from utils.llm import get_llm, parse_llm_json
-
-logger = logging.getLogger(__name__)
-
+log = logging.getLogger("nyama.pipeline")
+trace = ContextVar("recommendation_timings")
 
 class RecommendState(TypedDict, total=False):
-    user_id: int
-    budgets: list[float]
-    hunger: str
-    lat: float
-    lon: float
-    restaurants: list[dict[str, Any]]
-    profile: dict[str, Any] | None
-    comment: str
-    liked: list[dict[str, Any]]
-    history: list[dict[str, Any]]
-    hidden: list[dict[str, Any]]
-    session_path: str
-    all_dishes: list[dict[str, Any]]
-    budget_recommendations: dict[float, list[dict[str, Any]]]
-    fallback: bool
-    error: str | None
-    timings: Annotated[dict[str, float], operator.or_]
+    request: dict
+    nearby: list
+    profile: dict
+    matches: dict
+    menus: dict
+    sets: dict
+    ranked: dict
+    valid: dict
 
+async def timed(name, operation):
+    start = time.perf_counter()
+    try:
+        return await operation
+    finally:
+        metrics = trace.get()
+        metrics["ms"][name] = round((time.perf_counter()-start)*1000,2)
+        metrics["calls"][name] = metrics["calls"].get(name,0)+1
 
-def _parse_mcp_response(result: Any) -> Any:
-    if hasattr(result, 'content') and result.content:
-        text = result.content[0].text if hasattr(result.content[0], 'text') else str(result.content[0])
-        try:
-            return json.loads(text)
-        except Exception:
-            try:
-                return ast.literal_eval(text)
-            except Exception:
-                return []
+class Cache:
+    def __init__(self):
+        self.entries = OrderedDict()
 
-    if isinstance(result, dict):
-        if "result" in result:
-            return result["result"]
-        elif "text" in result:
-            text = result["text"]
-            try:
-                return json.loads(text)
-            except Exception:
+    def get(self,key):
+        item = self.entries.get(key)
+        if item and item[0] > time.time():
+            self.entries.move_to_end(key)
+            return item[1]
+        self.entries.pop(key,None)
+        return None
+
+    def put(self,key,data,expires):
+        self.entries[key] = expires,data
+        self.entries.move_to_end(key)
+        if len(self.entries)>128:
+            self.entries.popitem(last=False)
+
+class Pipeline:
+    def __init__(self,engine,client,find=None,model=None):
+        self.engine = engine
+        self.find = find or (lambda lat,lon:location.find_restaurants(client,lat,lon))
+        self.model = model or (lambda system,data:ranking.model_json(client,system,data))
+        self.use_model = model is not None or bool(os.getenv("CLOUD_RU_API_KEY"))
+        self.profiles, self.menus = Cache(), Cache()
+        graph = StateGraph(RecommendState)
+        def node(name,fn,seconds,fallback):
+            async def invoke(state):
                 try:
-                    return ast.literal_eval(text)
-                except Exception:
-                    return []
+                    return await timed(name,asyncio.wait_for(fn(state),seconds))
+                except Exception as exc:
+                    code = str(exc) if str(exc) in ("location_key","location_failed") else name+"_failed"
+                    trace.get()["warnings"].append(code)
+                    log.warning("%s: %s",name,type(exc).__name__)
+                    return fallback(state)
+            graph.add_node(name,invoke)
+        node("location",self.locate,2.6,lambda s:{"nearby":[]})
+        node("preference",self.profile,2.6,lambda s:{"profile":s["request"]})
+        node("menu",self.menu,1.25,lambda s:{"matches":{},"menus":{}})
+        node("set",self.sets,1.15,lambda s:{"sets":{}})
+        node("ranking",self.rank,2.6,lambda s:{"ranked":{b:sets[:5] for b,sets in s["sets"].items()}})
+        node("validator",self.validate,1.25,lambda s:{"valid":{}})
+        graph.add_edge(START,"location")
+        graph.add_edge(START,"preference")
+        graph.add_edge(["location","preference"],"menu")
+        for a,b in (("menu","set"),("set","ranking"),("ranking","validator"),("validator",END)):
+            graph.add_edge(a,b)
+        self.graph = graph.compile()
+
+    async def locate(self,state):
+        req = state["request"]
+        lat,lon = req["lat"],req["lon"]
+        key = f"{lat:.5f},{lon:.5f}"
+        rows = await asyncio.to_thread(location.cached,self.engine,key)
+        if rows is None:
+            rows = await timed("external.2gis",self.find(lat,lon))
+            await asyncio.to_thread(location.cache,self.engine,key,rows)
+        return {"nearby":rows}
+
+    async def profile(self,state):
+        req = state["request"]
+        data = {k:req[k] for k in ("user_id","liked","history","hidden","avoid","prefer","vegetarian","no_spicy","satiety_bias","comment") if k in req}
+        key = json.dumps(data,sort_keys=True,ensure_ascii=False)
+        result = self.profiles.get(key)
+        if result is None:
+            result = await asyncio.to_thread(preference.base_profile,self.engine,data)
+            if self.use_model:
+                result = await preference.parse_comment(lambda s,d:timed("llm.profile",self.model(s,d)),result)
+            elif result.get("comment"):
+                trace.get()["warnings"].append("model_unconfigured")
+            self.profiles.put(key,result,time.time()+300)
+        elif not self.use_model and result.get("comment"):
+            trace.get()["warnings"].append("model_unconfigured")
+        return {"profile":result}
+
+    async def menu(self,state):
+        matches = await asyncio.to_thread(match_places,self.engine,state["nearby"])
+        if not matches:
+            return {"matches":{},"menus":{}}
+        def revision():
+            with self.engine.connect() as conn:
+                return conn.scalar(sa.select(sa.func.max(imports.c.id)))
+        key = (tuple(sorted(matches)),await asyncio.to_thread(revision))
+        menus = self.menus.get(key)
+        if menus is None:
+            menus = await timed("tool.get_menu_batch",asyncio.to_thread(get_menu_batch,self.engine,list(matches)))
+            expiry = min((d["expires_at"] for group in menus.values() for d in group["dishes"]),default=time.time()+5)
+            self.menus.put(key,menus,min(expiry,time.time()+300))
+        return {"menus":menus,"matches":matches}
+
+    async def sets(self,state):
+        flat = [d for group in state["menus"].values() for d in group["dishes"]]
+        req = state["request"]
+        sets = await asyncio.to_thread(build_sets,flat,state["profile"],req["hunger"],req["budgets"])
+        return {"sets":sets}
+
+    async def rank(self,state):
+        candidates = state["sets"]
+        if self.use_model:
+            ranked = await ranking.rank_sets(lambda s,d:timed("llm.ranking",self.model(s,d)),candidates,
+                                             state["profile"],state["request"]["hunger"])
         else:
-            return result
+            if any(candidates.values()):
+                trace.get()["warnings"].append("model_unconfigured")
+            ranked = {b:sets[:5] for b,sets in candidates.items()}
+        return {"ranked":ranked}
 
-    if isinstance(result, list):
-        if len(result) > 0 and isinstance(result[0], dict) and result[0].get("type") == "text":
-            text = result[0].get("text", "")
-            try:
-                return json.loads(text)
-            except Exception:
-                try:
-                    return ast.literal_eval(text)
-                except Exception:
-                    return []
-        return result
+    async def validate(self,state):
+        ranked = state["ranked"]
+        valid = await timed("tool.validate_batch",asyncio.to_thread(validated,self.engine,ranked)) if any(ranked.values()) else {}
+        return {"valid":valid}
 
-    if isinstance(result, str):
-        try:
-            return json.loads(result)
-        except Exception:
-            try:
-                return ast.literal_eval(result)
-            except Exception:
-                return []
-
-    return result
-
-
-def _timed_node(name: str, fn):
-    async def wrapper(state: RecommendState, tools: dict):
+    async def run(self,req):
         start = time.perf_counter()
+        metrics = {"ms":{"connection":0},"calls":{},"warnings":[]}
+        token = trace.set(metrics)
         try:
-            update = await fn(state, tools)
-        except Exception as exc:
-            logger.exception("Node %s failed", name)
-            update = {"error": f"{name}: {exc}"}
-
-        elapsed = time.perf_counter() - start
-        node_timing = {name: round(elapsed, 4)}
-
-        if "timings" in update:
-            update["timings"].update(node_timing)
-        else:
-            update["timings"] = node_timing
-
-        if "error" in update:
-            update["timings"][f"{name}_error"] = 1.0
-
-        return update
-
-    return wrapper
-
-
-async def generate_fallback_menu(restaurant_name: str) -> list[dict]:
-    logger.info(f"Generating fallback menu for '{restaurant_name}' via LLM")
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", "Ты эксперт по ресторанам. Отвечай ТОЛЬКО чистым JSON-массивом без markdown."),
-        ("human",
-         f"Сгенерируй реалистичное меню из 3 блюд для ресторана '{restaurant_name}'. "
-         "⚠️ ВАЖНО: Цены указывай ТОЛЬКО В РУБЛЯХ (от 150 до 1500). Не используй копейки или доллары. "
-         "Верни JSON-массив объектов строго с полями: "
-         "dish (название), section (категория: например 'закуски', 'горячее', 'десерты'), "
-         "price (целое число в рублях), calories (число), "
-         "satiety (число от 0 до 100 — насколько блюдо сытное).")
-    ])
-
-    chain = prompt | get_llm(temperature=0.7)
-
-    try:
-        result_text = await chain.ainvoke({})
-        raw_content = result_text.content if hasattr(result_text, 'content') else str(result_text)
-        dishes = parse_llm_json(raw_content)
-        if dishes is None:
-            logger.error(f"Не удалось распарсить ответ LLM: {raw_content[:100]}...")
-            return []
-
-        if not isinstance(dishes, list):
-            dishes = [dishes] if isinstance(dishes, dict) else []
-
-        for dish in dishes:
-            if isinstance(dish, dict):
-                dish["restaurant"] = restaurant_name
-                if "price" in dish:
-                    try:
-                        dish["price"] = int(float(dish["price"]))
-                    except:
-                        pass
-
-        return dishes
-    except Exception as e:
-        logger.error(f"LLM fallback menu generation failed: {e}")
-        return []
-
-
-async def location_node(state: RecommendState, tools: dict) -> dict:
-    tool = tools.get("find_restaurants")
-    if not tool:
-        return {"error": "Location MCP tool not found"}
-
-    budgets = state.get("budgets") or [0]
-    max_budget = max(budgets)
-
-    result = await tool.ainvoke({
-        "latitude": state["lat"],
-        "longitude": state["lon"],
-        "budget": max_budget
-    })
-
-    logger.info(f"RAW LOCATION MCP RESULT: {result}")
-
-    restaurants = _parse_mcp_response(result)
-
-    if not isinstance(restaurants, list):
-        restaurants = []
-
-    restaurants = [r for r in restaurants if isinstance(r, dict) and "name" in r]
-
-    if not restaurants:
-        logger.warning("2GIS вернул пустоту! Включаю RICH MOCK FALLBACK.")
-        return {
-            "restaurants": [
-                {"name": "Вкусно и точка", "lat": 55.75, "lon": 37.61, "address": "Тест", "cuisine": "Фастфуд"},
-                {"name": "KFC", "lat": 55.76, "lon": 37.62, "address": "Тест", "cuisine": "Фастфуд"},
-                {"name": "Му-му", "lat": 55.74, "lon": 37.60, "address": "Тест", "cuisine": "Русская"},
-                {"name": "Додо Пицца", "lat": 55.77, "lon": 37.63, "address": "Тест", "cuisine": "Пицца"},
-                {"name": "Сыроварня", "lat": 55.76, "lon": 37.60, "address": "Тест", "cuisine": "Европейская"}
-            ],
-            "fallback": True
-        }
-
-    return {"restaurants": restaurants}
-
-
-async def preference_node(state: RecommendState, tools: dict) -> dict:
-    try:
-        profile = await build_profile(
-            comment=state.get("comment"),
-            liked=state.get("liked"),
-            history=state.get("history"),
-            hidden=state.get("hidden"),
-            session_path=state.get("session_path"),
-        )
-        return {"profile": profile}
-    except Exception as e:
-        logger.error(f"Failed to build profile: {e}")
-        return {"profile": None}
-
-
-async def menu_node(state: RecommendState, tools: dict) -> dict:
-    restaurants = state.get("restaurants") or []
-    if not restaurants:
-        return {"all_dishes": [], "error": "No restaurants found"}
-
-    top_restaurants = restaurants[:10]
-    menu_tool = tools.get("get_menu")
-    save_tool = tools.get("save_generated_menu")
-
-    if not menu_tool:
-        logger.warning("Menu MCP не подключен. Генерирую меню через LLM.")
-        all_dishes = []
-        for r in top_restaurants:
-            if "name" in r:
-                dishes = await generate_fallback_menu(r["name"])
-                all_dishes.extend(dishes)
-        return {"all_dishes": all_dishes}
-
-    async def fetch_menu(restaurant: dict):
-        if "name" not in restaurant:
-            return []
-
-        res = await menu_tool.ainvoke({"restaurant_name": restaurant["name"]})
-        parsed = _parse_mcp_response(res)
-
-        # 1. Ресторана нет в базе — генерируем всё меню
-        if isinstance(parsed, dict) and parsed.get("status") == "not_found":
-            logger.info(f"Ресторан '{restaurant['name']}' не найден в БД. Генерирую меню.")
-            fallback_dishes = await generate_fallback_menu(restaurant["name"])
-
-            if save_tool and fallback_dishes:
-                try:
-                    await save_tool.ainvoke({
-                        "restaurant_name": restaurant["name"],
-                        "dishes": json.dumps(fallback_dishes, ensure_ascii=False)
-                    })
-                except Exception as e:
-                    logger.warning(f"Не удалось сохранить меню: {e}")
-            return fallback_dishes
-
-        # 2. Ресторан есть в базе
-        if isinstance(parsed, list):
-            for dish in parsed:
-                if isinstance(dish, dict):
-                    dish["restaurant"] = restaurant["name"]
-
-            # Если в базе только дешевые блюда (макс. цена < 500), генерируем дорогие
-            max_price = max([d.get("price", 0) for d in parsed if isinstance(d, dict)] or [0])
-            if max_price < 500:
-                logger.info(f"В меню '{restaurant['name']}' нет дорогих блюд. Генерирую дополнительные.")
-                generated = await generate_fallback_menu(restaurant["name"])
-                parsed.extend(generated)
-
-            return parsed
-
-        return []
-
-    tasks = [fetch_menu(r) for r in top_restaurants]
-    results = await asyncio.gather(*tasks, return_exceptions=True)
-
-    all_dishes: list[dict] = []
-    for res in results:
-        if isinstance(res, Exception):
-            logger.warning("Menu fetch failed: %s", res)
-            continue
-        if isinstance(res, list):
-            all_dishes.extend([r for r in res if isinstance(r, dict)])
-
-    return {"all_dishes": all_dishes}
-
-
-async def ranking_node(state: RecommendState, tools: dict) -> dict:
-    dishes = state.get("all_dishes") or []
-    budgets = state.get("budgets") or []
-
-    budget_recommendations = {}
-    sorted_budgets = sorted(list(set(budgets)))
-
-    for i, current_budget in enumerate(sorted_budgets):
-        prev_budget = sorted_budgets[i - 1] if i > 0 else 0
-
-        premium_dishes = [
-            d for d in dishes
-            if isinstance(d, dict) and prev_budget < d.get("price", 0) <= current_budget
-        ]
-
-        if len(premium_dishes) < 3:
-            all_affordable = [
-                d for d in dishes
-                if isinstance(d, dict) and d.get("price", 0) <= current_budget
-            ]
-            all_affordable = sorted(all_affordable, key=lambda x: x.get("price", 0), reverse=True)
-            for d in all_affordable:
-                if d not in premium_dishes:
-                    premium_dishes.append(d)
-                if len(premium_dishes) >= 5:
-                    break
-
-        affordable_dishes = premium_dishes
-
-        if not affordable_dishes:
-            budget_recommendations[current_budget] = []
-            continue
-
-        top = await rank_dishes(
-            dishes=affordable_dishes,
-            budget=current_budget,
-            hunger=state["hunger"],
-            profile=state.get("profile"),
-        )
-
-        if not top:
-            top = affordable_dishes[:5]
-
-        budget_recommendations[current_budget] = [item for item in top if isinstance(item, dict)]
-
-    return {"budget_recommendations": budget_recommendations}
-
-
-async def validator_node(state: RecommendState, tools: dict) -> dict:
-    budget_recs = state.get("budget_recommendations") or {}
-    validate_tool = tools.get("validate_recommendation")
-
-    if not validate_tool:
-        logger.warning("Validator MCP не подключен! Пропускаю валидацию.")
-        return {"budget_recommendations": budget_recs, "fallback": True}
-
-    validated_recs = {}
-    sem = asyncio.Semaphore(5)
-
-    async def validate_single(dish: dict, budget: float) -> bool:
-        if not isinstance(dish, dict):
-            return False
-
-        async with sem:
-            try:
-                res = await validate_tool.ainvoke({
-                    "name": dish.get("dish", dish.get("name", "Unknown")),
-                    "price": dish.get("price", 0),
-                    "user_budget": budget
-                })
-                parsed = _parse_mcp_response(res)
-                if isinstance(parsed, dict) and parsed.get("is_valid") is True:
-                    return True
-            except Exception as e:
-                logger.warning(f"Validation failed for {dish.get('dish', 'Unknown')}: {e}")
-            return False
-
-    for budget, dishes in budget_recs.items():
-        if not dishes:
-            validated_recs[budget] = []
-            continue
-
-        safe_dishes = [d for d in dishes if isinstance(d, dict)]
-        tasks = [validate_single(d, budget) for d in safe_dishes]
-        results = await asyncio.gather(*tasks)
-
-        validated_recs[budget] = [dish for dish, is_valid in zip(safe_dishes, results) if is_valid]
-
-    is_all_empty = all(len(d) == 0 for d in validated_recs.values())
-    fallback = state.get("fallback", False) or is_all_empty
-
-    return {"budget_recommendations": validated_recs, "fallback": fallback}
-
-
-def build_graph(db: Session | None, mcp_tools: list):
-    builder = StateGraph(RecommendState)
-
-    tools_dict = {t.name: t for t in mcp_tools}
-    if db is not None:
-        tools_dict["_db"] = db
-
-    location = functools.partial(_timed_node("location", location_node), tools=tools_dict)
-    preference = functools.partial(_timed_node("preference", preference_node), tools=tools_dict)
-    menu = functools.partial(_timed_node("menu", menu_node), tools=tools_dict)
-    ranking = functools.partial(_timed_node("ranking", ranking_node), tools=tools_dict)
-    validator = functools.partial(_timed_node("validator", validator_node), tools=tools_dict)
-
-    builder.add_node("location", location)
-    builder.add_node("preference", preference)
-    builder.add_node("menu", menu)
-    builder.add_node("ranking", ranking)
-    builder.add_node("validator", validator)
-
-    builder.add_edge(START, "location")
-    builder.add_edge(START, "preference")
-    builder.add_edge("location", "menu")
-    builder.add_edge("preference", "menu")
-    builder.add_edge("menu", "ranking")
-    builder.add_edge("ranking", "validator")
-    builder.add_edge("validator", END)
-
-    return builder.compile()
+            state = await asyncio.wait_for(self.graph.ainvoke({"request":req}),9.7)
+        except TimeoutError:
+            metrics["warnings"].append("pipeline_timeout")
+            state = {}
+        finally:
+            trace.reset(token)
+        valid = state.get("valid",{})
+        nearby, matches = state.get("nearby",[]), state.get("matches",{})
+        warnings = list(dict.fromkeys(metrics["warnings"]))
+        degraded = bool(warnings)
+        if not nearby and not warnings:
+            warnings.append("nothing_nearby")
+        elif nearby and not state.get("menus"):
+            warnings.append("no_menu")
+        elif state.get("menus") and not any(valid.values()):
+            warnings.append("no_sets")
+        metrics["ms"]["total"] = round((time.perf_counter()-start)*1000,2)
+        log.info("recommendation %s",metrics)
+        return dict(sets_by_budget=valid,matches=matches,places=nearby,warnings=warnings,degraded=degraded,
+                    timings_ms=metrics["ms"],calls=metrics["calls"])
