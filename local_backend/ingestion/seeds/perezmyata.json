@@ -1,0 +1,35 @@
+{
+  "restaurant": {
+    "name": "Перец & Мята",
+    "address": "Москва, Одесская улица, 2, корп. В"
+  },
+  "source": "manual",
+  "source_url": "https://perezmyata.ru/",
+  "fetched_at": "2026-12-10T21:00:00Z",
+  "ttl_hours": 72,
+  "is_verified": true,
+  "dishes": [
+    {
+      "name": "Фетучини болоньезе",
+      "section": "Горячие блюда",
+      "price_kop": 99000
+    },
+    {
+      "name": "Цыпленок лемонграсс",
+      "section": "Горячие блюда",
+      "price_kop": 130000
+    },
+    {
+      "name": "Чай малина-имбирь",
+      "section": "Безалкогольные напитки",
+      "price_kop": 59000,
+      "kind": "drink"
+    },
+    {
+      "name": "Карамельный какао с маршмеллоу",
+      "section": "Безалкогольные напитки",
+      "price_kop": 43000,
+      "kind": "drink"
+    }
+  ]
+}
