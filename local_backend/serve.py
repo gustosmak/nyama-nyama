@@ -71,6 +71,7 @@ def make_app(engine=None,find=None,model=None):
                    budgets=list(dict.fromkeys(int(c.amount*100) for c in request.categories or request.frames)) or [30000,50000,100000])
         result = await app.state.pipeline.run(req)
         result["offers"] = cards(result)
+        result["valid_until"] = min((s["expires_at"] for sets in result["sets_by_budget"].values() for s in sets),default=0)
         result.pop("matches")
         return dict(result,fromDatabase=True)
 

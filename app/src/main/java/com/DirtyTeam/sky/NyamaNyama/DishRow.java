@@ -39,7 +39,7 @@ public final class DishRow {
             generated.setTypeface(regular);
         }
         satiety.setText(dish.satiety);
-        price.setText(dish.price + " \u20BD");
+        price.setText(dish.priceText());
         calories.setText(dish.calories);
 
         ImageView likedIcon = row.findViewById(R.id.dish_liked);

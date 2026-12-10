@@ -253,7 +253,7 @@ public class ProfileActivity extends AppCompatActivity {
         calories.setTypeface(bold);
         dishName.setText(marked.dish);
         satiety.setText(found ? dish.satiety : "");
-        price.setText(found ? dish.price + " \u20BD" : "");
+        price.setText(found ? dish.priceText() : "");
         calories.setText(found ? dish.calories : "");
 
         ImageView likedIcon = card.findViewById(R.id.dish_liked);

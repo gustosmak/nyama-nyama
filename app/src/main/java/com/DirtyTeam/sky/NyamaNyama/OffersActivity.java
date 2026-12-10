@@ -38,6 +38,7 @@ public class OffersActivity extends AppCompatActivity {
     public static final String EXTRA_FROM_DESIRE = "from_desire";
 
     private static String memoryRequest;
+    private static long memoryExpires;
     private static List<Offer> memoryOffers;
 
     private final List<BudgetCategory> frames = new ArrayList<>();
@@ -153,13 +154,9 @@ public class OffersActivity extends AppCompatActivity {
     }
 
     private boolean reuseMemory() {
-        if (memoryOffers == null) {
-            return false;
-        }
-        if (!getIntent().getBooleanExtra(EXTRA_FROM_DESIRE, false)) {
-            return true;
-        }
-        return requestJson() != null && requestJson().equals(memoryRequest);
+        return memoryOffers != null && !memoryOffers.isEmpty()
+                && android.os.SystemClock.elapsedRealtime() < memoryExpires
+                && requestJson() != null && requestJson().equals(memoryRequest);
     }
 
     private String requestJson() {
@@ -189,26 +186,16 @@ public class OffersActivity extends AppCompatActivity {
         new Thread(() -> {
             List<Offer> ranked = new ArrayList<>();
             List<String> warnings = new ArrayList<>();
-            boolean reached = false;
+            long validUntil = 0L;
             try {
                 AgentClient.FeedAnswer answer = AgentClient.recommend(session);
                 ranked = answer.offers;
                 warnings = answer.warnings;
-                reached = true;
+                validUntil = answer.validUntil;
             } catch (Exception ignored) {
+                warnings.add("backend");
             }
-            if (ranked.isEmpty()) {
-                try {
-                    ranked = AgentClient.menu();
-                    if (!ranked.isEmpty() && warnings.isEmpty()) {
-                        warnings.add(reached ? "model_empty" : "model_failed");
-                    }
-                } catch (Exception ignored) {
-                    if (warnings.isEmpty()) {
-                        warnings.add("backend");
-                    }
-                }
-            }
+            final long remaining = Math.max(0L, validUntil * 1000L - System.currentTimeMillis());
             if (ranked.isEmpty() && warnings.isEmpty()) {
                 warnings.add("no_menu");
             }
@@ -219,6 +206,7 @@ public class OffersActivity extends AppCompatActivity {
                     return;
                 }
                 loading = false;
+                memoryExpires = android.os.SystemClock.elapsedRealtime() + Math.min(60_000L, remaining);
                 memoryRequest = session;
                 memoryOffers = new ArrayList<>(ready);
                 source = new ArrayList<>(memoryOffers);
@@ -232,6 +220,14 @@ public class OffersActivity extends AppCompatActivity {
     }
 
     private static int feedWarning(List<String> warnings) {
+        if (warnings.contains("coordinates_required")) return R.string.need_coordinates;
+        if (warnings.contains("location_key") || warnings.contains("location_failed")) return R.string.feed_location_unavailable;
+        if (warnings.contains("nothing_nearby")) return R.string.no_nearby_restaurants;
+        if (warnings.contains("validator_failed") || warnings.contains("menu_failed") || warnings.contains("set_failed")
+                || warnings.contains("pipeline_timeout")) return R.string.agent_backend;
+        if (warnings.contains("no_sets")) return R.string.no_suitable_sets;
+        if (warnings.contains("ranking_failed") || warnings.contains("preference_failed") || warnings.contains("model_unconfigured"))
+            return R.string.sets_without_model;
         if (warnings.contains("backend")) {
             return R.string.agent_backend;
         }

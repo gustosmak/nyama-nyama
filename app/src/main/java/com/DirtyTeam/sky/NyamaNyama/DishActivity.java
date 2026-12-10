@@ -43,6 +43,7 @@ public class DishActivity extends AppCompatActivity {
         intent.putExtra(EXTRA_SATIETY, dish.satiety);
         intent.putExtra(EXTRA_LEVEL, dish.satietyLevel);
         intent.putExtra(EXTRA_PRICE, dish.price);
+        intent.putExtra("price_label", dish.priceText());
         intent.putExtra(EXTRA_CALORIES, dish.calories);
         context.startActivity(intent);
     }
@@ -92,7 +93,8 @@ public class DishActivity extends AppCompatActivity {
         title.setText(dishName);
         satiety.setText(textExtra(EXTRA_SATIETY));
         level.setText(getString(R.string.dish_satiety_level, getIntent().getIntExtra(EXTRA_LEVEL, 0)));
-        priceView.setText(price + " \u20BD");
+        if (getIntent().getIntExtra(EXTRA_LEVEL, -1) < 0) level.setVisibility(View.GONE);
+        priceView.setText(textExtra("price_label"));
         calories.setText(textExtra(EXTRA_CALORIES));
 
         List<BudgetCategory> categories = DishStyle.categories(this);

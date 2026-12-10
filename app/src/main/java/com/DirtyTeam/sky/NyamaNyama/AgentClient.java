@@ -32,11 +32,13 @@ final class AgentClient {
     static final class FeedAnswer {
         final List<Offer> offers;
         final boolean fromDatabase;
+        final long validUntil;
         final List<String> warnings;
 
-        FeedAnswer(List<Offer> offers, boolean fromDatabase, List<String> warnings) {
+        FeedAnswer(List<Offer> offers, boolean fromDatabase, List<String> warnings, long validUntil) {
             this.offers = offers;
             this.fromDatabase = fromDatabase;
+            this.validUntil = validUntil;
             this.warnings = warnings;
         }
     }
@@ -56,7 +58,7 @@ final class AgentClient {
         return new FeedAnswer(
                 offersFrom(body),
                 body.optBoolean("fromDatabase"),
-                warningsFrom(body)
+                warningsFrom(body), body.optLong("valid_until", 0)
         );
     }
 
@@ -103,13 +105,15 @@ final class AgentClient {
         Exception last = null;
         for (String host : HOSTS) {
             HttpURLConnection connection = (HttpURLConnection) new URL(host + path).openConnection();
-            connection.setConnectTimeout(4000);
-            connection.setReadTimeout(180000);
+            connection.setConnectTimeout(900);
+            connection.setReadTimeout(11500);
             connection.setRequestMethod("POST");
             connection.setDoOutput(true);
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             try {
-                connection.getOutputStream().write(bytes);
+                try (java.io.OutputStream output = connection.getOutputStream()) {
+                    output.write(bytes);
+                }
                 return read(connection);
             } catch (java.io.IOException error) {
                 last = error;
@@ -123,8 +127,8 @@ final class AgentClient {
         Exception last = null;
         for (String host : HOSTS) {
             HttpURLConnection connection = (HttpURLConnection) new URL(host + path).openConnection();
-            connection.setConnectTimeout(4000);
-            connection.setReadTimeout(20000);
+            connection.setConnectTimeout(900);
+            connection.setReadTimeout(5000);
             connection.setRequestMethod("GET");
             try {
                 return read(connection);
@@ -174,6 +178,10 @@ final class AgentClient {
         return warnings;
     }
 
+    private static String calories(JSONObject data, String key) {
+        return data.isNull(key) ? "" : data.optInt(key) + " ккал";
+    }
+
     private static List<Offer> offersFrom(JSONObject body) {
         List<Offer> offers = new ArrayList<>();
         JSONArray array = body.optJSONArray("offers");
@@ -189,6 +197,23 @@ final class AgentClient {
                     ? item.optInt("distanceMeters")
                     : null;
             Offer offer = new Offer(item.optString("name"), item.optString("travelTime"), distance);
+            JSONArray sets = item.optJSONArray("sets");
+            if (sets != null) {
+                for (int j = 0; j < sets.length(); j++) {
+                    JSONObject set = sets.optJSONObject(j);
+                    if (set == null) continue;
+                    JSONArray parts = set.optJSONArray("items");
+                    if (parts == null || parts.length() < 2) continue;
+                    List<String> names = new ArrayList<>();
+                    for (int k = 0; k < parts.length(); k++) {
+                        JSONObject part = parts.optJSONObject(k);
+                        if (part != null) names.add(part.optString("name"));
+                    }
+                    String title = "Сет · " + android.text.TextUtils.join(" + ", names);
+                    offer.dishes.add(new Dish(title, "", set.optInt("satiety", -1),
+                            set.optLong("total_price_kop"), calories(set, "total_calories"), false));
+                }
+            }
             JSONArray dishes = item.optJSONArray("dishes");
             if (dishes != null) {
                 for (int j = 0; j < dishes.length(); j++) {
@@ -198,11 +223,11 @@ final class AgentClient {
                     }
                     offer.dishes.add(new Dish(
                             dish.optString("name"),
-                            dish.optString("satiety"),
-                            dish.optInt("satietyLevel"),
-                            dish.optInt("price"),
-                            dish.optString("calories"),
-                            dish.optBoolean("generated")
+                            dish.optString("description", ""),
+                            dish.optInt("satiety", -1),
+                            dish.optLong("price_kop"),
+                            calories(dish, "calories"),
+                            false
                     ));
                 }
             }

@@ -33,7 +33,7 @@ def pack(tier, parts):
                   price_kop=d["price_kop"],calories=d["calories"],source=d["source"],source_url=d["source_url"]) for d in parts]
     calories = None if any(i["calories"] is None for i in items) else sum(i["calories"] for i in items)
     return dict(set_id=f"{rid}-{tier}-" + "-".join(str(i["dish_id"]) for i in items), restaurant_id=rid,
-                restaurant_name=parts[0]["restaurant_name"], tier=tier, items=items, total_calories=calories,
+                restaurant_name=parts[0]["restaurant_name"], tier=tier, items=items, expires_at=min(d["expires_at"] for d in parts), total_calories=calories,
                 satiety=None if calories is None else min(100,calories//10),total_price_kop=sum(i["price_kop"] for i in items))
 
 def build_sets(all_dishes, profile, hunger, budgets):
