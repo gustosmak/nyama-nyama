@@ -172,5 +172,8 @@ class Pipeline:
             warnings.append("no_sets")
         metrics["ms"]["total"] = round((time.perf_counter()-start)*1000,2)
         log.info("recommendation %s",metrics)
-        return dict(sets_by_budget=valid,matches=matches,places=nearby,warnings=warnings,degraded=degraded,
+        eligible_ids = {s["restaurant_id"] for items in state.get("sets",{}).values() for s in items}
+        eligible = [{"restaurant_id":rid, "name":state["menus"][rid]["restaurant"]["name"],
+                     "distance_m":matches[rid].get("distance_m")} for rid in eligible_ids]
+        return dict(sets_by_budget=valid,matches=matches,places=nearby,eligible_restaurants=eligible,warnings=warnings,degraded=degraded,
                     timings_ms=metrics["ms"],calls=metrics["calls"])

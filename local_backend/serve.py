@@ -2,11 +2,10 @@ import asyncio
 from contextlib import asynccontextmanager
 from decimal import Decimal
 import logging
-from typing import Annotated
 import httpx
 import sqlalchemy as sa
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from agents.orchestrator import Pipeline
 from agents.matching import distance_m, normalized
@@ -61,6 +60,9 @@ def make_app(engine=None,find=None,model=None):
             yield
         engine.dispose()
     app = FastAPI(title="Няма-Няма",lifespan=lifespan)
+
+    from database.api import account_routes
+    app.include_router(account_routes(engine))
 
     @app.post("/recommend")
     async def recommend(request:Request):

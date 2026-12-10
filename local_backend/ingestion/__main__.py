@@ -1,6 +1,7 @@
 import argparse
 import json
 import time
+from datetime import datetime,timezone
 from pathlib import Path
 import sqlalchemy as sa
 from database.schema_v1 import restaurants
@@ -29,6 +30,8 @@ def main():
     try:
         raw = args.file.read_bytes() if args.file else fetch(args.url,args.approved_host)
         metadata = json.loads(args.html_metadata.read_text(encoding="utf8")) if args.html_metadata else None
+        if args.url and metadata is not None:
+            metadata.update(source="official", source_url=args.url, fetched_at=datetime.now(timezone.utc).isoformat())
         snapshot = parse(raw,metadata)
         if args.restaurant_id:
             with engine.connect() as conn:

@@ -1,2 +1,1 @@
-fastmcp
-pydantic
+-r ../requirements.txt

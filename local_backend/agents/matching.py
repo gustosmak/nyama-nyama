@@ -7,12 +7,12 @@ from database.schema_v1 import restaurants
 
 def normalized(value):
     text = re.sub(r"\b(ооо|ип|кафе|ресторан)\b", " ", str(value or "").casefold())
-    return " ".join(re.findall(r"[a-z0-9]+", unidecode(text).lower()))
+    return " ".join(re.findall(r"[a-z0-9]+", unidecode(text.replace("&"," ")).lower()))
 
 def address_key(value):
     text = re.sub(r"\b(москва|улица|ул|город|г|дом|д)\b", " ", str(value or "").casefold())
     text = re.sub(r"\b(корпус|корп|к)\.?\s*", "к", text)
-    return normalized(text).replace(" ", "")
+    return normalized(text).replace(" ", "").replace("kb","kv")
 
 def distance_m(a, b, c, d):
     x, y = math.radians(c-a), math.radians(d-b)

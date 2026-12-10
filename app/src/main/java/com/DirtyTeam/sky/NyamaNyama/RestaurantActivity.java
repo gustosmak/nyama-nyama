@@ -46,7 +46,7 @@ public class RestaurantActivity extends AppCompatActivity {
     public static void open(Context context, String restaurant, String travelTime, Integer distanceMeters) {
         Intent intent = new Intent(context, RestaurantActivity.class);
         intent.putExtra(EXTRA_NAME, restaurant);
-        intent.putExtra(EXTRA_TIME, travelTime == null || travelTime.isEmpty() ? "0 min" : travelTime);
+        intent.putExtra(EXTRA_TIME, travelTime == null || travelTime.isEmpty() ? "—" : travelTime);
         if (distanceMeters != null) {
             intent.putExtra(EXTRA_DISTANCE, distanceMeters);
         }
@@ -100,7 +100,7 @@ public class RestaurantActivity extends AppCompatActivity {
 
         String shownTime = getIntent().getStringExtra(EXTRA_TIME);
         if (shownTime == null || shownTime.isEmpty()) {
-            shownTime = "0 min";
+            shownTime = "—";
         }
         Integer distanceMeters = getIntent().hasExtra(EXTRA_DISTANCE)
                 ? getIntent().getIntExtra(EXTRA_DISTANCE, -1)

@@ -30,6 +30,9 @@ def fetch(url, approved_host):
     parts = urlsplit(url)
     if parts.scheme != "https" or parts.hostname != approved_host:
         raise ValueError("Expected the approved HTTPS feed host")
+    blocked = ("eda.yandex.ru","eda.yandex.com","market-delivery.yandex.ru","delivery-club.ru")
+    if any(parts.hostname == host or parts.hostname.endswith("."+host) for host in blocked):
+        raise ValueError("This delivery platform is excluded")
     agent = "NyamaMenuImporter"
     with httpx.Client(timeout=8,headers={"User-Agent":agent}) as client:
         robots = client.get(f"https://{parts.netloc}/robots.txt")

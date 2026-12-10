@@ -731,7 +731,7 @@ public class OffersActivity extends AppCompatActivity {
             offerHolder.name.setText(offer.name);
             offerHolder.name.setTypeface(bold);
             String travel = offer.travelTime == null || offer.travelTime.isEmpty()
-                    ? "0 min"
+                    ? (offer.distanceMeters == null ? "" : offer.distanceMeters + " м")
                     : offer.travelTime;
             offerHolder.name.setOnClickListener(v -> RestaurantActivity.open(
                     v.getContext(),

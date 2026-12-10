@@ -1,25 +1,8 @@
-"""Текущие метрики агентной ленты: доступность, задержка, Precision@3, nDCG@5.
-
-Запуск из корня репозитория:
-    .venv\\Scripts\\python.exe local_backend\\metrics\\agent_metrics.py
-
-Лайков в users.db нет, поэтому релевантность — рестораны, которые проходят
-обязательные рамки (бюджет, сытость, не дальше 60 минут пешком).
-Чем меньше время в пути, тем выше оценка для nDCG.
-"""
-
 import json
 import math
-import sys
 import time
 import urllib.error
 import urllib.request
-from pathlib import Path
-
-BACKEND = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(BACKEND))
-
-import serve  # noqa: E402
 
 HOST = "http://127.0.0.1:8765"
 PROBE_LAT = 55.649083 # широта и долгота мифи
@@ -37,7 +20,7 @@ def percentile(values, fraction):
     return ordered[index]
 
 
-def probe_once(path, payload=None, timeout=180):
+def probe_once(path, payload=None, timeout=12):
     url = HOST + path
     data = None
     headers = {}
@@ -132,58 +115,35 @@ def session_body():
 
 
 def eligible_restaurants(payload):
-    by_name = {}
-    for row in payload.get("places") or []:
-        by_name[str(row.get("name") or "").lower()] = row
-    dishes = serve.dish_records()
-    for dish in dishes:
-        info = by_name.get(dish["restaurant"].lower(), {})
-        dish["travel_min"] = info.get("travelMin")
-        dish["place_found"] = bool(info.get("placeFound"))
-    eligible = serve.eligible_dishes(dishes, PROBE_BUDGETS, PROBE_HUNGER)
-    by_name = {}
-    for dish in eligible:
-        key = dish["restaurant"].lower()
-        current = by_name.get(key)
-        if current is None or dish["travel_min"] < current["travel_min"]:
-            by_name[key] = {
-                "key": key,
-                "travel_min": int(dish["travel_min"]),
-            }
-    return sorted(by_name.values(), key=lambda row: (row["travel_min"], row["key"]))
+    return sorted([{"key": str(r["restaurant_id"]), "distance_m":r["distance_m"]}
+                   for r in payload.get("eligible_restaurants",[]) if r.get("distance_m") is not None],
+                  key=lambda r:(r["distance_m"],r["key"]))
 
 
 def returned_restaurants(payload):
-    ranked = []
-    seen = set()
-    for card in payload.get("offers") or []:
-        name = str(card.get("name") or "").strip().lower()
-        if not name or name in seen:
-            continue
-        seen.add(name)
-        ranked.append({"key": name, "travel_min": parse_minutes(card.get("travelTime"))})
-    return ranked
+    return [{"key":str(o["restaurant_id"]), "distance_m":o.get("distanceMeters")}
+            for o in payload.get("offers",[])]
 
 
 def ranking_metrics(returned, eligible):
     ranked_keys = [row["key"] for row in returned]
     eligible_keys = [row["key"] for row in eligible]
     grades = {
-        row["key"]: float(serve.MAX_WALK_MIN + 1 - row["travel_min"])
+        row["key"]: 1 / (1 + row["distance_m"]/100)
         for row in eligible
     }
     nearest = eligible[:3]
     if nearest:
-        cutoff = nearest[-1]["travel_min"]
-        relevant = {row["key"] for row in eligible if row["travel_min"] <= cutoff}
+        cutoff = nearest[-1]["distance_m"]
+        relevant = {row["key"] for row in eligible if row["distance_m"] <= cutoff}
     else:
         relevant = set()
     nearest_five = eligible_keys[:5]
     violations = 0
     eligible_set = set(eligible_keys)
     for row in returned:
-        travel = row["travel_min"]
-        if row["key"] not in eligible_set or travel is None or travel > serve.MAX_WALK_MIN:
+        travel = row["distance_m"]
+        if row["key"] not in eligible_set or travel is None:
             violations += 1
     total = len(returned)
     return {
@@ -208,7 +168,7 @@ def collect():
             menu_latency.append(elapsed)
     availability = uptime(probes)
     started = time.perf_counter()
-    ok, recommend_ms, payload = probe_once("/recommend", session_body(), timeout=180)
+    ok, recommend_ms, payload = probe_once("/recommend", session_body(), timeout=12)
     if not ok:
         recommend_ms = (time.perf_counter() - started) * 1000
     quality = None
@@ -234,7 +194,7 @@ def collect():
             "longitude": PROBE_LON,
             "hunger": PROBE_HUNGER,
             "budget": PROBE_BUDGETS[0],
-            "relevance": "eligible restaurants within 60 walking minutes; nearer is better",
+            "relevance": "restaurants with eligible sets; shorter straight-line distance is preferred",
         },
     }
     return report

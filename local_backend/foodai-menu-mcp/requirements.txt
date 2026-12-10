@@ -1,1 +1,1 @@
-fastmcp
+-r ../requirements.txt
