@@ -47,7 +47,7 @@ public final class DishStyle {
     public static List<BudgetCategory> segments(int price, List<BudgetCategory> categories) {
         List<BudgetCategory> matched = new ArrayList<>();
         for (BudgetCategory category : categories) {
-            if (price <= category.amount + 100) {
+            if (price <= category.amount) {
                 matched.add(category);
             }
         }
