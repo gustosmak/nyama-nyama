@@ -21,6 +21,13 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
+        if (UserPrefs.getCurrentUserId(this) != 0L) {
+            Intent home = new Intent(this, HomeActivity.class);
+            home.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(home);
+            finish();
+            return;
+        }
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         TextView title = findViewById(R.id.main_title_text);
@@ -34,14 +41,12 @@ public class MainActivity extends AppCompatActivity {
 
         Button loginButton = findViewById(R.id.login_button);
         Button registerButton = findViewById(R.id.register_button);
-        Button leaveButton = findViewById(R.id.leave_button);
-        AppFonts.applyMontserratBold(loginButton, registerButton, leaveButton);
+        AppFonts.applyMontserratBold(loginButton, registerButton);
 
         loginButton.setOnClickListener(v ->
                 startActivity(new Intent(this, LoginActivity.class)));
         registerButton.setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
-        leaveButton.setOnClickListener(v -> finishAffinity());
     }
 
     private void stretchTitleToScreenWidth(TextView title) {

@@ -107,3 +107,14 @@ fabric.properties
 *.out
 *.obj
 *.o
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.db
+*.db-*
+*.sqlite*
+.env.*
+!.env.example
