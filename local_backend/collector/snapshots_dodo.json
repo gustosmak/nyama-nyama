@@ -1,0 +1,1083 @@
+{
+ "restaurant": {
+  "name": "Додо Пицца",
+  "address": "Москва, сеть ресторанов",
+  "lat": 55.7558,
+  "lon": 37.6173
+ },
+ "source": "official",
+ "source_url": "https://dodopizza.ru/moscow",
+ "fetched_at": "2026-12-13T01:53:03.639706+00:00",
+ "ttl_hours": 8760,
+ "is_verified": true,
+ "dishes": [
+  {
+   "name": "Нежный лосось",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 59900
+  },
+  {
+   "name": "Дзинки-пицца",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 92900
+  },
+  {
+   "name": "Чикен бомбони",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 44900
+  },
+  {
+   "name": "Буба Пепперони Фреш",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 64900
+  },
+  {
+   "name": "Мясная",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 51500
+  },
+  {
+   "name": "Пепперони фреш",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 31500
+  },
+  {
+   "name": "Пепперони",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 39900
+  },
+  {
+   "name": "Чесночный цыпленок",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 31500
+  },
+  {
+   "name": "Терияки",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 39900
+  },
+  {
+   "name": "Сырная",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 31500
+  },
+  {
+   "name": "Пицца-мишка пепперони",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 44900
+  },
+  {
+   "name": "Ветчина и сыр",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 36500
+  },
+  {
+   "name": "Двойной цыпленок",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 38900
+  },
+  {
+   "name": "Креветка и песто",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 56500
+  },
+  {
+   "name": "Ветчина и грибы",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 39900
+  },
+  {
+   "name": "Аррива!",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 49900
+  },
+  {
+   "name": "Креветки со сладким чили",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 54500
+  },
+  {
+   "name": "Карбонара",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 51500
+  },
+  {
+   "name": "Жюльен",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 45900
+  },
+  {
+   "name": "Песто",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 49500
+  },
+  {
+   "name": "Бургер-пицца",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 41900
+  },
+  {
+   "name": "Сырный цыпленок",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 51500
+  },
+  {
+   "name": "Додо",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 58500
+  },
+  {
+   "name": "Гавайская",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 41900
+  },
+  {
+   "name": "Цыпленок барбекю",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 53500
+  },
+  {
+   "name": "Цыпленок ранч",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 52500
+  },
+  {
+   "name": "Маргарита",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 41900
+  },
+  {
+   "name": "Диабло",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 52500
+  },
+  {
+   "name": "Двойная пепперони",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 49900
+  },
+  {
+   "name": "Четыре сезона",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 63500
+  },
+  {
+   "name": "Овощи и грибы",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 41900
+  },
+  {
+   "name": "Додо микс",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 59900
+  },
+  {
+   "name": "Соберите свою пиццу",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 31500
+  },
+  {
+   "name": "Пицца из половинок",
+   "section": "Пиццы",
+   "kind": "main",
+   "price_kop": 41500
+  },
+  {
+   "name": "Двойное Чипси-комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 121500
+  },
+  {
+   "name": "Пицца и напиток",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 36900
+  },
+  {
+   "name": "Пять в одном",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 66900
+  },
+  {
+   "name": "3 пиццы 30 или 35 см",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 158900
+  },
+  {
+   "name": "2 пиццы",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 106500
+  },
+  {
+   "name": "3 любые пиццы",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 106900
+  },
+  {
+   "name": "Мишка-комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 49900
+  },
+  {
+   "name": "На всю семью",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 121900
+  },
+  {
+   "name": "Чикен бокс",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 36900
+  },
+  {
+   "name": "Покет-пицца и напиток",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 41500
+  },
+  {
+   "name": "Салат и закуска",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 57900
+  },
+  {
+   "name": "Четыре в одном",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 76900
+  },
+  {
+   "name": "Десерт и напиток",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 23900
+  },
+  {
+   "name": "Додо Бокс",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 51900
+  },
+  {
+   "name": "Сырники и напиток",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 31500
+  },
+  {
+   "name": "2 пиццы и напиток",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 102500
+  },
+  {
+   "name": "4 Закуски",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 103500
+  },
+  {
+   "name": "5 пицц",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 289900
+  },
+  {
+   "name": "7 пицц",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 428500
+  },
+  {
+   "name": "10 пицц",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 599500
+  },
+  {
+   "name": "2 соуса",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 8900
+  },
+  {
+   "name": "2 напитка",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 29900
+  },
+  {
+   "name": "2 фирменные закуски",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 54500
+  },
+  {
+   "name": "2 десерта",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 24900
+  },
+  {
+   "name": "2 кофе: Латте или Капучино",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 29900
+  },
+  {
+   "name": "Легендарное комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 185500
+  },
+  {
+   "name": "Римская пицца и закуска",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 81900
+  },
+  {
+   "name": "Римская Сырная",
+   "section": "Римские пиццы",
+   "kind": "main",
+   "price_kop": 56900
+  },
+  {
+   "name": "Римская Кон карне",
+   "section": "Римские пиццы",
+   "kind": "main",
+   "price_kop": 76500
+  },
+  {
+   "name": "Римская Пепперони",
+   "section": "Римские пиццы",
+   "kind": "main",
+   "price_kop": 61500
+  },
+  {
+   "name": "Римская Аррива!",
+   "section": "Римские пиццы",
+   "kind": "main",
+   "price_kop": 72900
+  },
+  {
+   "name": "Римская Песто",
+   "section": "Римские пиццы",
+   "kind": "main",
+   "price_kop": 75900
+  },
+  {
+   "name": "Римская Карбонара",
+   "section": "Римские пиццы",
+   "kind": "main",
+   "price_kop": 77900
+  },
+  {
+   "name": "Сырные палочки с чесноком",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 31900
+  },
+  {
+   "name": "Сырные палочки с песто",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 31900
+  },
+  {
+   "name": "Чипсы Lay’s Maxx",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 7900
+  },
+  {
+   "name": "Додстер",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 19900
+  },
+  {
+   "name": "Додстер Чилл Грилл",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 23900
+  },
+  {
+   "name": "Супермясной Додстер",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 24500
+  },
+  {
+   "name": "Острый Додстер",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 24500
+  },
+  {
+   "name": "Холодный чикен ролл",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 28500
+  },
+  {
+   "name": "Покет-пицца ветчина и сыр",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 32500
+  },
+  {
+   "name": "Покет-пицца чоризо барбекю",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 33900
+  },
+  {
+   "name": "Сырный Стартер",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 28900
+  },
+  {
+   "name": "Грибной Стартер",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 28900
+  },
+  {
+   "name": "Картофель из печи",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 15500
+  },
+  {
+   "name": "Картофель по-деревенски",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 15500
+  },
+  {
+   "name": "Додочизы",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 15500
+  },
+  {
+   "name": "Куриные наггетсы",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 13900
+  },
+  {
+   "name": "Куриные кусочки",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 23500
+  },
+  {
+   "name": "Куриные крылья барбекю",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 34500
+  },
+  {
+   "name": "Ланчбокс с куриными крыльями",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 42900
+  },
+  {
+   "name": "Хашбрауны",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 14500
+  },
+  {
+   "name": "Креветки",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 23900
+  },
+  {
+   "name": "Креветки терияки",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 39900
+  },
+  {
+   "name": "Макарошки с сыром",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 32500
+  },
+  {
+   "name": "Паста Карбонара",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 41500
+  },
+  {
+   "name": "Паста Песто",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 43500
+  },
+  {
+   "name": "Паста Креветка и песто",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 44500
+  },
+  {
+   "name": "Ланчбокс с куриными кусочками",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 37500
+  },
+  {
+   "name": "Салат Овощной микс",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 36500
+  },
+  {
+   "name": "Салат Цезарь",
+   "section": "Закуски",
+   "kind": "side",
+   "price_kop": 38500
+  },
+  {
+   "name": "Лёгкий обед",
+   "section": "Обеды",
+   "kind": "main",
+   "price_kop": 69900
+  },
+  {
+   "name": "Классический обед",
+   "section": "Обеды",
+   "kind": "main",
+   "price_kop": 48500
+  },
+  {
+   "name": "Сытный обед",
+   "section": "Обеды",
+   "kind": "main",
+   "price_kop": 74900
+  },
+  {
+   "name": "Основательный обед",
+   "section": "Обеды",
+   "kind": "main",
+   "price_kop": 106900
+  },
+  {
+   "name": "Капучино со вкусом Додобонов",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 14500
+  },
+  {
+   "name": "Кофе Карамельный капучино",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 14500
+  },
+  {
+   "name": "Кофе Ореховый латте",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 14500
+  },
+  {
+   "name": "Кофе Кокосовый латте",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 14500
+  },
+  {
+   "name": "Кофе Капучино",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 13500
+  },
+  {
+   "name": "Кофе Латте",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 13500
+  },
+  {
+   "name": "Кофе Американо",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 9900
+  },
+  {
+   "name": "Кофе Флэт уайт",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 13500
+  },
+  {
+   "name": "Какао",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 17500
+  },
+  {
+   "name": "Горячий сорбет Медовая груша-черника",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 22500
+  },
+  {
+   "name": "Айс капучино",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 28900
+  },
+  {
+   "name": "Таежный чай, 10 пакетиков",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 31500
+  },
+  {
+   "name": "Кофе в зернах — фирменная смесь",
+   "section": "Кофе и чай",
+   "kind": "drink",
+   "price_kop": 95500
+  },
+  {
+   "name": "Лимонад Дарителя",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 15500
+  },
+  {
+   "name": "Лимонад со вкусом Мармеладные мишки",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Бэйбичино",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 13500
+  },
+  {
+   "name": "Бэйбичино с карамелью",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 13500
+  },
+  {
+   "name": "Молочный коктейль малина-драгонфрут",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 28900
+  },
+  {
+   "name": "Лимонад голубика-лайм",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11900
+  },
+  {
+   "name": "Лимонад клубничный мохито",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11900
+  },
+  {
+   "name": "Молочный коктейль с печеньем Орео",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 28900
+  },
+  {
+   "name": "Классический молочный коктейль",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 24500
+  },
+  {
+   "name": "Клубничный молочный коктейль",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 28900
+  },
+  {
+   "name": "Шоколадный молочный коктейль",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 28900
+  },
+  {
+   "name": "Добрый Кола",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Добрый Кола без сахара",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Добрый Кола Дыня",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Добрый Лимон-Лайм",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Добрый Апельсин",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Rich Tea Черный с лимоном",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Rich Tea Зеленый",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Rich Tea Зеленый с манго",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Напиток Pulpy Апельсин",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 17500
+  },
+  {
+   "name": "Нектар Добрый мультифрукт",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 13900
+  },
+  {
+   "name": "Напиток Добрый апельсин-мандарин",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 13900
+  },
+  {
+   "name": "Сок Добрый Яблоко",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 13900
+  },
+  {
+   "name": "Нектар Добрый Яблоко–вишня–черноплодная рябина",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 29900
+  },
+  {
+   "name": "Вода BonaAqua негазированная",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 10000
+  },
+  {
+   "name": "Додо лимонад арбузный лайм",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16500
+  },
+  {
+   "name": "Додо морс вишня",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19900
+  },
+  {
+   "name": "Додо морс клюква",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19900
+  },
+  {
+   "name": "Додо морс чёрная смородина",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19900
+  },
+  {
+   "name": "Закуска и напиток",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 21900
+  },
+  {
+   "name": "Лёгкий завтрак",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 48900
+  },
+  {
+   "name": "Сытный завтрак",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 69900
+  },
+  {
+   "name": "Омлет с пепперони",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 25500
+  },
+  {
+   "name": "Омлет с ветчиной и грибами",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 25500
+  },
+  {
+   "name": "Омлет с томатами",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 21500
+  },
+  {
+   "name": "Омлет сырный",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 25500
+  },
+  {
+   "name": "Омлет с беконом",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 25500
+  },
+  {
+   "name": "Соберите свой омлет",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 21500
+  },
+  {
+   "name": "Сырники",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 19500
+  },
+  {
+   "name": "Чизкейк Нью-Йорк",
+   "section": "Завтраки",
+   "kind": "main",
+   "price_kop": 22900
+  },
+  {
+   "name": "Малинки в шоколаде",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 26900
+  },
+  {
+   "name": "Торт Шоколадно-малиновый",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 22500
+  },
+  {
+   "name": "Набор пирожных Макарон Ассорти",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 22500
+  },
+  {
+   "name": "Торт Рикотта с грушей",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 26900
+  },
+  {
+   "name": "Додобоны",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 18900
+  },
+  {
+   "name": "Бруслетики",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 24500
+  },
+  {
+   "name": "Пирожное со вкусом Лимончелло",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 22900
+  },
+  {
+   "name": "Пломбир Додокрошка",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 16900
+  },
+  {
+   "name": "Яблочный крамбл",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 22500
+  },
+  {
+   "name": "Слоенка с пломбирным соусом",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 16900
+  },
+  {
+   "name": "Тирамису",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 21900
+  },
+  {
+   "name": "Чизкейк карамельный с арахисом",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 22900
+  },
+  {
+   "name": "Шоколадный кукис",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 12500
+  },
+  {
+   "name": "Маффин Три шоколада",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 13900
+  },
+  {
+   "name": "Маффин Соленая карамель",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 13900
+  },
+  {
+   "name": "Фондан",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 26500
+  },
+  {
+   "name": "Буба Сырная",
+   "section": "Любят дети",
+   "kind": "main",
+   "price_kop": 64900
+  },
+  {
+   "name": "Буба Двойной цыпленок",
+   "section": "Любят дети",
+   "kind": "main",
+   "price_kop": 64900
+  },
+  {
+   "name": "Буба Маргарита",
+   "section": "Любят дети",
+   "kind": "main",
+   "price_kop": 64900
+  },
+  {
+   "name": "Тысяча островов",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 4900
+  },
+  {
+   "name": "Сырный",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 4900
+  },
+  {
+   "name": "Чесночный",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 4900
+  },
+  {
+   "name": "Барбекю",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 4900
+  },
+  {
+   "name": "Малиновый соус",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 4900
+  },
+  {
+   "name": "Сгущёнка в стиках, 7 г",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 1500
+  }
+ ]
+}

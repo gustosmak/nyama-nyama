@@ -1,0 +1,1035 @@
+{
+ "restaurant": {
+  "name": "Бургер Кинг",
+  "address": "Москва, сеть ресторанов",
+  "lat": 55.7558,
+  "lon": 37.6173
+ },
+ "source": "official",
+ "source_url": "https://burgerkingrus.ru/menu",
+ "fetched_at": "2026-12-13T01:41:56.130532+00:00",
+ "ttl_hours": 8760,
+ "is_verified": true,
+ "dishes": [
+  {
+   "name": "Айс Твист Клубничный",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 24900
+  },
+  {
+   "name": "Айс Твист Шоколадный",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 24900
+  },
+  {
+   "name": "Бургер Бокс (3 бургера)",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 34900
+  },
+  {
+   "name": "«Цоевый соус»",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 7900
+  },
+  {
+   "name": "Куриный Воппер с соусом Белые грибы",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 31900
+  },
+  {
+   "name": "Куриный Воппер",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 29900
+  },
+  {
+   "name": "Кинг Фри \"Воппер на огне\"",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 14900
+  },
+  {
+   "name": "Воппер с соусом Белые грибы",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 35400
+  },
+  {
+   "name": "Ангус Пита с соусом Белые грибы",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 62900
+  },
+  {
+   "name": "Ангус с соусом Белые грибы",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 67900
+  },
+  {
+   "name": "Ангус с соусом Белые грибы Двойной",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 82900
+  },
+  {
+   "name": "Роял Наггетсы Фри с соусом Белые грибы",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 42900
+  },
+  {
+   "name": "Биг Кинг Грибной",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 23900
+  },
+  {
+   "name": "Соус Лобстер Сливочный",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 7900
+  },
+  {
+   "name": "Огненное Комбо на двоих с Биг Кинг",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 119999
+  },
+  {
+   "name": "Премиальное комбо Малое",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 67900
+  },
+  {
+   "name": "Перекусить комбо Малое",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 38900
+  },
+  {
+   "name": "Классическое комбо Малое",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 44900
+  },
+  {
+   "name": "Поесть как следует комбо Малое",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 52900
+  },
+  {
+   "name": "Премиальное комбо Стандартное",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 72900
+  },
+  {
+   "name": "Перекусить комбо Стандартное",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 41900
+  },
+  {
+   "name": "Классическое комбо Стандартное",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 47900
+  },
+  {
+   "name": "Поесть как следует комбо Стандартное",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 55900
+  },
+  {
+   "name": "Премиальное комбо Большое",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 77900
+  },
+  {
+   "name": "Перекусить комбо Большое",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 44900
+  },
+  {
+   "name": "Классическое комбо Большое",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 49900
+  },
+  {
+   "name": "Поесть как следует комбо Большое",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 60900
+  },
+  {
+   "name": "6 соусов",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 19999
+  },
+  {
+   "name": "Сырный и Кисло-сладкий соусы",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 9900
+  },
+  {
+   "name": "2 кисло-сладких соуса",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 9900
+  },
+  {
+   "name": "2 сырных соуса",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 9900
+  },
+  {
+   "name": "2 соуса со скидкой",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 9999
+  },
+  {
+   "name": "Соус Сметанно-луковый",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7900
+  },
+  {
+   "name": "XXL соус 4 Сыра",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 13900
+  },
+  {
+   "name": "Соус Цезарь",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7900
+  },
+  {
+   "name": "Соус Сырный",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7400
+  },
+  {
+   "name": "Соус Сырный Пармезан",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7900
+  },
+  {
+   "name": "Соус Кисло-сладкий",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7400
+  },
+  {
+   "name": "Соус Чесночный",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7400
+  },
+  {
+   "name": "Острый Томатный соус",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7900
+  },
+  {
+   "name": "Соус Карри",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7900
+  },
+  {
+   "name": "Соус Горчичный",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7900
+  },
+  {
+   "name": "Соус 1000 островов",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7900
+  },
+  {
+   "name": "Кетчуп",
+   "section": "Соусы",
+   "kind": "other",
+   "price_kop": 7400
+  },
+  {
+   "name": "Ангус Пармеджано",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 62900
+  },
+  {
+   "name": "Ангус Пита Пармеджано",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 58900
+  },
+  {
+   "name": "Двойной Куриный Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 47900
+  },
+  {
+   "name": "Двойной Куриный Воппер с сыром",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 49900
+  },
+  {
+   "name": "Тройной Куриный Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 56900
+  },
+  {
+   "name": "Ангус Пармеджано Двойной",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 80900
+  },
+  {
+   "name": "Двойной Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 49900
+  },
+  {
+   "name": "Двойной Воппер с сыром",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 52900
+  },
+  {
+   "name": "Тройной Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 58900
+  },
+  {
+   "name": "Беконайзер Двойной",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 63900
+  },
+  {
+   "name": "Острый Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 33900
+  },
+  {
+   "name": "Воппер с соусом 4 Сыра",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 34400
+  },
+  {
+   "name": "Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 33900
+  },
+  {
+   "name": "Воппер с сыром",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 40900
+  },
+  {
+   "name": "Беконайзер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 45900
+  },
+  {
+   "name": "Воппер, Чизбургер, Напиток, Фри",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 66999
+  },
+  {
+   "name": "Биг Кинг Новый",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 19900
+  },
+  {
+   "name": "Биг Кинг Новый комбо",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 34999
+  },
+  {
+   "name": "Кинг Фри, Наггетсы, 2 Соуса",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 41999
+  },
+  {
+   "name": "Воппер Джуниор",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 19900
+  },
+  {
+   "name": "Чизбургер Грибной",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 12400
+  },
+  {
+   "name": "Чизбургер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 9900
+  },
+  {
+   "name": "Двойной Чизбургер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 27900
+  },
+  {
+   "name": "Гамбургер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 9400
+  },
+  {
+   "name": "Острый Куриный Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 30900
+  },
+  {
+   "name": "Куриный Воппер с сыром",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 36900
+  },
+  {
+   "name": "Чикен Пармезан",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 30900
+  },
+  {
+   "name": "Фиш Бургер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 24900
+  },
+  {
+   "name": "Чикенбургер Грибной",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 10400
+  },
+  {
+   "name": "Чикенбургер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 9400
+  },
+  {
+   "name": "Фиш Бургер Двойной",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 30900
+  },
+  {
+   "name": "Острый Куриный Воппер с сыром",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 37900
+  },
+  {
+   "name": "Острый Двойной Куриный Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 48900
+  },
+  {
+   "name": "Острый Двойной Куриный Воппер с сыром",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 50900
+  },
+  {
+   "name": "Острый Тройной Куриный Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 57900
+  },
+  {
+   "name": "Острый Ангус с соусом Белые грибы",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 68900
+  },
+  {
+   "name": "Острый Ангус с соусом Белые грибы Двойной",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 83900
+  },
+  {
+   "name": "Острый Двойной Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 50900
+  },
+  {
+   "name": "Острый Воппер с сыром",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 41900
+  },
+  {
+   "name": "Острый Двойной Воппер с сыром",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 53900
+  },
+  {
+   "name": "Острый Тройной Воппер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 59900
+  },
+  {
+   "name": "Острый Ангус Пармеджано",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 63900
+  },
+  {
+   "name": "Острый Ангус Пармеджано Двойной",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 81900
+  },
+  {
+   "name": "Острый Воппер Джуниор",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 20900
+  },
+  {
+   "name": "Острый Чизбургер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 10900
+  },
+  {
+   "name": "Острый Чикенбургер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 10400
+  },
+  {
+   "name": "Острый Чикен Пармезан",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 31900
+  },
+  {
+   "name": "Острый Гамбургер",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 10400
+  },
+  {
+   "name": "Острый Биг Кинг",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 21900
+  },
+  {
+   "name": "Острый Чизбургер Грибной",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 13400
+  },
+  {
+   "name": "Острый Чикенбургер Грибной",
+   "section": "Бургеры",
+   "kind": "main",
+   "price_kop": 11400
+  },
+  {
+   "name": "Куриный Воппер с соусом Рассол",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 31900
+  },
+  {
+   "name": "Куриный Воппер с соусом 4 Сыра",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 30900
+  },
+  {
+   "name": "Куриный Воппер с соусом Гриль",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 31900
+  },
+  {
+   "name": "Куриный Воппер с соусом Пармезан",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 30900
+  },
+  {
+   "name": "Воппер с соусом Рассол",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 34900
+  },
+  {
+   "name": "Воппер с соусом Пармезан",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 33900
+  },
+  {
+   "name": "Воппер с соусом Гриль",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 34900
+  },
+  {
+   "name": "Воппер Ролл с соусом Рассол",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 38900
+  },
+  {
+   "name": "Воппер Ролл с соусом Белые грибы",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 38900
+  },
+  {
+   "name": "Острый Воппер Ролл",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 37900
+  },
+  {
+   "name": "Воппер Ролл с соусом 4 Сыра",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 37900
+  },
+  {
+   "name": "Воппер Ролл с соусом Пармезан",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 37900
+  },
+  {
+   "name": "Воппер Ролл с соусом Гриль",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 38900
+  },
+  {
+   "name": "Воппер Ролл",
+   "section": "Вкусы Воппера",
+   "kind": "other",
+   "price_kop": 36900
+  },
+  {
+   "name": "Цезарь Ролл со стрипсами",
+   "section": "Роллы",
+   "kind": "main",
+   "price_kop": 35900
+  },
+  {
+   "name": "Шримп Ролл",
+   "section": "Роллы",
+   "kind": "main",
+   "price_kop": 48900
+  },
+  {
+   "name": "Фиш Ролл",
+   "section": "Роллы",
+   "kind": "main",
+   "price_kop": 26900
+  },
+  {
+   "name": "Кинг Фри",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 11900
+  },
+  {
+   "name": "Роял Наггетсы Фри XXL",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 37900
+  },
+  {
+   "name": "Картофель Деревенский",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 19900
+  },
+  {
+   "name": "Кинг Фри большой + 2 соуса",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 26499
+  },
+  {
+   "name": "Наггетсы \"Воппер на огне\"",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 19400
+  },
+  {
+   "name": "Наггетсы",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 15900
+  },
+  {
+   "name": "Креветки",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 64900
+  },
+  {
+   "name": "Крылышки",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 43900
+  },
+  {
+   "name": "Сырные Медальоны",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 19900
+  },
+  {
+   "name": "Луковые Кольца",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 20900
+  },
+  {
+   "name": "Стрипсы",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 49900
+  },
+  {
+   "name": "Закуска на выбор + 2 соуса",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 24999
+  },
+  {
+   "name": "Кинг Гоу Деревенский + Соус",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 24999
+  },
+  {
+   "name": "Кинг Гоу Наггетсы + Соус",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 24999
+  },
+  {
+   "name": "Кинг Букет «Крылышки XXL»",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 129900
+  },
+  {
+   "name": "Кинг Букет «Креветки»",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 117900
+  },
+  {
+   "name": "Кинг Букет «Снек-Микс»",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 100900
+  },
+  {
+   "name": "Кинг Букет «Большой Микс»",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 95900
+  },
+  {
+   "name": "Кинг Букет «Креветки XXL»",
+   "section": "Картофель и закуски",
+   "kind": "side",
+   "price_kop": 196900
+  },
+  {
+   "name": "Милкшейк \"Пломбир\"",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16400
+  },
+  {
+   "name": "Милкшейк Малиновый",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 18400
+  },
+  {
+   "name": "Милкшейк Шоколадный",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 18400
+  },
+  {
+   "name": "Эвервесс Кола",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19400
+  },
+  {
+   "name": "Эвервесс Кола без сахара",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19400
+  },
+  {
+   "name": "Эвервесс Кола Вишня",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19400
+  },
+  {
+   "name": "Фрустайл Апельсин",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19400
+  },
+  {
+   "name": "Фрустайл Лимон Лайм",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19400
+  },
+  {
+   "name": "Вода Аква Минерале без газа 0,5л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 17400
+  },
+  {
+   "name": "Вода Аква Минерале с газом 0,5л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 17400
+  },
+  {
+   "name": "Липтон",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19400
+  },
+  {
+   "name": "Липтон Грин",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 19400
+  },
+  {
+   "name": "Эвервесс Кола Ваниль в бут. 0,5л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 21900
+  },
+  {
+   "name": "Эвервесс Кола в бутылке 0,5л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 23900
+  },
+  {
+   "name": "Липтон Лимон в бутылке 0,5л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 21900
+  },
+  {
+   "name": "Липтон Зеленый Чай в бут. 0,5л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 21900
+  },
+  {
+   "name": "Фрустайл Лимон Лайм в бут. 0,5л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 21900
+  },
+  {
+   "name": "Фрустайл Апельсин в бутылке 0,5л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 21900
+  },
+  {
+   "name": "Flash Up",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16900
+  },
+  {
+   "name": "Энергетический напиток Адреналин Раш",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 18900
+  },
+  {
+   "name": "Сок J7 Апельсин-Мандарин 0,2 л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 10900
+  },
+  {
+   "name": "Сок J7 Яблочный 0,2 л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 10900
+  },
+  {
+   "name": "Адреналин без сахара",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 20900
+  },
+  {
+   "name": "Балтика №0 Безалкогольное Светл.",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 25900
+  },
+  {
+   "name": "Балтика №0 Безалкогольное Грейп.",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 25900
+  },
+  {
+   "name": "Латте Вишня В Шоколаде",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 23400
+  },
+  {
+   "name": "Капучино Вишня В Шоколаде",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 23400
+  },
+  {
+   "name": "Капучино",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 17400
+  },
+  {
+   "name": "Латте",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 17400
+  },
+  {
+   "name": "Кофе",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 15400
+  },
+  {
+   "name": "Чай зеленый",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11900
+  },
+  {
+   "name": "Чай черный",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11900
+  },
+  {
+   "name": "Кофе Глясе",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 20400
+  },
+  {
+   "name": "Двойной Эспрессо",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 10400
+  },
+  {
+   "name": "Кинг Фри + Рожок бесплатно",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 16999
+  },
+  {
+   "name": "Пирожок с вишней",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 16400
+  },
+  {
+   "name": "Сандэй",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 21900
+  },
+  {
+   "name": "Горячий Брауни",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 18400
+  },
+  {
+   "name": "Рожок",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 6900
+  }
+ ]
+}

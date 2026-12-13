@@ -1,0 +1,1999 @@
+{
+ "restaurant": {
+  "name": "Rostic's",
+  "address": "Москва, сеть ресторанов",
+  "lat": 55.7558,
+  "lon": 37.6173
+ },
+ "source": "official",
+ "source_url": "https://rostics.ru",
+ "fetched_at": "2026-12-13T01:20:28.542902+00:00",
+ "ttl_hours": 8760,
+ "is_verified": true,
+ "dishes": [
+  {
+   "name": "2 Рожка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 8700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/6a62f7f4-04bd-47a2-b92e-456df47f4828-1780910084060"
+  },
+  {
+   "name": "Маэстро Чиз Бургер классический",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 52600,
+   "description": "Нежная булочка бриошь, цельное куриное филе в оригинальной хрустящей панировке, большая сочная сырная котлета из моцареллы в панировке, свежие томаты, хрустящий салат айсберг и фирменный соус бургер. Двойное удовольствие для любителей курицы и сыра!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/1b1ac029-52f9-4716-ab0e-22eb21d8230c-1777273652273"
+  },
+  {
+   "name": "Ростмастер Чиз классический",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 54600,
+   "description": "Поджаренная на гриле пшеничная тортилья с цельным куриным филе в оригинальной хрустящей панировке, большой сочной сырной котлетой из моцареллы в панировке, сочными томатами, свежим салатом айсберг и фирменным соусом бургер. Сытное сочетание курицы и сыра!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/257c5c7a-f6c5-4fc9-aeeb-ac6e99f1f32b-1777274296036"
+  },
+  {
+   "name": "Веджи Чиз Ролл классический",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23200,
+   "description": "Поджаренная на гриле пшеничная тортилья с хрустящими сырными палочками в панировке, сочными томатами, свежим салатом айсберг и фирменным соусом бургер. Сочное сочетание свежих овощей и тающего сыра.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2ce81f44-af49-4f62-8707-6374a45d3db1-1777274346580"
+  },
+  {
+   "name": "Маэстро Веджи Бургер классический",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 35700,
+   "description": "Нежная булочка бриошь, большая сочная сырная котлета из моцареллы в хрустящей панировке, свежие томаты, хрустящий салат айсберг и фирменный соус бургер. Настоящее сырное удовольствие!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b25375d6-a52b-40bd-94ab-9f99351e6951-1777273689747"
+  },
+  {
+   "name": "Пара со скидкой: 2 Ростмастера",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 56300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0527dbf4-8329-4d3f-bba8-8e2b53fefdd7-1780920252804"
+  },
+  {
+   "name": "Комбо с Креветками",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 57300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/faac7bc4-0ae7-4cd1-b8a9-18fdb03f5cd3-1780920284420"
+  },
+  {
+   "name": "Комбо с Сырными палочками",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 49200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c80d450a-a40c-4cc4-a463-2436622000c8-1780920332747"
+  },
+  {
+   "name": "Комбо 6 Наггетсов",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 33400,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/82e2ba9f-2d96-4a63-87c3-39c15a699890-1780920361975"
+  },
+  {
+   "name": "Комбо 9 Наггетсов",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 37800,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/162d5a92-74d6-4a31-bb23-2b6057a47f12-1780920391221"
+  },
+  {
+   "name": "Комбо 5 Крыльев",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 50300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e0add224-0a3f-422e-8092-a253630fb9b9-1780920432191"
+  },
+  {
+   "name": "Комбо 8 Крыльев",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 63300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0716b07e-fe0b-4585-ab9a-0dd796dde1d3-1780920452459"
+  },
+  {
+   "name": "Комбо с Байтсами",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 43800,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/8eb0fc5c-9a4a-4d35-b01c-b09312f8720d-1780920473339"
+  },
+  {
+   "name": "Креветки и снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 48700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/43fb3b86-40af-41e2-b90b-5b607b298492-1781087051489"
+  },
+  {
+   "name": "Сырные палочки и снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 41600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/12829c93-f4c8-490a-a8b3-6fd9aa0b26e6-1781087034500"
+  },
+  {
+   "name": "2 Ростмастера и 2 снэка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 87100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/d650c2ca-6a38-4eaa-9810-b05060b963a8-1781087124004"
+  },
+  {
+   "name": "2 Биг Маэстро и 2 снэка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 98500,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/474dfe66-466b-472a-96aa-875d81a45aef-1781087101389"
+  },
+  {
+   "name": "Комбо 5 Стрипсов",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 50200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/3752de91-913b-464e-9a74-1f4f5850512b-1780920407582"
+  },
+  {
+   "name": "Айс Микс Дуэт",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 26500,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c5eb7c8a-5e91-41dc-894f-1ee48123e1b6-1781537581754"
+  },
+  {
+   "name": "Дабл Чикен оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 33000,
+   "description": "Два цельных куриных филе в оригинальной хрустящей панировке вместо булочек, между ними ароматный бекон, тающий сыр чеддер и фирменный соус бургер с маринованными огурчиками. Попробуй легендарный бургер без булок!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b79d505e-6b2b-4109-a03e-a1aec9d76778-1777273585241"
+  },
+  {
+   "name": "Дабл Чикен острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 33000,
+   "description": "Два цельных куриных филе в острой хрустящей панировке вместо булочек, между ними ароматный бекон, тающий сыр чеддер и фирменный соус бургер с маринованными огурчиками. Попробуй легендарный бургер без булок!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b6710f00-4a20-45e3-98dd-78d86b7a692b-1777273597820"
+  },
+  {
+   "name": "2 Молочных Милкшейка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 29200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/d588bcaa-0d3e-4291-a9bc-1d98dd05f6f8-1780930139379"
+  },
+  {
+   "name": "Мой Баскет с оригинальными ножками",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/86dbd5f7-e6bb-4b9b-8fe5-1fcc1879c304-1777276603674"
+  },
+  {
+   "name": "Мой Баскет со стрипсами",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ebd01ea5-cbd9-4fbd-9445-a4b409db7f94-1777276632848"
+  },
+  {
+   "name": "Мой Баскет со стрипсами острыми",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/55a34994-919a-4fc1-b4eb-a65b88cd91d1-1777276620757"
+  },
+  {
+   "name": "Мой Баскет с байтсами",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/eda66036-44d2-48e5-a651-4565bda1eece-1777276656326"
+  },
+  {
+   "name": "Мой Баскет с крылышками",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/64254922-db8d-4d1f-99c4-e02c35072e20-1777276644727"
+  },
+  {
+   "name": "Баскет 11 Крылышек + 11 Наггетсов",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 78300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ae8100be-3919-4cf8-a3f5-25b4c5701be2-1777276593452"
+  },
+  {
+   "name": "ЛанчБаскет 5 за 250",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 25000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/66ec8314-2a3a-4631-959e-4ed0febcd397-1780911625767"
+  },
+  {
+   "name": "ЛанчБаскет 5 за 300",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 30000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2e9eb4ca-def3-45a0-a1b9-db117adeb3d2-1780911640938"
+  },
+  {
+   "name": "ЛанчБаскет 5 за 350",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 35000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/141c4dd7-467d-457a-bdd0-9bf42d06d2e8-1780911701447"
+  },
+  {
+   "name": "ЛанчБаскет 5 за 400",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 40000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ae001446-769c-4a49-a1d4-431cd4852447-1780911737723"
+  },
+  {
+   "name": "ЛанчБаскет 5 за 450",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 45000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/61f49be0-112b-4686-8e9e-9860184c1ee7-1780911749921"
+  },
+  {
+   "name": "Шеф комбо с Наггетсами",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 61500,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/6509e7d3-a5cb-4f9c-8930-ac0d87702da6-1780920503042"
+  },
+  {
+   "name": "Чикен Микс",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 119700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/16ad8671-620b-4f7a-bdb4-97656424a5ec-1780920665929"
+  },
+  {
+   "name": "Большой Чикен Микс",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 139200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/86983863-29cd-4103-be11-016d39ecd3a2-1780920686032"
+  },
+  {
+   "name": "Ножки Оригинальные",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 27000,
+   "description": "Оригинальные куриные ножки с аппетитно хрустящей корочкой — это тот самый любимый вкус, как из детства. Вкусные, сытные и сочные Оригинальные Ножки способны утолить любой голод. Мясо на кости готовится по легендарному рецепту и обжаривается до появления маняще хрустящей корочки. Свежие и горячие — от них невозможно оторваться! Оригинальные ножки уже ждут тебя.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/47812b79-ab7c-44ed-a74e-971f3c6fe57a-1777275885000"
+  },
+  {
+   "name": "Острые Крылышки",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 31300,
+   "description": "Что мы о них знаем? Они хрустящие. Они бодряще острые. Они сочные и ароматные. Они просто легендарные! Они — это те самые острые куриные Крылышки с невероятно вкусной, острой, хрустящей панировкой. Ощущение волшебного и в меру острого вкуса ароматного мяса подарит настоящее наслаждение и приятно взбодрит. А как хрустит панировка — попробуйте устоять!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b596e960-ea77-4541-81e4-e68602973993-1777275912955"
+  },
+  {
+   "name": "Стрипсы Оригинальные",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 30300,
+   "description": "Вы уже пробовали те самые оригинальные стрипсы? Сочность этих нежных кусочков отборного куриного филе скрывается в хрустящей панировке. Заказывайте сытные и сочные стрипсы, чтобы ощутить хрустяще нежное совершенство вкуса. Хрустящего и сочного вам аппетита!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ea2105fc-0552-453b-8dd2-85354cb219dd-1777276063913"
+  },
+  {
+   "name": "Стрипсы Острые",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 30300,
+   "description": "В сочных, нежных, острых стрипсах нет ничего лишнего! Для вас мы обжариваем кусочки отборного куриного филе, в приготовлении которого у нас нет равных. Их острая хрустящая панировка, приготовленная по легендарному рецепту, никого не оставит равнодушным. Закажите острые Стрипсы и ощутите всю остроту хруста!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/7eef80b0-c244-4520-b170-5829001d0534-1777276074560"
+  },
+  {
+   "name": "Аква Минерале Актив Цитрус 0,5 л",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15100,
+   "description": ".",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/23a03fcd-7a87-4691-8ce3-5fa4a35d45dd-1775063606597"
+  },
+  {
+   "name": "Байтсы",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23800,
+   "description": "Байтсы — больше сочности, больше панировки, больше хруста! Отборное куриное филе вручную обсыпается панировкой, приготовленной по легендарному рецепту. Куриные байтсы — ароматные, сочные, в меру острые. Наслаждение в каждом кусочке!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e369fd98-70c5-4ae9-a265-e2fb4164458f-1777276010481"
+  },
+  {
+   "name": "Баскет S 12 Острых крылышек",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 62900,
+   "description": "В Баскете S для вас приготовлены острые Крылышки в хрустящей панировке. Баскет S с острыми Крылышками — это оригинальное ведерко с ароматной сочной курочкой, приготовленной по легендарному рецепту. Предлагаем насладиться этим пикантным нежным мясом на кости, перед которым никто не может устоять. Поесть быстро, сытно и остро  — это просто!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/9982f459-3e52-467a-bf0a-9b27e372ce40-1780326457669"
+  },
+  {
+   "name": "Баскет М 18 Острых крылышек",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 82900,
+   "description": "Баскет М с острыми Крылышками в ведерке среднего размера — то, что нужно для компании из 3-4 человек. Вас ждет незабываемый вкус пикантных сочных хрустящих Крылышек, которые приготовлены по легендарному рецепту. В приготовлении этого блюда у нас нет равных, убедитесь в этом сами. Поесть быстро, сытно и остро  — это просто!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/663ddc00-9177-45a7-ab40-453eaa5bcdb3-1777276409035"
+  },
+  {
+   "name": "Аква Минерале без газа 0,5 л",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15100,
+   "description": ".",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/fd903773-4d0f-4258-82d8-e5a71e59e602-1775063567329"
+  },
+  {
+   "name": "Аква Минерале с газом 0,5 л",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15100,
+   "description": ".",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/37287c6c-2fb0-4268-b880-cfb1ae216613-1775063554645"
+  },
+  {
+   "name": "Кетчуп Томатный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/4274f922-468b-4682-8346-8c810f43cb11-1775052143694"
+  },
+  {
+   "name": "Пирожок с вишней",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 9100,
+   "description": "Пирожок с вишней — это давно полюбившееся сочетание хрустящего поджаренного теста и вишневой начинки, сладкой, но с приятными нотками кислинки. Этот горячий десерт подарит очарование вкуса, заряд сил и удовольствие. Не зря его так любят и взрослые и дети. Твой горячий пирожок с вишней уже ждет тебя.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/62ce08ac-9fb8-48d5-a812-f677a51386c0-1777274529948"
+  },
+  {
+   "name": "Сок J7 яблочный 0,2 л",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 10900,
+   "description": ".",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/04896616-2c53-45d9-88cd-bc4b34e90247-1775063634956"
+  },
+  {
+   "name": "Соус Барбекю",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e0981456-14ba-42b9-ad13-e2f96ed4ec65-1775052115393"
+  },
+  {
+   "name": "Соус Кисло-Сладкий Чили",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e1c6b0c9-d992-40b4-83db-ce05a543d2d5-1775052071457"
+  },
+  {
+   "name": "Соус Сырный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/be33fa70-6f39-4c90-be75-746921a4be69-1775052046191"
+  },
+  {
+   "name": "Соус Терияки",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0c122a1c-507f-4c27-bc25-c24fe5d07d6b-1775051999432"
+  },
+  {
+   "name": "Соус Чесночный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c78d7f30-9f36-46c3-a374-357e9e3d74f1-1775052012341"
+  },
+  {
+   "name": "Картофель по-деревенски",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14600,
+   "description": "Никто не готовит картофель по-деревенски так, как делают это у нас! Предлагаем заказать Картофель по-деревенски и наслаждаться вкусно приготовленным любимым продуктом. Мягкие внутри и хрустящие снаружи, ароматные дольки картофеля не оставят равнодушными ни взрослых, ни детей. Купить Картофель по-деревенски можно в порциях по 80 или 135 грамм.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/6c970e37-35f0-4b3e-a37d-74755cb3b2e0-1777281948399"
+  },
+  {
+   "name": "Картофель фри",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 12000,
+   "description": "Закажите Картофель фри по вкусной цене! У нас он именно такой, каким любят его во всем мире — мягкий, рассыпчатый внутри и аппетитно хрустящий снаружи. Картофель нарезается крупными ломтиками и обжаривается в свежем фритюре. Для приготовления используются лучшие сорта.\nХрустящее и сочное блюдо с разными соусами ждет вас! Сколько стоит Картофель фри? Цена этого вкусного и питательного блюда, которое никого не оставляет равнодушным, зависит от размера порции.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0322a20e-47f9-4988-ba9d-69d2e71cfc6c-1777281913085"
+  },
+  {
+   "name": "Стрипсы и соус",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 21600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/8c9ae2c4-d7f7-4128-b268-458fa9b09837-1780908863307"
+  },
+  {
+   "name": "Ростмастер и наггетсы",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 40000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/5f6474e6-4935-41d1-9ffc-43e50791f0e6-1780908792486"
+  },
+  {
+   "name": "Шефбургер и наггетсы",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 30200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/cf1ad76a-dc73-4bf8-bca8-0d9efd41cd4e-1781087184990"
+  },
+  {
+   "name": "Маэстро и снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 36700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ddb157c8-90eb-496d-b540-2f1cd0827dfc-1780908714263"
+  },
+  {
+   "name": "Большой снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 28100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/55ff0213-4755-4525-8f1a-8ff1fe7beb84-1780908750008"
+  },
+  {
+   "name": "Пати Бокс",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 19000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/dee189b6-51a7-4fde-8f92-0ed7cf464f28-1777276937953"
+  },
+  {
+   "name": "Шеф Баскет оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 37000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/7de58ac0-184d-447e-8abc-a98ea1b2acca-1788380093338"
+  },
+  {
+   "name": "Ростмастер и картошка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 35100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2665dea4-bd42-400b-a4f1-a84267a10cae-1780908883589"
+  },
+  {
+   "name": "2 Шефбургера и 2 снэка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 61100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/fb736840-ce5e-487d-bde0-5aec67de0adf-1781087082032"
+  },
+  {
+   "name": "Шефролл и картошка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 27200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/a8f65aee-7bb4-4a6a-a45c-baae4fb8e256-1780908506032"
+  },
+  {
+   "name": "Шеф комбо со Стрипсами",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 61500,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e94c321f-0fb7-45c3-8017-38a0a516d590-1793645084786"
+  },
+  {
+   "name": "Чизкейк с солёной карамелью",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 28700,
+   "description": "Нежный чизкейк с солёно-сладкой карамелью.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c2132a89-368d-45dd-8c28-53de70fc3351-1777274573531"
+  },
+  {
+   "name": "Маффин со сгущёнкой",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14600,
+   "description": "Воздушный маффин с насыщенным шоколадным вкусом и с нежным кремом из варёной сгущёнки.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/291cb9f5-1edc-4807-85fd-86fbf5b24414-1777274593279"
+  },
+  {
+   "name": "Чай Lipton Зеленый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/9310892a-e5b7-43ee-8942-6167f9e53c2f-1775063024629"
+  },
+  {
+   "name": "Чай Lipton Лимон",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/3b2d251f-2d43-4a35-831c-2528162c6178-1775063073801"
+  },
+  {
+   "name": "Шеф Чизбургер оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 28400,
+   "description": "Булочка с кунжутом, легендарное цельное куриное филе в оригинальной хрустящей панировке, два ломтика сыра чеддер, свежий лук и хрустящие маринованные огурчики с кетчупом и горчичным соусом. Любимый вкус чизбургера, в котором ещё больше овощей, сыра и соуса!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/7fb48e3d-63b7-4db8-8fb2-e33ee8bebcbb-1777273758838"
+  },
+  {
+   "name": "Шеф Чизбургер острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 28400,
+   "description": "Булочка с кунжутом, цельное куриное филе в острой хрустящей панировке, два ломтика сыра чеддер, свежий лук и хрустящие маринованные огурчики с кетчупом и горчичным соусом. Любимый вкус чизбургера, в котором ещё больше овощей, сыра и соуса!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/377aac2c-9664-4a45-9d5e-90139964a382-1777273769832"
+  },
+  {
+   "name": "Шеф Сэндвич оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 52500,
+   "description": "Воздушная чиабатта с хрустящей корочкой, сочные куриные стрипсы в оригинальной хрустящей панировке, мраморная ветчина из индейки, два ломтика тающего сыра чеддер, свежие томаты и хрустящий салат айсберг под нежным соусом цезарь. Сытный и насыщенный вкус!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2108963f-b6e8-4896-b420-d8ba2015a0a4-1777273718299"
+  },
+  {
+   "name": "Шеф Сэндвич острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 52500,
+   "description": "Воздушная чиабатта с хрустящей корочкой, сочные куриные стрипсы в острой хрустящей панировке, мраморная ветчина из индейки, два ломтика тающего сыра чеддер, свежие томаты и хрустящий салат айсберг под нежным соусом цезарь. Сытный и насыщенный вкус с яркой острой ноткой!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/1fcde8d5-65bd-4e21-97ea-b126054b4bc7-1777273730195"
+  },
+  {
+   "name": "Шеф Сэндвич Лайт",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 41100,
+   "description": "Воздушная чиабатта с хрустящей корочкой, мраморная ветчина из индейки, два ломтика тающего сыра чеддер, свежие томаты и хрустящий салат айсберг под нежным соусом цезарь. Лёгкий, аппетитный и невероятно вкусный!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/f210a4ea-5c16-4efd-beac-49ddf70682b0-1777273740521"
+  },
+  {
+   "name": "Донат Клубничный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 13900,
+   "description": "Донат Клубничный – это не просто десерт. Это сладкое удовольствие со вкусом детства, вместе со всей его беззаботностью и неподдельным восторгом. Нежнейшее, тающее во рту тесто, в меру сладкая начинка и гладкая блестящая глазурь с красивой посыпкой. Он великолепен. Скорее заказывай Донат Клубничный и убедись, что счастье действительно есть!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/717ae14e-a3ca-4081-8314-dc64ec64d5d9-1777274540307"
+  },
+  {
+   "name": "Эвервесс Кола",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15700,
+   "description": "И снова с нами! Любимый напиток, который идеально подходит к хрустящей курочке.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/7c6c4a82-74c3-4356-920a-a3bd90e8fbfd-1779797807087"
+  },
+  {
+   "name": "Бабл Ти Зелёный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 26600,
+   "description": "Сочные джус боллы и освежающий холодный зеленый чай. Охладись со вкусом в ресторанах Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/55b42b44-492d-46e6-a50f-9e1c35ec9a7d-1796296681873"
+  },
+  {
+   "name": "Бабл Ти Лимон",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 26600,
+   "description": "Сочные джус боллы и освежающий холодный черный чай со вкусом лимона. Охладись со вкусом в ресторанах Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c4a7483a-6df6-4e39-b9d9-62456d295e93-1775117675670"
+  },
+  {
+   "name": "3 соуса по цене 2-х",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 11800,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/50b0975c-910c-4c1c-9d06-88b3013dd887-1775051827788"
+  },
+  {
+   "name": "2 Мороженых с топпингом",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 17600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/24ffd62f-5065-43ed-8461-c97ac16232ef-1780908648787"
+  },
+  {
+   "name": "Мороженое Дуэт",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 28100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/9235edab-b00d-46f8-acca-c5168b669c1d-1781537690847"
+  },
+  {
+   "name": "2 Ростмастера Чиз классических",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 93600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/faa80783-ba9c-41ba-a4ef-ce5810d5d69d-1780920713165"
+  },
+  {
+   "name": "Пиво Red Finch 2+1 б/а",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 46400,
+   "description": "Пиво Red Finch 2+1 б/а",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/a9ebf7c1-c76d-41a1-99a5-9ac6ce3a9296-1791480000415"
+  },
+  {
+   "name": "Мороженое Карамельное",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 12300,
+   "description": "Карамельное мороженое — это любимый десерт с мягкой карамелью, который легко перенесёт вас в беззаботное детство. Мягкое нежное мороженое с карамельным топпингом!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c32892f6-457a-46ec-b93c-e3f8092b9a0c-1780047279643"
+  },
+  {
+   "name": "Мороженое Шоколадное",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 12300,
+   "description": "Роскошь вкуса в простоте! И в сладости. Это мы про Шоколадное Мороженое. Вы можете попробовать нежнейшее мягкое мороженое с добавлением шоколадного топпинга — это настоящий вкус детства. Сделайте свой день еще чуточку счастливее — простые радости уже ждут вас в ближайшем ресторане.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/51e38721-7679-4dd4-8e37-b2137d52d508-1780047274666"
+  },
+  {
+   "name": "Мороженое Клубничное",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 12300,
+   "description": "Клубничное мороженое — это любимый десерт со вкусом летней ягоды, который легко сможет погрузить вас в беззаботное детство прямо посреди городской суеты. Мягкое нежное мороженое с клубничным топпингом, в меру сладкое и такое ароматное!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/79848077-a85f-4533-821a-fefadc72a38f-1780047261950"
+  },
+  {
+   "name": "Айс Микс Клубника",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15600,
+   "description": "Нежное мороженое с клубничным топпингом и с кусочками шоколадного печенья — отличный повод охладиться с удовольствием!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b3e1f85e-8607-410f-bd70-14d391e7cccb-1781537074999"
+  },
+  {
+   "name": "Айс Микс Карамель",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15600,
+   "description": "Нежное мороженое с карамельным топпингом и с кусочками шоколадного печенья — отличный повод охладиться с удовольствием!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/7da14b8d-f647-440c-869d-3f8111c5466b-1781537091233"
+  },
+  {
+   "name": "Айс Микс Шоколад",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15600,
+   "description": "Нежное мороженое с шоколадным топпингом и с кусочками шоколадного печенья — отличный повод охладиться с удовольствием!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/6540ed36-2284-4123-8141-0bd18db5003c-1781537083756"
+  },
+  {
+   "name": "Милкшейк Ваниль",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 17800,
+   "description": "Идеальные ванильные отношения могут быть только с Милкшейк Ваниль. Сладость и нежность в одном стакане. Просто, изысканно, вкусно и ничего лишнего. Взбитое мороженое с молоком и ваниль просто созданы друг для друга, а коктейль создан для тебя. Не пройди мимо него — нежный Милкшейк Ваниль уже ждет тебя.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/a00a1434-6a0f-4dcf-bc51-f9297ae7bcda-1779875334246"
+  },
+  {
+   "name": "Милкшейк Клубника",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 17800,
+   "description": "Хотите освежиться и зарядиться хорошим настроением? А почувствовать атмосферу лета в любое время года хотите? На это способен холодный и невероятно освежающий Милкшейк с клубникой. Клубнично-сливочный вкус и воздушная консистенция не оставляет равнодушными ни детей, ни взрослых. Окунитесь в атмосферу легкости и беззаботности вместе с Милкшейк Клубника",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ff0286b3-298c-46ea-b50a-24bf2dab9588-1779875800441"
+  },
+  {
+   "name": "Милкшейк Шоколадно-Ореховый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 17800,
+   "description": "Орех, шоколад, мороженое и взбитое молоко — ну чем не идеальное сочетание для настоящего наслаждения. Шоколадно-Ореховый Милкшейк — это вкус молочного шоколада с орехами в восхитительно нежной консистенции, настоящий вкус детства. Хочется пить, не останавливаясь. Так и не останавливайся, нежный, воздушный коктейль уже ждет тебя в ближайшем ресторане.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/1bfb2205-c5a7-49d5-ad6e-c19dfd7949df-1779876080248"
+  },
+  {
+   "name": "Комбо с Шеф Сэндвичем",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 70000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/697d3fc9-bc53-411b-999b-59c72fbeb31e-1779796161033"
+  },
+  {
+   "name": "Комбо с Шеф Сэндвичем Лайт",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 62200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/92a7e5e2-c1ff-4152-b152-69dd9247cf1b-1779796189956"
+  },
+  {
+   "name": "Комбо с Дабл Чикен",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 55300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/1a9e0398-f122-4d11-bb0d-cd3767f0dc58-1796485674457"
+  },
+  {
+   "name": "Шефбургер суперострый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23800,
+   "description": "Обжигающе острый Шефбургер с булочкой с кунжутом, сочным куриным филе в острой панировке, маринованными огурцами, свежим салатом айсберг, луком, соусом бургер и специальным острым соусом. Открой новые грани острых ощущений вместе с суперострой линейкой. Только в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/8791f12c-bb75-4e55-9a83-fe49c2d48867-1780341011750"
+  },
+  {
+   "name": "Биг Маэстро Бургер суперострый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 42100,
+   "description": "Обжигающе острый Биг Маэстро — большая булочка бриошь, три сочных куриных стрипса в острой панировке, два ломтика сыра чеддер, свежие томаты, хрустящий салат айсберг, маринованные огурчики, соус бургер и особый острый соус. Открой новые грани острых ощущений вместе с суперострой линейкой. Только в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/063b279f-01b5-4020-8481-0b673d694cb8-1780340946243"
+  },
+  {
+   "name": "Шефролл суперострый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 26600,
+   "description": "Обжигающе острый Шефролл — поджаренная на гриле пшеничная тортилья с легендарными куриными стрипсами в острой панировке, сочными томатами, свежим салатом айсберг, нежным майонезным соусом и специальным острым соусом. Открой новые грани острых ощущений вместе с суперострой линейкой. Только в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/77a3d60e-2b06-40d2-83e1-875d57115d4c-1780341079543"
+  },
+  {
+   "name": "Ростмастер суперострый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 34200,
+   "description": "Обжигающе острый Ростмастер — большой и сытный ролл с цельным куриным филе в острой хрустящей панировке, картофелем по-деревенски, сочными томатами, свежим салатом айсберг, тающим сыром чеддер, нежным майонезным соусом и специальным острым соусом в поджаренной на гриле пшеничной тортилье. Открой новые грани острых ощущений вместе с суперострой линейкой. Только в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/136b8304-6dfd-4ab9-aa5d-23ad2aaac525-1780340907625"
+  },
+  {
+   "name": "Шефбургер Де Люкс суперострый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 26000,
+   "description": "Обжигающе острый Шефбургер Де Люкс с булочкой с кунжутом, сочным куриным филе в острой панировке, ароматным беконом, маринованные огурчики, свежим салатом айсберг, луком, тающим сыром чеддер, соусом бургер и специальным острым соусом. Открой новые грани острых ощущений вместе с суперострой линейкой. Только в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ce536956-53b2-455e-a1ed-8d5bce35465d-1780341048812"
+  },
+  {
+   "name": "Шеф Сэндвич суперострый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 55400,
+   "description": "Обжигающе острый Шеф Сэндвич — воздушная чиабатта с хрустящей корочкой, два сочных куриных стрипса в острой панировке, мраморная ветчина из индейки, тающий сыр чеддер, свежие томаты, хрустящий салат айсберг, нежный соус цезарь и специальный острый соус. Открой новые грани острых ощущений вместе с суперострой линейкой. Только в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/65093b2a-3c35-488d-8202-89bb8a41b405-1780329450522"
+  },
+  {
+   "name": "Баскет Дуэт Оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 68900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/4c9537d0-3932-4cad-b22a-481e0f5d49b7-1777276465240"
+  },
+  {
+   "name": "Баскет L 24 Острых крылышка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 98700,
+   "description": "Баскет L с острыми Крылышками  — это оригинальное ведерко с вкуснейшими Крылышками в острой панировке. Для вас - нежнейшее мясо на кости. С размером Баскета L голодным не останется никто! Поесть быстро, сытно и остро  —  это просто!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/85763b0e-5294-4e3f-a0e0-81a1b3540ba1-1777276425583"
+  },
+  {
+   "name": "Экспресс комбо - для Первопроходцев",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 31600,
+   "description": "Первопроходец, путь далёк, а энергия не бесконечна. Мы собрали для тебя «Экспресс комбо» — любимая курочка ROSTIC'S, хрустящая картошка фри, сочные наггетсы и напиток на выбор. В каждом комбо ты найдёшь один из четырех лимитированных брелоков с персонажами Honkai: Star Rail. Собери всю коллекцию и пусть это путешествие приведёт нас к звёздам!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0ec2c786-81db-4f8a-9f14-53fba20d34e9-1785490984843"
+  },
+  {
+   "name": "Дабл Чикен Чиз оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 57100,
+   "description": "Попробуй легендарный бургер без булок теперь ещё и с сырной котлетой! Два цельных куриных филе в хрустящей оригинальной панировке, между курочкой большая сочная сырная котлета, бекон, нежный ломтик сыра Чеддер и уникальный соус бургер с маринованными огурчиками!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ace231cf-5a00-47aa-93c2-0dfdf85d841d-1786607333063"
+  },
+  {
+   "name": "Дабл Чикен Чиз острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 57100,
+   "description": "Попробуй легендарный бургер без булок теперь ещё и с сырной котлетой! Два цельных куриных филе в хрустящей острой панировке, между курочкой большая сочная сырная котлета, бекон, нежный ломтик сыра Чеддер и уникальный соус бургер с маринованными огурчиками!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b4fd1635-f2ed-4bcb-8c92-909cc637355a-1786607326184"
+  },
+  {
+   "name": "Чикен комбо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 17900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0cd58559-7ba5-4096-8300-05afe1bfb34a-1788182743339"
+  },
+  {
+   "name": "Пирожок Малина-Крем-чиз",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 11000,
+   "description": "Хрустящее тесто, сочная малиновая начинка и нежный крем-чиз — яркий ягодно-сливочный дуэт с приятной кислинкой. Попробуй новинку в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2ebd9cf9-a4e3-493b-bf37-3ec9d447271d-1788105950304"
+  },
+  {
+   "name": "Баскет Фри Дуэт",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 24300,
+   "description": "Не можешь выбрать между мягким, рассыпчатым внутри и аппетитно хрустящим снаружи любимым картофелем фри и ароматными дольками картофеля по-деревенски? Баскет Фри Дуэт с двумя видами картофеля специально для тебя!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/af6ed625-6c26-4903-a115-b59751e2fbaa-1777281962909"
+  },
+  {
+   "name": "Эвервесс Кола 0,5 л",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 16400,
+   "description": "И снова с нами! Любимый напиток, который идеально подходит к хрустящей курочке.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/784c2ab6-152b-4e56-a06a-e0d47555035f-1775063269392"
+  },
+  {
+   "name": "Фрустайл Апельсин",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15700,
+   "description": "Лимонад Фрустайл Апельсин - удовольствие с первого глотка! Цитрусовый напиток отлично освежает и создает солнечное настроение в любое время года.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/be1be902-11e3-46d8-b56f-6a6dadf02a1c-1775063446664"
+  },
+  {
+   "name": "Фрустайл Лимон-Лайм",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15700,
+   "description": "Лимонад Фрустайл Лимон-Лайм - это то, что тебе нужно. Освежающий и прохладный напиток отлично утолит жажду и наполнит жизнь новыми красками.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b0374abc-8e6c-4488-ab9a-a3de8a662e40-1775063495884"
+  },
+  {
+   "name": "Комбо Капибарчики",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 37500,
+   "description": "Встречай классную новинку! Комбо Капибарчики — это любимые продукты с курочкой из меню ROSTIC'S, хрустящая картошка фри и напиток на выбор, а также коллекция милых и забавных капибар. Серия игрушек состоит из 8 веселых персонажей.\nУспей собрать всю коллекцию в ROSTIC'S !",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/9f63fd4b-c576-4bdf-a318-142863ab3602-1788184571337"
+  },
+  {
+   "name": "Чикенбургер и напиток",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/f201d0ae-8fd3-4996-9e1b-df56a1c7dccf-1781087248289"
+  },
+  {
+   "name": "Брелок Honkai: Star Rail",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 9400,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/29911521-1999-46f6-ab43-328ed0c25bd7-1790058175410"
+  },
+  {
+   "name": "Капучино Кленовый Пекан",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 22700,
+   "description": "Ароматный капучино с насыщенным вкусом кленового сиропа и теплой ореховой нотой пекана. Наслаждайся вкусами сезона в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/d3c34109-afee-4351-b740-aa0313dd0ba1-1790595380742"
+  },
+  {
+   "name": "Латте Кленовый Пекан",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 22700,
+   "description": "Нежный латте с насыщенным вкусом кленового сиропа и теплой ореховой нотой пекана. Наслаждайся вкусами сезона в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/92abfbf0-42a3-4ea7-ab5f-724fce9de3e0-1790595436565"
+  },
+  {
+   "name": "Раф Кленовый Пекан",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23200,
+   "description": "Густой кремовый раф с насыщенным ореховым вкусом кленового пекана и шапочкой из нежного мороженого. Наслаждайся вкусами сезона в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0a5c5465-57d2-43d1-8ecb-6e2e2fc63748-1795157722354"
+  },
+  {
+   "name": "Пунш Малина-Ежевика",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14900,
+   "description": "Согревающий ягодный пунш со вкусом спелой малины и ежевики. Наслаждайся вкусами сезона в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0db1ec46-f680-4ff2-867f-92e406fa97d6-1796044642108"
+  },
+  {
+   "name": "Бабл Лимонад Малина-Ежевика",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 27100,
+   "description": "Сочные джус боллы и освежающий лимонад со вкусом спелой малины и ежевики. Наслаждайся вкусами сезона в Rostic's!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/35b6fd9d-ebaf-4c6f-ade1-806c96b7af9d-1790595493158"
+  },
+  {
+   "name": "2 Брелока Honkai: Star Rail",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 16800,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/571a5646-ed6f-4f1d-a764-57fc847356d8-1792132017118"
+  },
+  {
+   "name": "Шефбургер оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14900,
+   "description": "Воздушная булочка с кунжутом, цельное куриное филе в оригинальной хрустящей панировке, сочные томаты, свежий салат айсберг и нежный соус цезарь.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/91a7df21-cae1-4432-8d90-5609cb32dea4-1793697679972"
+  },
+  {
+   "name": "Шефбургер острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14900,
+   "description": "Воздушная булочка с кунжутом, цельное куриное филе в острой панировке, маринованные огурчики, салат айсберг, свежий лук и фирменный соус бургер. Яркий вкус с приятной остротой.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e29ce402-c09d-4e78-8a10-94671920a003-1794233522652"
+  },
+  {
+   "name": "Чикен мини-бургер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 6600,
+   "description": "Воздушная мини-булочка, легендарные куриные байтсы, маринованные огурцы в сочетании со сливочным соусом бургер. Когда хочется что-то вкусное и небольшое!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/9fb3b255-7744-4408-aef8-4c44230e2a72-1793641859563"
+  },
+  {
+   "name": "Мини чикен комбо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 13900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e7f0d5fa-e516-405b-8faf-a5446ddad13a-1793262161610"
+  },
+  {
+   "name": "Комбо с двумя чикен мини-бургерами",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 35200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/dd6f4bb8-da63-4e40-b8f5-5374ce6b54ce-1793641339003"
+  },
+  {
+   "name": "Маэстро Бургер Чиз Чеддер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 54100,
+   "description": "Воздушная булочка бриошь, легендарное куриное филе в оригинальной панировке, хрустящий салат айсберг, свежие томаты и сочная, большая сырная котлета с нежным соусом со вкусом сыра чеддер!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b7776150-3fd1-45bf-9a3d-1ba4442d10a0-1793258008288"
+  },
+  {
+   "name": "Шефролл оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14900,
+   "description": "Поджаренная на гриле пшеничная тортилья с легендарными куриными стрипсами в оригинальной хрустящей панировке, сочными томатами, свежим салатом айсберг и нежным майонезным соусом. Вкусный и сытный перекус в удобном формате!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/f26f18c1-c1c1-42d8-88e9-aac161915ccb-1793782613093"
+  },
+  {
+   "name": "Шефролл острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14900,
+   "description": "Поджаренная на гриле пшеничная тортилья с легендарными куриными стрипсами в острой хрустящей панировке, сочными томатами, свежим салатом айсберг и нежным майонезным соусом. Вкусный и сытный перекус в удобном формате!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ff5b7ae4-3921-43c7-8c12-2d512b674d80-1793701367792"
+  },
+  {
+   "name": "Ростмастер оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 21900,
+   "description": "Большой и сытный ролл с цельным куриным филе в оригинальной хрустящей панировке, картофелем по-деревенски, сочными томатами, свежим салатом айсберг и тающим сыром чеддер под нежным майонезным соусом. Всё это в пшеничной тортилье, поджаренной на гриле и свёрнутой фирменным способом.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/3d37b0cf-e7c3-489f-881c-a7d9cf45326d-1793701472760"
+  },
+  {
+   "name": "Ростмастер острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 21900,
+   "description": "Большой и сытный ролл с цельным куриным филе в острой хрустящей панировке, картофелем по-деревенски, сочными томатами, свежим салатом айсберг и тающим сыром чеддер под нежным майонезным соусом. Всё это в пшеничной тортилье, поджаренной на гриле и свёрнутой фирменным способом.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/23b1ad10-5984-4b10-99e0-7e493f121fd1-1793701616621"
+  },
+  {
+   "name": "Шеф Баскет с Doritos®️",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 51500,
+   "description": "Попробуй новый уровень хруста с Шеф Баскет с Doritos®️! 1 Ножка, 2 Острых Крылышка, 3 Наггетса, Байтсы и хрустящие начос Doritos со вкусом сыра!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/155e60d1-59fb-4d8c-82de-6b1c0194d422-1793196197334"
+  },
+  {
+   "name": "Кесадилья с Doritos®️",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 26700,
+   "description": "Попробуй новый уровень хруста с Кесадильей с Doritos®️! Поджаренная лепёшка, легендарные куриные стрипсы в оригинальной панировке, хрустящие начос Doritos®️ со вкусом \"сливочный сыр\"!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/34202b2a-570d-4cd7-a7db-811e19c9e0d1-1793196092805"
+  },
+  {
+   "name": "Маэстро Веджи Чиз Чеддер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 37800,
+   "description": "Воздушная булочка бриошь, хрустящий салат айсберг, свежие томаты и сочная, большая сырная котлета с нежным соусом со вкусом сыра чеддер!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/dde5ef34-6a6d-45ff-9a1c-ce0a6744707e-1793258098336"
+  },
+  {
+   "name": "Ростмастер Чиз Чеддер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 55700,
+   "description": "Поджаренная лепёшка, легендарное куриное филе в оригинальной панировке, хрустящий салат айсберг, свежие томаты и сочная, большая сырная котлета с нежным соусом со вкусом сыра чеддер!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b0742b6a-2305-4423-bd84-1c8555be74c9-1793258133595"
+  },
+  {
+   "name": "Веджи Ролл Чиз Чеддер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23700,
+   "description": "Поджаренная пшеничная тортилья, сочные томаты и салат айсберг, аппетитные палочки из тянущегося сыра в хрустящей панировке с нежным соусом со вкусом сыра чеддер!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/51ff72c9-ad51-4275-af9d-bf0f757143ee-1793258206341"
+  },
+  {
+   "name": "2 Ростмастера Чиз Чеддер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 100300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/567d73f0-da49-4953-89ee-5afe84824437-1793644729477"
+  },
+  {
+   "name": "Картофель фри Чиз Чеддер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 25400,
+   "description": "Хрустящий картофель фри в сочетании с нежным соусом со вкусом сыра чеддер и жареным луком.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/60c84821-800f-4a45-a0d5-2b44eadc20b9-1793258295511"
+  },
+  {
+   "name": "Картофельные дольки Чиз Чеддер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 25400,
+   "description": "Сочные и хрустящие картофельные дольки в сочетании с нежным соусом со вкусом сыра чеддер и жареным луком.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/6a737c31-0ddc-45a4-8bcd-ee085e1f108e-1793258316301"
+  },
+  {
+   "name": "Маэстро Бургер оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 24400,
+   "description": "Нежная булочка бриошь, цельное сочное куриное филе в оригинальной хрустящей панировке, два ломтика сыра чеддер, хрустящие маринованные огурчики, салат айсберг и фирменный соус бургер. Сливочный, сочный и насыщенный вкус.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/535efbb0-a90f-422b-ad1a-56b9c4980be9-1793703904253"
+  },
+  {
+   "name": "Маэстро Бургер острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 24400,
+   "description": "Нежная булочка бриошь, цельное сочное куриное филе в острой хрустящей панировке, два ломтика сыра чеддер, хрустящие маринованные огурчики, салат айсберг и фирменный соус бургер. Сливочный вкус с яркой острой ноткой.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/da3d0e8d-4716-4d43-ab1b-99cfec37caa4-1793704025801"
+  },
+  {
+   "name": "Терияки ролл с креветками",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 24600,
+   "description": "Сочные королевские креветки в тонкой хрустящей панировке, свежие томаты и хрустящий салат айсберг с нежным майонезным соусом и сладко-солёным соусом Терияки в поджаренной на гриле пшеничной тортилье.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/94cde125-cb15-42e6-8a79-0a66490ef5f5-1793704290996"
+  },
+  {
+   "name": "Шефролл Де Люкс оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 21600,
+   "description": "Поджаренная на гриле пшеничная тортилья с  сочными куриными стрипсами в оригинальной хрустящей панировке, ароматным беконом, тающим сыром чеддер, свежим луком, хрустящими маринованными огурчиками, кетчупом и горчичным соусом. Сытный ролл с ярким вкусом!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b86f5215-3503-4ab8-be4e-47a1b5ef866c-1793707903311"
+  },
+  {
+   "name": "Шефролл Де Люкс острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 21600,
+   "description": "Поджаренная на гриле пшеничная тортилья с сочными куриными стрипсами в острой хрустящей панировке, ароматным беконом, тающим сыром чеддер, свежим луком, хрустящими маринованными огурчиками, кетчупом и горчичным соусом. Сытный ролл с ярким вкусом!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/28cf45ce-d771-4cb7-8d9c-cf4be7493f1a-1793708000110"
+  },
+  {
+   "name": "Мега Ролл оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 31500,
+   "description": "Большая поджаренная пшеничная тортилья, три сочных куриных стрипса в оригинальной хрустящей панировке, картофель фри, свежие томаты, маринованные огурчики и салат коул слоу с кетчупом и майонезным соусом. Максимум начинки и сытности!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e8383e68-d15d-473b-adc5-6295d6c81fa7-1793708104874"
+  },
+  {
+   "name": "Мега Ролл острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 31500,
+   "description": "Большая поджаренная пшеничная тортилья, три сочных куриных стрипса в острой хрустящей панировке, картофель фри, свежие томаты, маринованные огурчики и салат коул слоу с кетчупом и майонезным соусом. Максимум начинки и сытности с яркой острой ноткой!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c48bf0af-ebce-47a3-b8c1-d72e473d804e-1776882076484"
+  },
+  {
+   "name": "Баскет Картофель фри",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 20700,
+   "description": "Закажите Картофель фри по вкусной цене! У нас он именно такой, каким любят его во всем мире — мягкий, рассыпчатый внутри и аппетитно хрустящий снаружи. Картофель нарезается крупными ломтиками и обжаривается в свежем фритюре. Для приготовления используются лучшие сорта.\nХрустящее и сочное блюдо с разными соусами ждет вас! Сколько стоит Картофель фри? Цена этого вкусного и питательного блюда, которое никого не оставляет равнодушным, зависит от размера порции.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/1f89e632-a4b0-45a7-9b17-e3aa1f62a251-1793781683069"
+  },
+  {
+   "name": "Сырные палочки",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 25000,
+   "description": "Сырные палочки - это нежнейший тянущийся сыр моцарелла, обжаренный в хрустящей панировке! Идеальный перекус с любимым соусом!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/31b6984c-8b98-401e-abe3-d0503c1a126e-1793781781145"
+  },
+  {
+   "name": "Байтсы средние",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 19000,
+   "description": "Байтсы — больше сочности, больше панировки, больше хруста! Отборное куриное филе вручную обсыпается панировкой, приготовленной по легендарному рецепту. Куриные байтсы — ароматные, сочные, в меру острые. Наслаждение в каждом кусочке!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/424836e2-bbaf-4b08-88fa-c556a51983fd-1793781832063"
+  },
+  {
+   "name": "Наггетсы 6 шт",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 9800,
+   "description": "Ароматные и сочные Чикен Наггетсы из отборного куриного филе в тонкой хрустящей панировке! Закажите 3, 6, 9 или 18 Чикен Наггетсов и наслаждайтесь любимой закуской, которая понравится точно всем!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c68c82c1-fe94-4aea-933e-714223c7eab9-1793781873308"
+  },
+  {
+   "name": "Кофе Американо средний",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 9200,
+   "description": "Кофе Американо – понятный и классический вкус. В нем нет ничего лишнего, только божественный вкус ароматного свежесваренного кофе, разбавленного водой для придания напитку нежности.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/fe41cf61-d71e-42b6-84d0-3be51201a5b9-1793781988863"
+  },
+  {
+   "name": "Кофе Капучино",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 12600,
+   "description": "Разве можно отказаться от свежесваренного кофе Капучино, купленного для перекуса в уютной обстановке ресторана или с собой в дорогу? Вот и мы считаем, что нет. Ароматный эспрессо с нежной густой пенкой - популярная классика кофейных напитков. За ним хочется возвращаться снова и снова!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2f4df5a6-47c6-45c5-aea0-587dedb99a02-1793782056365"
+  },
+  {
+   "name": "Кофе Латте",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 12600,
+   "description": "Больше нежности, больше молока! Это мы о кофе Латте. Напиток с мягким и приятным сливочным вкусом, где молоко утонченно подчеркивает аромат эспрессо, а на поверхности находится воздушная и ароматная пенка. С любовью варим свежий кофе Латте для настоящих ценителей мягкости!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e9f61404-e63f-4860-ba72-52343f862940-1793782105776"
+  },
+  {
+   "name": "Пара со скидкой: 2 Шефролла Джуниор",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 26800,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ef3eb059-89a0-464a-8705-c9157fec597c-1793782163706"
+  },
+  {
+   "name": "Пара со скидкой: 2 Шефролла Де Люкс",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 38900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b8b7b612-c77e-457d-ab5b-e58f3a43d5a1-1793782192998"
+  },
+  {
+   "name": "Пара со скидкой: 2 Дабл Чикен",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 47500,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/48f3b5e5-1eed-436e-bf90-68429b548a2f-1793782224120"
+  },
+  {
+   "name": "Баскет Года Дуэт Оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 113900,
+   "description": "Баскет Года: легендарное возвращение уникального дизайна железного баскета для хрустящей и сочной курочки! Успей получить Баскет Года Дуэт оригинальный\n1. Покупай Баскет Года и получи скретч-карточку с уникальным кодом до 31.12.2026 \n2. Регистрируй код с карточки в приложении Rostic's\n3. Получай кэшбек 20% в Чикен Клаб на БОЛЬШИЕ баскеты до 31.12.2027!\n\nПодробнее о правилах акции на https://rostics.ru/promo/basketgoda",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/aa03673c-977c-46f8-8052-eb5e551938a2-1793195418888"
+  },
+  {
+   "name": "Баскет Года Домашний",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 151800,
+   "description": "Баскет Года: легендарное возвращение уникального дизайна железного баскета для хрустящей и сочной курочки! Успей получить Баскет Года Домашний\n1. Покупай Баскет Года и получи скретч-карточку с уникальным кодом до 31.12.2026 \n2. Регистрируй код с карточки в приложении Rostic's\n3. Получай кэшбек 20% в Чикен Клаб на БОЛЬШИЕ баскеты до 31.12.2027!\n\nПодробнее о правилах акции на https://rostics.ru/promo/basketgoda",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b54a58c0-b246-49d1-b395-d26fb4d07472-1793195504152"
+  },
+  {
+   "name": "Баскет Года 11 Крылышек + 11 Наггетсов",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 123300,
+   "description": "Баскет Года: легендарное возвращение уникального дизайна железного баскета для хрустящей и сочной курочки! Успей получить Баскет Года 11 Острых Крылышек + 11 Наггетсов\n1. Покупай Баскет Года и получи скретч-карточку с уникальным кодом до 31.12.2026 \n2. Регистрируй код с карточки в приложении Rostic's\n3. Получай кэшбек 20% в Чикен Клаб на БОЛЬШИЕ баскеты до 31.12.2027!\n\nПодробнее о правилах акции на https://rostics.ru/promo/basketgoda",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ae16417d-7b1a-402f-9b31-fbbb26acfac9-1793195518495"
+  },
+  {
+   "name": "Комбо Агент Времени",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 49600,
+   "description": "Мы собрали для тебя комбо, которое не нарушит тонкий баланс временной линии - хрустящая курочка ROSTIC'S, аппетитный снэк и напиток на выбор. В каждом комбо ты найдешь одного из шести персонажей дунхуа \"Агент Времени\", успей собрать всю коллекцию!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/8ca588e6-4e53-44dd-96d1-bd0573d8c6be-1793195580524"
+  },
+  {
+   "name": "Баскет Года S 12 Острых крылышек",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 107900,
+   "description": "Баскет Года: легендарное возвращение уникального дизайна железного баскета для хрустящей и сочной курочки! Успей получить Баскет Года S 12 Острых крылышек\n1. Покупай Баскет Года и получи скретч-карточку с уникальным кодом до 31.12.2026 \n2. Регистрируй код с карточки в приложении Rostic's\n3. Получай кэшбек 20% в Чикен Клаб на БОЛЬШИЕ баскеты до 31.12.2027!\nПодробнее о правилах акции на https://rostics.ru/promo/basketgoda",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2a27fe87-d6df-42e4-9e9e-eb18d787b7e0-1794468636321"
+  },
+  {
+   "name": "Баскет Года M 18 Острых крылышек",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 127900,
+   "description": "Баскет Года: легендарное возвращение уникального дизайна железного баскета для хрустящей и сочной курочки! Успей получить Баскет Года M 18 Острых крылышек\n1. Покупай Баскет Года и получи скретч-карточку с уникальным кодом до 31.12.2026 \n2. Регистрируй код с карточки в приложении Rostic's\n3. Получай кэшбек 20% в Чикен Клаб на БОЛЬШИЕ баскеты до 31.12.2027!\nПодробнее о правилах акции на https://rostics.ru/promo/basketgoda",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/96d81b8d-af0f-4326-ba61-b02283d58c25-1794469073081"
+  },
+  {
+   "name": "Баскет Года L 24 Острых крылышка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 143700,
+   "description": "Баскет Года: легендарное возвращение уникального дизайна железного баскета для хрустящей и сочной курочки! Успей получить Баскет Года L 24 Острых крылышка\n1. Покупай Баскет Года и получи скретч-карточку с уникальным кодом до 31.12.2026 \n2. Регистрируй код с карточки в приложении Rostic's\n3. Получай кэшбек 20% в Чикен Клаб на БОЛЬШИЕ баскеты до 31.12.2027!\nПодробнее о правилах акции на https://rostics.ru/promo/basketgoda",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c577e20f-8246-4096-9fde-a4ea97ed8659-1794469234164"
+  },
+  {
+   "name": "Китайский Бургер оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 31200,
+   "description": "Воздушная булочка с кунжутом, легендарное куриное филе в оригинальной панировке, хрустящий салат айсберг, свежие огурцы в сочетании с густым сладко-пряным соусом по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2275a5a6-b5b7-43ca-ab4c-6e3f9b7ac3a8-1796111297962"
+  },
+  {
+   "name": "Китайский Бургер острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 31200,
+   "description": "Воздушная булочка с кунжутом, легендарное куриное филе в острой панировке, хрустящий салат айсберг, свежие огурцы в сочетании с густым сладко-пряным соусом по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/47057fd7-60a9-4bf6-b80b-949b90580d16-1796111356884"
+  },
+  {
+   "name": "Китайский Ролл с курицей оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 28000,
+   "description": "Поджаренная на гриле пшеничная лепёшка, легендарные куриные стрипсы в оригинальной панировке, хрустящий салат айсберг, свежие огурцы в сочетании с густым сладко-пряным соусом по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/4c1a3bc7-edaf-482d-b2ce-c4f62d896f61-1796219607908"
+  },
+  {
+   "name": "Китайский Ролл с курицей острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 28000,
+   "description": "Поджаренная на гриле пшеничная лепёшка, легендарные куриные стрипсы в острой панировке, хрустящий салат айсберг, свежие огурцы в сочетании с густым сладко-пряным соусом по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b62ccecd-13ea-4480-9b16-534e56031bfc-1796219667237"
+  },
+  {
+   "name": "Китайский Ролл с креветками",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 33500,
+   "description": "Поджаренная на гриле пшеничная лепёшка, королевские креветки в тонкой панировке, хрустящий салат айсберг, свежие огурцы в сочетании с густым сладко-пряным соусом по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/95d62798-31a3-4f12-8c1a-b1b3a4a4308c-1796219686057"
+  },
+  {
+   "name": "Китайский Ростмастер оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 34700,
+   "description": "Поджаренная на гриле пшеничная лепёшка, легендарное куриное филе в оригинальной панировке, хрустящий салат айсберг, свежие огурцы, ломтик сыра чеддер, картофельные дольки по-деревенски в сочетании с густым сладко-пряным соусом по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/8afad4ac-0463-40a1-ac72-0c0491eaa304-1796111463535"
+  },
+  {
+   "name": "Китайский Ростмастер острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 34700,
+   "description": "Поджаренная на гриле пшеничная лепёшка, легендарное куриное филе в острой панировке, хрустящий салат айсберг, свежие огурцы, ломтик сыра чеддер, картофельные дольки по-деревенски в сочетании с густым сладко-пряным соусом по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/d3983721-e362-4e37-bbe9-2c3c91d3b90c-1796111656887"
+  },
+  {
+   "name": "Китайский Дабл Чикен острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 35700,
+   "description": "Два цельных куриных филе в хрустящей острой панировке, между курочкой нежный ломтик сыра чеддер, свежие огурцы и сладко-пряный соус по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ed833108-f292-49d6-805a-6a9cf9e28863-1796111700852"
+  },
+  {
+   "name": "Байтсы по-китайски",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 25600,
+   "description": "Золотистые кусочки сочного куриного филе, приготовленные по уникальному секретному рецепту в сладко-пряном соусе по-китайски от Pikador и посыпанные кунжутом. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/d3fb2b2c-85c9-4ccb-ac11-d9d026be0069-1796111713782"
+  },
+  {
+   "name": "Ай-ролл по-китайски",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 8900,
+   "description": "Пшеничная лепёшка со вкусом сыра, ароматные байтсы в хрустящей панировке, свежий салат айсберг в сочетании с густым сладко-пряным соусом по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b73d65fb-23e5-4e16-9a6a-f177fa2d258d-1796111726375"
+  },
+  {
+   "name": "Китайский Дабл Чикен оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 35700,
+   "description": "Два цельных куриных филе в хрустящей оригинальной панировке, между курочкой нежный ломтик сыра чеддер, свежие огурцы и сладко-пряный соус по-китайски от Pikador. Успей попробовать новинки по-китайски в ресторанах Rostic’s!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/5e338cbe-b55a-4c89-b100-d48ed4f50418-1796111688936"
+  },
+  {
+   "name": "2 Китайских Бургера",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 56200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e25f9463-5d2f-4159-b075-c6b4482fb4e6-1796111005497"
+  },
+  {
+   "name": "2 Китайских Ролла с курицей",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 50400,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/4139976c-bf7f-4566-8a2f-2dc904f16aeb-1796111195300"
+  },
+  {
+   "name": "2 Китайских Ролла с креветками",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 60300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/4035e004-625b-4433-939a-a8e59499c8b4-1796111230046"
+  },
+  {
+   "name": "Комбо Мосфильм",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 48800,
+   "description": "Встречай новинку в ROSTIC'S – комбо Мосфильм!\nКомбо Мосфильм — это любимые продукты с курочкой из меню ROSTIC'S, хрустящая картошка фри и напиток на выбор, а также коллекция лимитированных наборов с новогодним настроением.\nВ каждом комбо ты найдешь тематический набор, в который входит 1 брелок и 1 подставка для кружки. Всего в коллекции 8 эксклюзивных брелоков с необычными подвесами и 8 ярких подставок с популярными цитатами из фильмов. \nУспей собрать уникальную коллекцию из комбо Мосфильм в ROSTIC'S!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2b3230ff-6d8d-4ce4-a839-ff82a993c10b-1796106970683"
+  },
+  {
+   "name": "Комбо с Чебурашкой",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 35700,
+   "description": "Встречай крутую новинку в ROSTIC'S – Комбо с Чебурашкой!\nКомбо с Чебурашкой — это любимые продукты с курочкой из меню ROSTIC'S, хрустящая картошка фри и напиток на выбор, а также коллекция игрушек по мотивам продолжения культовой франшизы про любимого всеми Чебурашку!\nВ коллекцию входят: Чебурашка, Чебурашка малыш, Папа, Мама, Брат, Дед, гнездо-кокон, корзина с ананасами.\nТоропись собрать всю семью Чебурашки в ресторанах ROSTIC'S!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/8d38980a-7caa-443e-b551-da23c4882e22-1796195449854"
+  },
+  {
+   "name": "Пикник в Идиллии",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 33300,
+   "description": "Закажи комбо и получи в подарок Чудо-яйцо и 100 юнитов блёсток, а также боевые пропуски различного уровня после активации подарка в игре. Промокод на подарок придёт после покупки комбо в раздел «От партнеров». С подробностями можно ознакомиться в карточке акции в разделе «От партнеров» или на официальном сайте ROSTIC'S.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/78b5d731-9ea0-45c4-90fa-12d31198b4ad-1795453919338"
+  },
+  {
+   "name": "Волшебное комбо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 50800,
+   "description": "Закажи комбо и получи в подарок Чудо-яйцо и 100 юнитов блёсток, а также боевые пропуски различного уровня после активации подарка в игре. Промокод на подарок придёт после покупки комбо в раздел «От партнеров». С подробностями можно ознакомиться в карточке акции в разделе «От партнеров» или на официальном сайте ROSTIC'S.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e2de4042-0dd2-4bc2-9465-74ad42f1560e-1795782925316"
+  },
+  {
+   "name": "Комбо Приключения Анимо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 69800,
+   "description": "Закажи комбо и получи в подарок Чудо-яйцо и 100 юнитов блёсток, а также боевые пропуски различного уровня после активации подарка в игре. Промокод на подарок придёт после покупки комбо в раздел «От партнеров». С подробностями можно ознакомиться в карточке акции в разделе «От партнеров» или на официальном сайте ROSTIC'S.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/96f58f92-bd8c-49f4-902e-7d419f9a084f-1795454464302"
+  },
+  {
+   "name": "Брелок Агент Времени",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 18900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/1b248da8-05c2-420a-89d9-62dede140db9-1795431954996"
+  },
+  {
+   "name": "Пара со скидкой: 2 Маэстро Бургера",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 49900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/97d14c6f-9f3b-4f6f-8fb3-500af47d0783-1780912098612"
+  },
+  {
+   "name": "Комбо с Шефбургером",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 40000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/86f82168-85b0-4ec1-9892-4902a037843e-1780912135251"
+  },
+  {
+   "name": "Комбо с Шефроллом",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 45400,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/81fa15e2-4b74-49ac-9e85-91582de8774b-1796310499447"
+  },
+  {
+   "name": "Комбо с Биг Маэстро",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 53600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e062b8aa-8df8-4bc3-b320-6892e9a01f40-1780912192979"
+  },
+  {
+   "name": "Чизбургер и напиток",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 16900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/785e2697-6b8a-444f-9e79-81b96190aa04-1780920893196"
+  },
+  {
+   "name": "Шефбургер Джуниор комбо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 63000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/6c7c8d7e-9a60-459e-bb73-afce88b058bd-1780908364419"
+  },
+  {
+   "name": "Биг Маэстро и наггетсы",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 43200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/1c34e440-ca84-428a-9e08-1d892139b8e8-1780908427818"
+  },
+  {
+   "name": "2 Шефролла и 2 снэка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 59500,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/d4873a88-446f-46f3-b605-2aac039d55ad-1780908475613"
+  },
+  {
+   "name": "Шефбургер и снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 29500,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/77c692d9-aa8e-45c7-b2d0-e7b5b6176f9a-1781087149628"
+  },
+  {
+   "name": "Кофе Американо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 11500,
+   "description": "Кофе Американо – понятный и классический вкус. В нем нет ничего лишнего, только божественный вкус ароматного свежесваренного кофе, разбавленного водой для придания напитку нежности.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2e699e5a-0915-48db-beff-a889a44180f5-1775062684491"
+  },
+  {
+   "name": "Кофе Глясе",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 16400,
+   "description": "Кофе Глясе — это стаканчик ароматного свежесваренного кофе и шарик нежного сливочного мороженого, который дает густую и пышную пенку. Сочетание горячего напитка и холодного десерта отлично бодрит и освежает, а нежная пенка подарит истинное наслаждение сливочным вкусом. Спешите заказать вкусный десертный напиток!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/030a6198-6498-4674-92f3-0ffe788f56e3-1775062486640"
+  },
+  {
+   "name": "Кофе Двойной Эспрессо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 10300,
+   "description": "Один эспрессо – хорошо, а два – ещё лучше! Кофе двойной эспрессо – настоящий заряд бодрости для тех, кто любит покрепче! В этой маленькой чашке скрывается богатый вкус свежесваренного кофе и невероятный пленительный аромат. Заказывайте двойной эспрессо и ваш день уже не будет прежним!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/6ea63fd5-dbea-401f-8b46-c4afc136c4e4-1775062641033"
+  },
+  {
+   "name": "Чай Зеленый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 12000,
+   "description": "Как совместить приятное с полезным? Заказать освежающий и бодрящий зеленый чай с приятным вкусом и ярким ароматом. Всем известно, что это один из самых полезных напитков, содержащий множество полезных соединений: высокий уровень антиоксидантов, витаминов и минералов. Заряд пользы и энергии в одной чашке! \nНапиток идёт без сахара в составе.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ae02287a-b92e-4d2d-afa8-1066423a78e3-1775062949961"
+  },
+  {
+   "name": "Чай Черный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 12000,
+   "description": "Вы можете заказать черный чай – классический, любимый во всем мире напиток. Любят его за яркий аромат, насыщенный вкус, приятное терпкое послевкусие. Взбодриться и освежиться горячим напитком можно как в ресторане, так и взять с собой в удобном стаканчике. \nНапиток идёт без сахара в составе.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c6ea55c7-3ada-46c4-8a5c-eddb881c9a3c-1775062977106"
+  },
+  {
+   "name": "Сироп со вкусом карамели",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5400,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c45c3048-2acc-48b3-84e2-0a48f50b1efd-1775211226065"
+  },
+  {
+   "name": "Сироп со вкусом ванили",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5400,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2f4368d0-1eae-4a70-8b67-0aa4404303f3-1775211389911"
+  },
+  {
+   "name": "Сыр",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/60b1b54e-401b-4a97-b6f8-2a0db83a1d98-1775211571951"
+  },
+  {
+   "name": "Бекон",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 5900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/4398c7ba-3919-486e-be07-f8c0b8ce9668-1775210186774"
+  },
+  {
+   "name": "Чай Lipton Лимон 0,5 л",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 17600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/6ded4208-adaf-43a4-b27d-d15d1d1909c6-1775063173778"
+  },
+  {
+   "name": "Комбо с Ростмастером",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 49700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/3176747f-005e-4f65-8904-432f40ae1721-1780912033320"
+  },
+  {
+   "name": "Комбо с Чизбургером Де Люкс",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 35100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/2da5b5a6-28d5-47d7-b560-9c48c31ed02c-1780912059204"
+  },
+  {
+   "name": "Чай Lipton Зеленый 0,5 л",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 17600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/71a14d83-7548-4425-b367-a82627f79459-1775063160353"
+  },
+  {
+   "name": "Снэк и напиток",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23400,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0a11a107-8de7-414c-b14f-cbd1ae0ee4a1-1781087008800"
+  },
+  {
+   "name": "Кофе c сиропом",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 18700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/42062479-ee11-4f65-9425-23d9741048b9-1781086944125"
+  },
+  {
+   "name": "Кофе и Ростмастер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 37300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/9c54ba55-2aed-4dd5-a801-b99b0224b948-1781086984533"
+  },
+  {
+   "name": "Кофе Дуэт",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 24100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/eeffbb76-34cb-408e-904d-6a8ad72b3584-1780911914390"
+  },
+  {
+   "name": "Комбо Кофе с Чикенбургером",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 18300,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/5e5e48c3-b4ca-44c3-8628-db4aaadc7902-1780912011565"
+  },
+  {
+   "name": "Комбо Кофе с Шефроллом",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 43700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ca4b9160-bb60-4f41-8c91-30886b114893-1759771898333"
+  },
+  {
+   "name": "Шефбургер Джуниор оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15300,
+   "description": "Воздушная булочка с кунжутом, легендарные куриные стрипсы в оригинальной хрустящей панировке, сочные томаты, салат айсберг и нежный соусом цезарь.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/24adad9a-9bb9-4dfa-bac6-dd000a847be2-1777273245559"
+  },
+  {
+   "name": "Шефбургер Джуниор острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15300,
+   "description": "Воздушная булочка с кунжутом, легендарные куриные стрипсы в острой хрустящей панировке, маринованные огурчики, салат айсберг и нежный соусом бургер.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/f90dbe98-75a3-4211-b554-c9c04f149997-1777273264847"
+  },
+  {
+   "name": "Шефбургер Де Люкс оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23200,
+   "description": "Воздушная булочка с кунжутом, сочное куриное филе в оригинальной хрустящей панировке, ароматный бекон, свежие томаты, хрустящий салат айсберг, тающий сыр чеддер и нежный соус цезарь.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/acaa852e-2548-4734-9137-0cd45a7df818-1777273303868"
+  },
+  {
+   "name": "Шефбургер Де Люкс острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23200,
+   "description": "Воздушная булочка с кунжутом, сочное куриное филе в острой хрустящей панировке, бекон, маринованные огурчики, салат айсберг, лук, тающий сыр чеддер и фирменный соус бургер. Сытный и яркий вкус с острой ноткой.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b9fc1a5e-a4fa-4182-ab7a-4b18ed1fec58-1777273318013"
+  },
+  {
+   "name": "Биг Маэстро Бургер оригинальный",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 39500,
+   "description": "Большая булочка бриошь, три сочных куриных стрипса в оригинальной хрустящей панировке, два ломтика сыра чеддер, свежие томаты, хрустящий салат айсберг, маринованные огурчики и фирменный соус бургер. Много курицы, сыра и овощей — для тех, кто любит сытно поесть!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/f4479154-7487-45ec-b348-6ba9ef638799-1777273559064"
+  },
+  {
+   "name": "Биг Маэстро Бургер острый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 39500,
+   "description": "Биг Маэстро бургер острый — большая булочка бриошь, три сочных куриных стрипса в острой хрустящей панировке, два ломтика сыра чеддер, свежие томаты, хрустящий салат айсберг, маринованные огурчики и фирменный соус бургер. Много курицы, сыра и овощей с яркой острой ноткой — для тех, кто любит сытно поесть!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ca875c03-3a24-4574-8354-5c5e974f1c09-1777273571970"
+  },
+  {
+   "name": "Ай-Ролл",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 7200,
+   "description": "Нежные кусочки куриного филе в пряной панировке, сочные томаты, хрустящий салат айсберг и фирменный соус бургер в сырной тортилье. Удобный и вкусный перекус! Готовится без использования гриля.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0def5bbf-9519-4476-878d-7840ce8c00c3-1777273929873"
+  },
+  {
+   "name": "Шефролл Джуниор",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14900,
+   "description": "Сырная тортилья с нежными кусочками куриного филе в пряной панировке, свежим луком, тающим сыром чеддер и хрустящими маринованными огурчиками в сочетании с кетчупом и горчичным соусом. Поджаренная на гриле для аппетитной корочки.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/cc4b030e-30a4-4727-b75f-ccb54936e05a-1777273951038"
+  },
+  {
+   "name": "Терияки Байтсы",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23800,
+   "description": "Самое долгожданное возвращение всеми любимых Терияки Байтсов! \nЗолотистые кусочки сочного куриного филе, приготовленные по уникальному секретному рецепту в соусе Терияки и посыпанные кунжутом. Густой соус Терияки с имбирно-медовым оттенком идеально сочетается с байтсами Rostic's! \nОтлично подойдёт для вкусного перекуса или в качестве закуски к любому блюду!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/ab053851-c357-4455-bd7c-892173033ae6-1777276183067"
+  },
+  {
+   "name": "Комбо с Мега Роллом",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 55700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0f4ee7c9-787e-46e6-8235-b5c0e6ec4aea-1780920109682"
+  },
+  {
+   "name": "Пара со скидкой: 2 Мега Ролла",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 66900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/58c415e4-359b-46fb-ae18-73fdf06c75d1-1781099037495"
+  },
+  {
+   "name": "Креветки",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 38900,
+   "description": "Сочные королевские креветки в тонкой хрустящей панировке. Эта сытная закуска отлично подойдёт в качестве дополнения к любому блюду, а также её удобно брать с собой. Ещё вкуснее с вашим любимым соусом на выбор!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/de9f9746-4ffb-40c2-8334-0b7c64b73c74-1777281873400"
+  },
+  {
+   "name": "Мороженое Ягоды Вишни",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 17800,
+   "description": "Нежное мороженое с ягодами спелой вишни. Наслаждение в каждой ложечке!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/271f36db-dad4-41c7-8050-8e8db91c08d6-1781537537828"
+  },
+  {
+   "name": "Комбо с десертом",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 38400,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/91a9b6e0-ae45-467b-896d-b71112882a7a-1780920206917"
+  },
+  {
+   "name": "Наггетсы",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15700,
+   "description": "Ароматные и сочные Чикен Наггетсы из отборного куриного филе в тонкой хрустящей панировке! Закажите 3, 6, 9 или 18 Чикен Наггетсов и наслаждайтесь любимой закуской, которая понравится точно всем!",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/e350161d-4fb3-4efe-a027-8a5341283fdc-1777275975439"
+  },
+  {
+   "name": "Наггетс Бокс",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14900,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/c713fa1f-8229-499d-b888-de386ad834ea-1777276915852"
+  },
+  {
+   "name": "Шеф Баскет с наггетсами",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 37000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/501b8686-7248-4f85-88d0-d8120a47a27d-1777276363735"
+  },
+  {
+   "name": "Домашний Баскет",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 106800,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/8315ec10-b3bc-48e8-94ff-20c7d3886d03-1780326505411"
+  },
+  {
+   "name": "Эвервесс Кола Без Сахара",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15700,
+   "description": "Эвервесс Кола Без Сахара – 100% вкуса, 0% сахара. Все те же эмоции с первого глотка, теперь без сахара.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/cdb52022-ba29-4084-99ce-715ea045530f-1779797727742"
+  },
+  {
+   "name": "Чикенбургер комбо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 23200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/cd14d514-ae82-419c-9929-2801c0eb0679-1781087209168"
+  },
+  {
+   "name": "Ай-ролл комбо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 21600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/d11a6d2e-3b41-4d24-b43f-9387836d7939-1781087225194"
+  },
+  {
+   "name": "Терияки ролл и картошка",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 35100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0a50deb6-e010-436f-8048-1766be486ca3-1780908993335"
+  },
+  {
+   "name": "Мега ролл и снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 47600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/3ed8c9fd-7df0-4721-9d1b-ca39f7faf578-1780909021916"
+  },
+  {
+   "name": "Чизбургер комбо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 29200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/8e6c6bf6-dc05-4fd9-ba29-aebd062fb587-1780929176378"
+  },
+  {
+   "name": "Шеф Баскет комбо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 50100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/b1c0ac2c-694b-4d8a-8ac5-98745d03819c-1780909197620"
+  },
+  {
+   "name": "Баскет S комбо",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 73100,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/98001e22-0d3d-47c6-8592-8e1a3f058874-1780909253746"
+  },
+  {
+   "name": "Наггетсы и снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 21600,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/53767404-17f2-4b53-8eb9-8e3bde3e9136-1780909284504"
+  },
+  {
+   "name": "Ножки и снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 36700,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/fbb84c93-ea96-4501-ad25-756c3cbcfa6c-1780909323190"
+  },
+  {
+   "name": "Крылышки и снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 37800,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/edb88247-46c1-4d63-aa61-23677a41335f-1780910015094"
+  },
+  {
+   "name": "Байтсы и снэк",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 30200,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/6838bcee-6d31-4dab-aad3-bab3f9be27ec-1780910055287"
+  },
+  {
+   "name": "Кофе с пирожком",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14000,
+   "description": null,
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/36d7ae0d-0fb0-404f-b4fa-db5db3a5ed6a-1780920233530"
+  },
+  {
+   "name": "Мини-тарт карамельно-арахисовый",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 15400,
+   "description": "Мини-тарт с карамельно-арахисовой начинкой: хрустящее тесто, сладкая карамель и насыщенный вкус арахиса.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/cd2494de-31c0-4501-87a0-c7a568e66e40-1777274550616"
+  },
+  {
+   "name": "Чикенбургер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 7500,
+   "description": "Воздушная глазированная булочка, сочная куриная котлета, хрустящий салат айсберг и нежный майонезный соус.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/0488efe6-b491-4671-a512-fde560e64c3d-1777273200158"
+  },
+  {
+   "name": "Чизбургер",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 9100,
+   "description": "Воздушная глазированная булочка, сочная куриная котлета, тающий сыр чеддер, свежий лук и хрустящие маринованные огурчики с кетчупом и горчичным соусом.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/95a93757-9037-4300-b114-d7fb87cdc3fe-1777273210472"
+  },
+  {
+   "name": "Чизбургер де люкс",
+   "section": "Меню",
+   "kind": "main",
+   "price_kop": 14400,
+   "description": "Нежная глазированная булочка, сочная куриная котлета в хрустящей панировке, тающий сыр чеддер, свежие томаты, хрустящий салат айсберг, лук и маринованные огурчики с кетчупом и горчичным соусом.",
+   "image_url": "https://s82079.cdn.ngenix.net/imo/transform/profile=web0common0product0detail/7aabc7b1-12c6-48ff-8dd6-d114193ecb12-1777273226131"
+  }
+ ]
+}

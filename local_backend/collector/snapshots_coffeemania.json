@@ -1,0 +1,2542 @@
+{
+ "restaurant": {
+  "name": "Кофемания",
+  "address": "Москва, сеть кофеен",
+  "lat": 55.7558,
+  "lon": 37.6173
+ },
+ "source": "official",
+ "source_url": "https://coffeemania.ru/menu",
+ "fetched_at": "2026-12-13T02:19:41.114337+00:00",
+ "ttl_hours": 8760,
+ "is_verified": true,
+ "dishes": [
+  {
+   "name": "Фокачча с коппой и сыром грюйер",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "200г"
+  },
+  {
+   "name": "Холодец из говядины",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 120000,
+   "description": "170г"
+  },
+  {
+   "name": "Осьминог с кремом из каффирского лайма и запечённым перцем",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 270000,
+   "description": "200г"
+  },
+  {
+   "name": "Йогурт Манго & Чиа",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 80000,
+   "description": "220г"
+  },
+  {
+   "name": "Бородинское Какао",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 90000,
+   "description": "240мл"
+  },
+  {
+   "name": "Какао Розовое",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 85000,
+   "description": "300мл"
+  },
+  {
+   "name": "Убе Латте",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 87000,
+   "description": "300мл"
+  },
+  {
+   "name": "Латте Лимонный Тарт",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 87000,
+   "description": "300мл"
+  },
+  {
+   "name": "Трюфельный Раф",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 91000,
+   "description": "300мл"
+  },
+  {
+   "name": "Смородиновый чай",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 105000,
+   "description": "500мл"
+  },
+  {
+   "name": "Зимний Чай",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 105000,
+   "description": "500мл"
+  },
+  {
+   "name": "Чай Жасмин & Манго",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 117000,
+   "description": "500мл"
+  },
+  {
+   "name": "Бора-Бора",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 160000,
+   "description": "190г"
+  },
+  {
+   "name": "Афоня (на булочке)",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 190000,
+   "description": "300г"
+  },
+  {
+   "name": "Курица с рисом и зелёным карри",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 170000,
+   "description": "280г"
+  },
+  {
+   "name": "Бефстроганов с картофельным пюре",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "300г"
+  },
+  {
+   "name": "Карпаччо из говядины с сыром тет-де-муан",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 190000,
+   "description": "100г"
+  },
+  {
+   "name": "Ризотто с пармезаном и тартаром из говядины",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "280г"
+  },
+  {
+   "name": "Латте Пастила",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 87000,
+   "description": "300мл"
+  },
+  {
+   "name": "Малыш-Снеговичок",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "75г"
+  },
+  {
+   "name": "5 минут",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "75г"
+  },
+  {
+   "name": "Письмо деду морозу",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "80г"
+  },
+  {
+   "name": "Снеговик «Кофемания»",
+   "section": "Новинки и хиты",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "160г"
+  },
+  {
+   "name": "Ванильные сырники",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 110000,
+   "description": "180г"
+  },
+  {
+   "name": "Омлет Розе",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 65000,
+   "description": "120г"
+  },
+  {
+   "name": "Омлет с магаданскими креветками",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 150000,
+   "description": "130г"
+  },
+  {
+   "name": "Яйцо Бенедикт с ветчиной из говядины",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 130000,
+   "description": "220г"
+  },
+  {
+   "name": "Яйцо Бенедикт с лососем",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 150000,
+   "description": "220г"
+  },
+  {
+   "name": "Каша из злаков с яйцом и индейкой",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 110000,
+   "description": "270г"
+  },
+  {
+   "name": "Овсяная каша безглютеновая",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 65000,
+   "description": "250г"
+  },
+  {
+   "name": "Пшённая каша",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 65000,
+   "description": "250г"
+  },
+  {
+   "name": "Рисовая каша",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 65000,
+   "description": "250г"
+  },
+  {
+   "name": "Аво-тост",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 140000,
+   "description": "280г"
+  },
+  {
+   "name": "Картофельный омлет с лососем",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 150000,
+   "description": "280г"
+  },
+  {
+   "name": "Драники из цукини с северной рыбой",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 160000,
+   "description": "280г"
+  },
+  {
+   "name": "Драник с крабом",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 210000,
+   "description": "260г"
+  },
+  {
+   "name": "Лосось с драниками",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 170000,
+   "description": "230г"
+  },
+  {
+   "name": "Колбаски из индейки 150г",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "150г"
+  },
+  {
+   "name": "Круассан с ветчиной из говядины",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 110000,
+   "description": "160г"
+  },
+  {
+   "name": "Круассан с лососем",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 120000,
+   "description": "120г"
+  },
+  {
+   "name": "Круассан с сыром",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 95000,
+   "description": "125г"
+  },
+  {
+   "name": "Блин с красной икрой и крем-сыром",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 140000,
+   "description": "160г"
+  },
+  {
+   "name": "Блин с фаршем из говядины и яйцом",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 97000,
+   "description": "160г"
+  },
+  {
+   "name": "Блин с лососем и крем-сыром",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 150000,
+   "description": "190г"
+  },
+  {
+   "name": "Блин классический с маслом",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 59000,
+   "description": "80г"
+  },
+  {
+   "name": "Йогурт Чиа & Гранола",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 80000,
+   "description": "270г"
+  },
+  {
+   "name": "Йогурт «Кофемания»",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 78000,
+   "description": "240г"
+  },
+  {
+   "name": "Пшённая каша с тыквой",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 87000,
+   "description": "250г"
+  },
+  {
+   "name": "Бутерброд с мортаделлой и сыром грюйер",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 120000,
+   "description": "180г"
+  },
+  {
+   "name": "Яичница",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 65000,
+   "description": "120г"
+  },
+  {
+   "name": "Яичница с лисичками",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 130000,
+   "description": "180г"
+  },
+  {
+   "name": "Круассан",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 45000,
+   "description": "35г"
+  },
+  {
+   "name": "Круассан с миндалём",
+   "section": "Утро в «Кофемании»",
+   "kind": "drink",
+   "price_kop": 65000,
+   "description": "80г"
+  },
+  {
+   "name": "Большой зеленый салат",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "280г"
+  },
+  {
+   "name": "Куриная грудка с бататом",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "290г"
+  },
+  {
+   "name": "Аво Соло",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "200г"
+  },
+  {
+   "name": "Индейка на пару",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "250г"
+  },
+  {
+   "name": "Лапша из цукини с кальмарами",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "290г"
+  },
+  {
+   "name": "Каша из злаков с яйцом и индейкой",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "270г"
+  },
+  {
+   "name": "Аво Соло XL",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 200000,
+   "description": "400г"
+  },
+  {
+   "name": "Большой зелёный салат с неркой XL",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 270000,
+   "description": "660г"
+  },
+  {
+   "name": "Утро в «Кофемании» Лонживити",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 170000,
+   "description": "390г"
+  },
+  {
+   "name": "Латте матча",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 86000,
+   "description": "300мл"
+  },
+  {
+   "name": "Фисташковый латте",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 87000,
+   "description": "300мл"
+  },
+  {
+   "name": "Раф цикорий",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 84000,
+   "description": "300мл"
+  },
+  {
+   "name": "Перец & Персик 350мл",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 78500,
+   "description": "350мл"
+  },
+  {
+   "name": "Томат & Кинза 350мл",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 88500,
+   "description": "350мл"
+  },
+  {
+   "name": "Йогурт Чиа & Гранола",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 80000,
+   "description": "270г"
+  },
+  {
+   "name": "Большой зелёный салат с неркой",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "330г"
+  },
+  {
+   "name": "Салат из запечённой свёклы",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 99000,
+   "description": "270г"
+  },
+  {
+   "name": "Пибимпаб",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 230000,
+   "description": "380г"
+  },
+  {
+   "name": "Перец & Персик 240мл",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 71000,
+   "description": "240мл"
+  },
+  {
+   "name": "Томат & Кинза 250мл",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 81000,
+   "description": "250мл"
+  },
+  {
+   "name": "Супер Грин",
+   "section": "Лонживити",
+   "kind": "main",
+   "price_kop": 104000,
+   "description": "220мл"
+  },
+  {
+   "name": "Поке с лососем",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 180000,
+   "description": "210г"
+  },
+  {
+   "name": "Боул с миксом зелёных салатов",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 79000,
+   "description": "70г"
+  },
+  {
+   "name": "Салат с крабом и авокадо",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "200г"
+  },
+  {
+   "name": "Оливье с перепёлкой",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "240г"
+  },
+  {
+   "name": "Романо цезарь-ролл",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "300г"
+  },
+  {
+   "name": "Фокачча с коппой и сыром грюйер",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "200г"
+  },
+  {
+   "name": "Холодец из говядины",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 120000,
+   "description": "170г"
+  },
+  {
+   "name": "Буррата",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 170000,
+   "description": "320г"
+  },
+  {
+   "name": "Хумус с запечённым томатом",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "200г"
+  },
+  {
+   "name": "Греко салат",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 160000,
+   "description": "380г"
+  },
+  {
+   "name": "Бора-Бора",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 160000,
+   "description": "190г"
+  },
+  {
+   "name": "Салат из сочных бакинских помидоров",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 120000,
+   "description": "260г"
+  },
+  {
+   "name": "Цезарь с глазуньей",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "250г"
+  },
+  {
+   "name": "Тартар из говядины",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "225г"
+  },
+  {
+   "name": "Оливье с крабом",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 180000,
+   "description": "250г"
+  },
+  {
+   "name": "Карпаччо из говядины с сыром тет-де-муан",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 190000,
+   "description": "100г"
+  },
+  {
+   "name": "Икра Осетра",
+   "section": "Закуски и салаты",
+   "kind": "main",
+   "price_kop": 650000,
+   "description": "95г"
+  },
+  {
+   "name": "Пельмени 250г",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 140000,
+   "description": "250г"
+  },
+  {
+   "name": "Вареники с вишней 250г",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "250г"
+  },
+  {
+   "name": "Ленивый кебаб из говядины",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 140000,
+   "description": "300г"
+  },
+  {
+   "name": "Большая котлета из говядины",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 180000,
+   "description": "320г"
+  },
+  {
+   "name": "Шницель по-милански",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 230000,
+   "description": "360г"
+  },
+  {
+   "name": "Бефстроганов с картофельным пюре",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "300г"
+  },
+  {
+   "name": "Котлета по-киевски",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 230000,
+   "description": "380г"
+  },
+  {
+   "name": "Домашние котлетки из индейки 300г",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 140000,
+   "description": "300г"
+  },
+  {
+   "name": "Курица с рисом и зелёным карри",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 170000,
+   "description": "280г"
+  },
+  {
+   "name": "Пожарская котлета",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 180000,
+   "description": "350г"
+  },
+  {
+   "name": "Утка по-пекински",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 180000,
+   "description": "270г"
+  },
+  {
+   "name": "Жареный рис с морепродуктами",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "250г"
+  },
+  {
+   "name": "Лосось на гриле",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "160г"
+  },
+  {
+   "name": "Лосось на пару",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "160г"
+  },
+  {
+   "name": "Ленивый кебаб из индейки",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 140000,
+   "description": "300г"
+  },
+  {
+   "name": "Гречневая лапша с креветками",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "300г"
+  },
+  {
+   "name": "Тушёный ягнёнок с рагу из фасоли",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 170000,
+   "description": "220г"
+  },
+  {
+   "name": "Сибас по-сицилийски",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 190000,
+   "description": "280г"
+  },
+  {
+   "name": "Гречневая лапша с телятиной",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 140000,
+   "description": "300г"
+  },
+  {
+   "name": "Паккери с тушёной говядиной и трюфельным бер монте",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "180г"
+  },
+  {
+   "name": "Лосось терияки на гриле с брокколи",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 260000,
+   "description": "230г"
+  },
+  {
+   "name": "Крабовые котлетки с диким рисом",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 240000,
+   "description": "170г"
+  },
+  {
+   "name": "Осьминог с кремом из каффирского лайма и запечённым перцем",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 270000,
+   "description": "200г"
+  },
+  {
+   "name": "Овощи на гриле",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 85000,
+   "description": "200г"
+  },
+  {
+   "name": "Японский рис Хаэнуки",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 69000,
+   "description": "150г"
+  },
+  {
+   "name": "Гречка с луком",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 57000,
+   "description": "150г"
+  },
+  {
+   "name": "Брокколи на гриле",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 89000,
+   "description": "120г"
+  },
+  {
+   "name": "Киноа",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 79000,
+   "description": "150г"
+  },
+  {
+   "name": "Дикий рис",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 89000,
+   "description": "150г"
+  },
+  {
+   "name": "Картофель фри",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 69000,
+   "description": "150г"
+  },
+  {
+   "name": "Картофель фри с пармезаном",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 85000,
+   "description": "150г"
+  },
+  {
+   "name": "Картофель фри с трюфелем",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 85000,
+   "description": "150г"
+  },
+  {
+   "name": "Фри пармезан и трюфель",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 85000,
+   "description": "160г"
+  },
+  {
+   "name": "Картофельное пюре",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 69000,
+   "description": "150г"
+  },
+  {
+   "name": "Картофель по-деревенски",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 69000,
+   "description": "150г"
+  },
+  {
+   "name": "Шпинат",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 89000,
+   "description": "135г"
+  },
+  {
+   "name": "Картофельные зразы",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 140000,
+   "description": "300г"
+  },
+  {
+   "name": "Пельмени в бульоне",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 140000,
+   "description": "400г"
+  },
+  {
+   "name": "Карбонара",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "200г"
+  },
+  {
+   "name": "Антрекот с соусом из фуа-гра — альбуфера",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 170000,
+   "description": "170г"
+  },
+  {
+   "name": "Ризотто с пармезаном и тартаром из говядины",
+   "section": "Горячие блюда",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "280г"
+  },
+  {
+   "name": "Капитан Барашек (на булочке)",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 190000,
+   "description": "285г"
+  },
+  {
+   "name": "Капитан Барашек (на листьях салата)",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 190000,
+   "description": "380г"
+  },
+  {
+   "name": "Афоня (на булочке)",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 190000,
+   "description": "300г"
+  },
+  {
+   "name": "Афоня (на листьях салата)",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 190000,
+   "description": "300г"
+  },
+  {
+   "name": "Бейгл с лососем домашнего посола",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "240г"
+  },
+  {
+   "name": "Шведский тост с лососем",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "160г"
+  },
+  {
+   "name": "Бутерброд с мортаделлой и сыром грюйер",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 120000,
+   "description": "180г"
+  },
+  {
+   "name": "Кесадилья с курицей",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 140000,
+   "description": "300г"
+  },
+  {
+   "name": "Тост с красной икрой",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "100г"
+  },
+  {
+   "name": "Тортилья-ролл с курицей",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "290г"
+  },
+  {
+   "name": "Фокачча Аль Печино",
+   "section": "Бургеры и не только",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "300г"
+  },
+  {
+   "name": "Борщ",
+   "section": "Супы",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "400г"
+  },
+  {
+   "name": "Бессарабский крем-суп из тыквы",
+   "section": "Супы",
+   "kind": "main",
+   "price_kop": 89000,
+   "description": "280г"
+  },
+  {
+   "name": "Том ям",
+   "section": "Супы",
+   "kind": "main",
+   "price_kop": 180000,
+   "description": "400г"
+  },
+  {
+   "name": "Грибной суп",
+   "section": "Супы",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "300г"
+  },
+  {
+   "name": "Домашняя лапша",
+   "section": "Супы",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "410г"
+  },
+  {
+   "name": "Бора-Бора XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 430000,
+   "description": "570г"
+  },
+  {
+   "name": "Буррата XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 310000,
+   "description": "640г"
+  },
+  {
+   "name": "Жареный рис с морепродуктами XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 405000,
+   "description": "750г"
+  },
+  {
+   "name": "Кесадилья XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 230000,
+   "description": "600г"
+  },
+  {
+   "name": "Котлеты по-киевски XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 620000,
+   "description": "1140г"
+  },
+  {
+   "name": "Лосось на гриле XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 570000,
+   "description": "480г"
+  },
+  {
+   "name": "Салат из помидоров XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 325000,
+   "description": "780г"
+  },
+  {
+   "name": "Утка по-пекински XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 325000,
+   "description": "540г"
+  },
+  {
+   "name": "Хумус XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 235000,
+   "description": "400г"
+  },
+  {
+   "name": "Шведский тост с лососем XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 270000,
+   "description": "320г"
+  },
+  {
+   "name": "Большой зелёный салат с неркой XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 270000,
+   "description": "660г"
+  },
+  {
+   "name": "Аво Соло XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 200000,
+   "description": "400г"
+  },
+  {
+   "name": "Блины классические с маслом  XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 270000,
+   "description": "400г"
+  },
+  {
+   "name": "Ванильные сырники XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 300000,
+   "description": "540г"
+  },
+  {
+   "name": "Драники из цукини с северной рыбой XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 430000,
+   "description": "840г"
+  },
+  {
+   "name": "Лосось с драниками XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 460000,
+   "description": "690г"
+  },
+  {
+   "name": "Фокачча Аль Печино XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 300000,
+   "description": "900г"
+  },
+  {
+   "name": "Земляника, протёртая с сахаром 300г",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 295000,
+   "description": "300г"
+  },
+  {
+   "name": "Малина, протёртая с сахаром 300г",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "300г"
+  },
+  {
+   "name": "Клубника, протёртая с сахаром 300г",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "300г"
+  },
+  {
+   "name": "Лечо 300г",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 81000,
+   "description": "300г"
+  },
+  {
+   "name": "Мини-бургеры с говядиной и картофелем фри XL",
+   "section": "Для компании",
+   "kind": "main",
+   "price_kop": 290000,
+   "description": "900г"
+  },
+  {
+   "name": "Капучино",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 58000,
+   "description": "170мл"
+  },
+  {
+   "name": "Матча капучино",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 83000,
+   "description": "200мл"
+  },
+  {
+   "name": "Капучино Гранде",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 82000,
+   "description": "350мл"
+  },
+  {
+   "name": "Латте 300мл",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 82000,
+   "description": "300мл"
+  },
+  {
+   "name": "Латте 400мл",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 85000,
+   "description": "400мл"
+  },
+  {
+   "name": "Латте Халва",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 84000,
+   "description": "300мл"
+  },
+  {
+   "name": "Латте Матча",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 86000,
+   "description": "300мл"
+  },
+  {
+   "name": "Латте Сингапур 230мл",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 80000,
+   "description": "230мл"
+  },
+  {
+   "name": "Латте Сингапур 400мл",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 88000,
+   "description": "400мл"
+  },
+  {
+   "name": "Фисташковый латте",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 87000,
+   "description": "300мл"
+  },
+  {
+   "name": "Убе Латте",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 87000,
+   "description": "300мл"
+  },
+  {
+   "name": "Латте Лимонный Тарт",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 87000,
+   "description": "300мл"
+  },
+  {
+   "name": "Горячий Бамбл",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 84000,
+   "description": "220мл"
+  },
+  {
+   "name": "Раф",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 84000,
+   "description": "300мл"
+  },
+  {
+   "name": "Раф солёная карамель",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 84000,
+   "description": "300мл"
+  },
+  {
+   "name": "Раф апельсиновый",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 84000,
+   "description": "300мл"
+  },
+  {
+   "name": "Раф Moss",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 86000,
+   "description": "300мл"
+  },
+  {
+   "name": "Раф Цикорий",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 84000,
+   "description": "300мл"
+  },
+  {
+   "name": "Раф Финиковый с цикорием",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 86000,
+   "description": "300мл"
+  },
+  {
+   "name": "Трюфельный Раф",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 91000,
+   "description": "300мл"
+  },
+  {
+   "name": "Флэт уайт",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 82000,
+   "description": "230мл"
+  },
+  {
+   "name": "Какао Розовое",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 85000,
+   "description": "300мл"
+  },
+  {
+   "name": "Бородинское Какао",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 90000,
+   "description": "240мл"
+  },
+  {
+   "name": "Какао 300мл",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 86000,
+   "description": "300мл"
+  },
+  {
+   "name": "Какао 400мл",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 92000,
+   "description": "400мл"
+  },
+  {
+   "name": "Дрип-кофе Арбегона",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 20000,
+   "description": "1шт"
+  },
+  {
+   "name": "Набор Дрипов Арбегона",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 380000,
+   "description": "20шт"
+  },
+  {
+   "name": "Американо",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 58000,
+   "description": "70мл"
+  },
+  {
+   "name": "Американо 100мл",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 62000,
+   "description": "100мл"
+  },
+  {
+   "name": "hoop Кения мытая",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "250мл"
+  },
+  {
+   "name": "hoop Никарагуа анаэробная",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "250мл"
+  },
+  {
+   "name": "hoop Эфиопия анаэробная",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "250мл"
+  },
+  {
+   "name": "hoop Гватемала Катуаи натуральная",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "250мл"
+  },
+  {
+   "name": "Пикколо",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 58000,
+   "description": "130мл"
+  },
+  {
+   "name": "Латте Пастила",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 87000,
+   "description": "300мл"
+  },
+  {
+   "name": "Фильтр-кофе Эфиопия анаэробная",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "250мл"
+  },
+  {
+   "name": "Фильтр-кофе Никарагуа анаэробная",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "250мл"
+  },
+  {
+   "name": "Фильтр-кофе Гватемала Катуаи натуральная",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "250мл"
+  },
+  {
+   "name": "Фильтр-кофе Кения мытая",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "250мл"
+  },
+  {
+   "name": "Эспрессо Доппио",
+   "section": "Кофе",
+   "kind": "drink",
+   "price_kop": 57000,
+   "description": "60мл"
+  },
+  {
+   "name": "Кето-чизкейк",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 97000,
+   "description": "105г"
+  },
+  {
+   "name": "Рейк",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 120000,
+   "description": "150г"
+  },
+  {
+   "name": "Воздушная запеканка",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 140000,
+   "description": "190г"
+  },
+  {
+   "name": "Йогурт Манго & Чиа",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 80000,
+   "description": "220г"
+  },
+  {
+   "name": "Йогурт Чиа & Гранола",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 80000,
+   "description": "270г"
+  },
+  {
+   "name": "Йогурт «Кофемания»",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 78000,
+   "description": "240г"
+  },
+  {
+   "name": "Малыш-Снеговичок",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "75г"
+  },
+  {
+   "name": "5 минут",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "75г"
+  },
+  {
+   "name": "Письмо деду морозу",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "80г"
+  },
+  {
+   "name": "Снеговик «Кофемания»",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "160г"
+  },
+  {
+   "name": "Оникс",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "80г"
+  },
+  {
+   "name": "Тирамису",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "120г"
+  },
+  {
+   "name": "Кетолюкс",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "85г"
+  },
+  {
+   "name": "Молодость",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "65г"
+  },
+  {
+   "name": "Чиа-пудинг «Матча-Черника»",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "140г"
+  },
+  {
+   "name": "Шато",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 97000,
+   "description": "90г"
+  },
+  {
+   "name": "Дос Потатос",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "80г"
+  },
+  {
+   "name": "Эклер ванильный",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 73000,
+   "description": "60г"
+  },
+  {
+   "name": "Глория",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 97000,
+   "description": "85г"
+  },
+  {
+   "name": "Панна котта",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "150г"
+  },
+  {
+   "name": "Французский торт",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 99000,
+   "description": "150Г"
+  },
+  {
+   "name": "Сметанник",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "90г"
+  },
+  {
+   "name": "Ванильное мороженое",
+   "section": "Десерты и йогурт",
+   "kind": "main",
+   "price_kop": 35000,
+   "description": "50г"
+  },
+  {
+   "name": "Сельдереевый свежевыжатый сок",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 60000,
+   "description": "175мл"
+  },
+  {
+   "name": "Апельсиновый свежевыжатый сок",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 60000,
+   "description": "175мл"
+  },
+  {
+   "name": "Морковный свежевыжатый сок",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 60000,
+   "description": "175мл"
+  },
+  {
+   "name": "Грейпфрутовый свежевыжатый сок",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 60000,
+   "description": "175мл"
+  },
+  {
+   "name": "Крем Сода «Кофемания» 350мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 95000,
+   "description": "350мл"
+  },
+  {
+   "name": "Тоник \"The Gardenist\" Birch Tree",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 47000,
+   "description": "200мл"
+  },
+  {
+   "name": "Минеральная Вода Филетте (Негазированная) 375мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 86000,
+   "description": "375мл"
+  },
+  {
+   "name": "Минеральная Вода Филетте (Негазированная) 750мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 120000,
+   "description": "750мл"
+  },
+  {
+   "name": "Минеральная Вода Филетте (Газированная) 375мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 86000,
+   "description": "375мл"
+  },
+  {
+   "name": "Минеральная Вода Филетте (Газированная) 750мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 120000,
+   "description": "750мл"
+  },
+  {
+   "name": "Игристое вино ODDBIRD Blanc de Blancs б/а",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 260000,
+   "description": "200мл"
+  },
+  {
+   "name": "Пиво Eggenberg Freibier б/а",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "330мл"
+  },
+  {
+   "name": "Milaf cola",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 37000,
+   "description": "240мл"
+  },
+  {
+   "name": "Coca-Cola Original Taste",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 55000,
+   "description": "250мл"
+  },
+  {
+   "name": "Лимонад Манго и маракуйя",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 95000,
+   "description": "350мл"
+  },
+  {
+   "name": "Манго и маракуйя в банке",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "330мл"
+  },
+  {
+   "name": "Яблоко & Ёлка & Лимон 350мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 95000,
+   "description": "350мл"
+  },
+  {
+   "name": "Ананас и базилик",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "350мл"
+  },
+  {
+   "name": "Перец & Персик 350мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 78500,
+   "description": "350мл"
+  },
+  {
+   "name": "Томат & Кинза 350мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 88500,
+   "description": "350мл"
+  },
+  {
+   "name": "Зелёный микс 350мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 119000,
+   "description": "350мл"
+  },
+  {
+   "name": "Фреш грин 350мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 88000,
+   "description": "350мл"
+  },
+  {
+   "name": "Фреш грин 460мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 102000,
+   "description": "460мл"
+  },
+  {
+   "name": "Сельдереевый свежевыжатый сок (410 ₽)",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 41000,
+   "description": "125мл"
+  },
+  {
+   "name": "Яблочный свежевыжатый сок 175мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 60000,
+   "description": "175мл"
+  },
+  {
+   "name": "Апельсиновый свежевыжатый сок (410 ₽)",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 41000,
+   "description": "125мл"
+  },
+  {
+   "name": "Морковный свежевыжатый сок (410 ₽)",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 41000,
+   "description": "125мл"
+  },
+  {
+   "name": "Грейпфрутовый свежевыжатый сок (410 ₽)",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 41000,
+   "description": "125мл"
+  },
+  {
+   "name": "Крем Сода «Кофемания» 350мл (860 ₽)",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 86000,
+   "description": "350мл"
+  },
+  {
+   "name": "Крем Сода «Кофемания» 460мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "460мл"
+  },
+  {
+   "name": "Coca-Cola",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 51000,
+   "description": "330мл"
+  },
+  {
+   "name": "Яблоко & Ёлка & Лимон 350мл (860 ₽)",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 86000,
+   "description": "350мл"
+  },
+  {
+   "name": "Яблоко & Ёлка & Лимон 460мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "460мл"
+  },
+  {
+   "name": "Манго и маракуйя 300мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 88000,
+   "description": "300мл"
+  },
+  {
+   "name": "Манго и маракуйя 460мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 106000,
+   "description": "460мл"
+  },
+  {
+   "name": "Перец & Персик 240мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 71000,
+   "description": "240мл"
+  },
+  {
+   "name": "Томат & Кинза 250мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 81000,
+   "description": "250мл"
+  },
+  {
+   "name": "Ла Нинья 220мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 88000,
+   "description": "220мл"
+  },
+  {
+   "name": "Ла Нинья 350мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 100000,
+   "description": "350мл"
+  },
+  {
+   "name": "Зелёный микс 220мл",
+   "section": "Холодные напитки",
+   "kind": "drink",
+   "price_kop": 104000,
+   "description": "220мл"
+  },
+  {
+   "name": "Чай Изумрудная почка",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "400мл"
+  },
+  {
+   "name": "Чай Ассам Думни",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Иван-чай с листом вишни",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Илам-Дарджилинг",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Чёрный чай с горными травами",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Эрл Грей",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Те Гуаньинь",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 105000,
+   "description": "400мл"
+  },
+  {
+   "name": "Чай чёрный с чабрецом",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Лесной сбор",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Чай зелёный Моли Цзинь Чжэнь с жасмином",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "400мл"
+  },
+  {
+   "name": "Ромашковый чай",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Гречишный чай",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "400мл"
+  },
+  {
+   "name": "Травяной сбор",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Мятный",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 79000,
+   "description": "500мл"
+  },
+  {
+   "name": "Малиновый",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 117000,
+   "description": "500мл"
+  },
+  {
+   "name": "Шиповник 500 мл",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 99000,
+   "description": "500мл"
+  },
+  {
+   "name": "Зимний Чай",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 105000,
+   "description": "500мл"
+  },
+  {
+   "name": "Облепиховый",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 101000,
+   "description": "500мл"
+  },
+  {
+   "name": "Смородиновый чай",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 105000,
+   "description": "500мл"
+  },
+  {
+   "name": "Чай Жасмин & Манго",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 117000,
+   "description": "500мл"
+  },
+  {
+   "name": "Имбирный",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 105000,
+   "description": "500мл"
+  },
+  {
+   "name": "Манго и маракуйя",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 117000,
+   "description": "500мл"
+  },
+  {
+   "name": "Сбитень",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 105000,
+   "description": "500мл"
+  },
+  {
+   "name": "Черноплодная рябина с розмарином",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 105000,
+   "description": "500мл"
+  },
+  {
+   "name": "Шиповник 260мл",
+   "section": "Чай",
+   "kind": "drink",
+   "price_kop": 81000,
+   "description": "260мл"
+  },
+  {
+   "name": "Айс Латте в банке",
+   "section": "Айс Кофе",
+   "kind": "drink",
+   "price_kop": 64000,
+   "description": "250мл"
+  },
+  {
+   "name": "Айс Раф в банке",
+   "section": "Айс Кофе",
+   "kind": "drink",
+   "price_kop": 64000,
+   "description": "250мл"
+  },
+  {
+   "name": "Детские котлетки из индейки",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 67000,
+   "description": "80г"
+  },
+  {
+   "name": "Детская пожарская котлета",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 89000,
+   "description": "225г"
+  },
+  {
+   "name": "Детский куриный суп",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 81000,
+   "description": "270г"
+  },
+  {
+   "name": "Детские колбаски",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 79000,
+   "description": "125г"
+  },
+  {
+   "name": "Мини-пельмени 150г",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "150г"
+  },
+  {
+   "name": "Мини-пельмени в бульоне",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "250г"
+  },
+  {
+   "name": "Паста ракушки по–флотски",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 79000,
+   "description": "200г"
+  },
+  {
+   "name": "Детское картофельное пюре",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 49000,
+   "description": "120г"
+  },
+  {
+   "name": "Детский картофель по-деревенски",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 49000,
+   "description": "120г"
+  },
+  {
+   "name": "Детский картофель фри",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 49000,
+   "description": "120г"
+  },
+  {
+   "name": "Паста «ракушки»",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 49000,
+   "description": "90г"
+  },
+  {
+   "name": "Детские блинчики",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 59000,
+   "description": "80г"
+  },
+  {
+   "name": "Детские сырники",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 79000,
+   "description": "120г"
+  },
+  {
+   "name": "Детское Розовое Какао",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 64000,
+   "description": "250мл"
+  },
+  {
+   "name": "Детское Какао",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 64000,
+   "description": "250мл"
+  },
+  {
+   "name": "Морозко",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 62000,
+   "description": "240мл"
+  },
+  {
+   "name": "Ванильное облако",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 54000,
+   "description": "250мл"
+  },
+  {
+   "name": "Бургер Клёпа",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 89000,
+   "description": "200г"
+  },
+  {
+   "name": "Тальолини",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 49000,
+   "description": "100г"
+  },
+  {
+   "name": "Спагетти",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 49000,
+   "description": "90г"
+  },
+  {
+   "name": "Глория",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 97000,
+   "description": "85г"
+  },
+  {
+   "name": "Куриные наггетсы-эскимо",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 79000,
+   "description": "100г"
+  },
+  {
+   "name": "Детский Лимонад",
+   "section": "Детское меню",
+   "kind": "main",
+   "price_kop": 62000,
+   "description": "270мл"
+  },
+  {
+   "name": "Котлеты для бургеров из ягнёнка 4 шт",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 270000,
+   "description": "600г"
+  },
+  {
+   "name": "Котлеты для бургеров из ягнёнка 6 шт",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 430000,
+   "description": "900г"
+  },
+  {
+   "name": "Котлеты для бургеров из говядины 4 шт",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 280000,
+   "description": "720г"
+  },
+  {
+   "name": "Котлеты для бургеров из говядины 6 шт",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 410000,
+   "description": "1080г"
+  },
+  {
+   "name": "Колбаски из индейки 480г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "480г"
+  },
+  {
+   "name": "Маринованная курица 680г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 220000,
+   "description": "680г"
+  },
+  {
+   "name": "Лосось 480г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 360000,
+   "description": "480г"
+  },
+  {
+   "name": "Креветки очищенные 500г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 340000,
+   "description": "500г"
+  },
+  {
+   "name": "Креветки очищенные 1000г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 490000,
+   "description": "1000г"
+  },
+  {
+   "name": "Паста Тальолини 500г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 150000,
+   "description": "500г"
+  },
+  {
+   "name": "Вареники с вишней 1000г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 220000,
+   "description": "1000г"
+  },
+  {
+   "name": "Мини-пельмени 1000г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 310000,
+   "description": "1000г"
+  },
+  {
+   "name": "Сырники 6 шт",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 170000,
+   "description": "420г"
+  },
+  {
+   "name": "Сырники 12 шт",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 290000,
+   "description": "840г"
+  },
+  {
+   "name": "Хумус 400г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 130000,
+   "description": "400г"
+  },
+  {
+   "name": "Лосось домашнего посола",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 280000,
+   "description": "200г"
+  },
+  {
+   "name": "Пшеничный хлеб Перле (половина)",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 110000,
+   "description": "800г"
+  },
+  {
+   "name": "Пшеничный хлеб Перле (четверть)",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 75000,
+   "description": "400г"
+  },
+  {
+   "name": "Чёрный хлеб с семечками (половина)",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 97000,
+   "description": "300г"
+  },
+  {
+   "name": "Бородинский хлеб 650г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 91000,
+   "description": "650г"
+  },
+  {
+   "name": "Бородинский хлеб (половина)",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 63000,
+   "description": "325г"
+  },
+  {
+   "name": "Домашние котлетки из индейки 450г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 240000,
+   "description": "450г"
+  },
+  {
+   "name": "Молоко 3,6%",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 40000,
+   "description": "1000мл"
+  },
+  {
+   "name": "Молоко 8%",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 40000,
+   "description": "1000мл"
+  },
+  {
+   "name": "Сливки 10%",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 43000,
+   "description": "1000мл"
+  },
+  {
+   "name": "Земляника, протёртая с сахаром 300г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 295000,
+   "description": "300г"
+  },
+  {
+   "name": "Малина, протёртая с сахаром 300г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "300г"
+  },
+  {
+   "name": "Клубника, протёртая с сахаром 300г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 210000,
+   "description": "300г"
+  },
+  {
+   "name": "Лечо 300г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 81000,
+   "description": "300г"
+  },
+  {
+   "name": "Пельмени 1000г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 310000,
+   "description": "1000г"
+  },
+  {
+   "name": "Ветчина из говядины 200г",
+   "section": "Кулинария",
+   "kind": "main",
+   "price_kop": 80000,
+   "description": "200г"
+  },
+  {
+   "name": "Сбер Капучино Гранде 350мл",
+   "section": "Кофе СберПервый",
+   "kind": "drink",
+   "price_kop": 82000,
+   "description": "350мл"
+  },
+  {
+   "name": "Сбер Кофе Латте 300мл",
+   "section": "Кофе СберПервый",
+   "kind": "drink",
+   "price_kop": 82000,
+   "description": "300мл"
+  },
+  {
+   "name": "Сбер Флэт Уайт 230мл",
+   "section": "Кофе СберПервый",
+   "kind": "drink",
+   "price_kop": 82000,
+   "description": "230мл"
+  },
+  {
+   "name": "Сбер Раф кофе 300мл",
+   "section": "Кофе СберПервый",
+   "kind": "drink",
+   "price_kop": 84000,
+   "description": "300мл"
+  },
+  {
+   "name": "Сбер hoop Эфиопия А 250мл",
+   "section": "Кофе СберПервый",
+   "kind": "drink",
+   "price_kop": 69000,
+   "description": "250мл"
+  },
+  {
+   "name": "Сбер Латте Сингапур 230мл",
+   "section": "Кофе СберПервый",
+   "kind": "drink",
+   "price_kop": 80000,
+   "description": "230мл"
+  },
+  {
+   "name": "Сбер Малыш-Снеговичок",
+   "section": "Сбер Десерт",
+   "kind": "main",
+   "price_kop": 95000,
+   "description": "75г"
+  }
+ ]
+}

@@ -1,0 +1,597 @@
+{
+ "restaurant": {
+  "name": "Вкусно — и точка",
+  "address": "Москва, сеть ресторанов",
+  "lat": 55.7558,
+  "lon": 37.6173
+ },
+ "source": "official",
+ "source_url": "https://vkusnoitochka.ru/menu",
+ "fetched_at": "2026-12-13T01:32:02.936275+00:00",
+ "ttl_hours": 8760,
+ "is_verified": true,
+ "dishes": [
+  {
+   "name": "Соус луковый по-французски",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 5000
+  },
+  {
+   "name": "Приправа — и точка «Прованские травы — сметана»",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 3500
+  },
+  {
+   "name": "Кидз Комбо обед, сюрприз и фруктовые пастилки",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 37500
+  },
+  {
+   "name": "Донат с Nutella®",
+   "section": "Новинки",
+   "kind": "other",
+   "price_kop": 18900
+  },
+  {
+   "name": "Зимнее Комбо с Биг Хит",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 49900
+  },
+  {
+   "name": "Зимнее Комбо с Гранд",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 57500
+  },
+  {
+   "name": "Зимнее Комбо с Биг Спешиал",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 69500
+  },
+  {
+   "name": "Биг Хит Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 39200
+  },
+  {
+   "name": "Двойной Биг Спешиал Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 63700
+  },
+  {
+   "name": "Биг Спешиал Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 51600
+  },
+  {
+   "name": "Биг Спешиал Джуниор Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 47300
+  },
+  {
+   "name": "Двойной Гранд Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 50500
+  },
+  {
+   "name": "Гранд Де Люкс Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 44000
+  },
+  {
+   "name": "Гранд  Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 41000
+  },
+  {
+   "name": "Двойной Биг Хит Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 46800
+  },
+  {
+   "name": "Двойной Чизбургер Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 35700
+  },
+  {
+   "name": "Чикен Хит Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 32700
+  },
+  {
+   "name": "Цезарь Ролл Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 39200
+  },
+  {
+   "name": "Стрипсы (3 шт.) Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 34200
+  },
+  {
+   "name": "Стрипсы (5 шт.) Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 43600
+  },
+  {
+   "name": "Стрипсы (7 шт.) Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 48200
+  },
+  {
+   "name": "Наггетсы (6 шт.) Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 27800
+  },
+  {
+   "name": "Наггетсы (9 шт.) Комбо",
+   "section": "Комбо",
+   "kind": "main",
+   "price_kop": 31800
+  },
+  {
+   "name": "Сытный сет с бургером",
+   "section": "Только в Доставке",
+   "kind": "main",
+   "price_kop": 63100
+  },
+  {
+   "name": "Большой сет на компанию",
+   "section": "Только в Доставке",
+   "kind": "main",
+   "price_kop": 311900
+  },
+  {
+   "name": "Сытный Сет с Роллом",
+   "section": "Только в Доставке",
+   "kind": "main",
+   "price_kop": 94900
+  },
+  {
+   "name": "Перекус на компанию",
+   "section": "Только в Доставке",
+   "kind": "main",
+   "price_kop": 132700
+  },
+  {
+   "name": "Сытный Сет c Биг Хитом",
+   "section": "Только в Доставке",
+   "kind": "main",
+   "price_kop": 93600
+  },
+  {
+   "name": "Пирожное Вупи пай",
+   "section": "Моланг-меню",
+   "kind": "dessert",
+   "price_kop": 15500
+  },
+  {
+   "name": "Приправа – и точка «пикантное барбекю»",
+   "section": "Моланг-меню",
+   "kind": "dessert",
+   "price_kop": 3500
+  },
+  {
+   "name": "Сет Хрустящие васаби-шарики и Соус",
+   "section": "Сеты и пары",
+   "kind": "other",
+   "price_kop": 6100
+  },
+  {
+   "name": "Американо",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 7800
+  },
+  {
+   "name": "Американо (сред.)",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 10200
+  },
+  {
+   "name": "Добрый Кола",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11100
+  },
+  {
+   "name": "Капучино Попкорн",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16000
+  },
+  {
+   "name": "Латте Попкорн",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 16000
+  },
+  {
+   "name": "Добрый Кола без сахара",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11100
+  },
+  {
+   "name": "Физз Черноголовка Вишня",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 12600
+  },
+  {
+   "name": "Добрый Апельсин",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11100
+  },
+  {
+   "name": "Добрый Лимон-Лайм",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11100
+  },
+  {
+   "name": "Апельсиновый сок",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 13700
+  },
+  {
+   "name": "Яблочный сок",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 12800
+  },
+  {
+   "name": "Липтон Зеленый",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11100
+  },
+  {
+   "name": "Липтон Лимон",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11100
+  },
+  {
+   "name": "Капучино",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 8900
+  },
+  {
+   "name": "Латте",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 12000
+  },
+  {
+   "name": "Флэт Уайт",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 14000
+  },
+  {
+   "name": "Чай Черный Эрл Грей",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 8000
+  },
+  {
+   "name": "Чай черный",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 8000
+  },
+  {
+   "name": "Чай зеленый",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 8000
+  },
+  {
+   "name": "Артезианская вода Черноголовка негазированная 0,5 л",
+   "section": "Напитки",
+   "kind": "drink",
+   "price_kop": 11100
+  },
+  {
+   "name": "Биг Хит",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 22300
+  },
+  {
+   "name": "Двойной Биг Хит",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 32500
+  },
+  {
+   "name": "Чизбургер",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 9900
+  },
+  {
+   "name": "Гамбургер",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 9100
+  },
+  {
+   "name": "Тройной Чизбургер Три Сыра",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 26300
+  },
+  {
+   "name": "Двойной Биг Спешиал",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 47400
+  },
+  {
+   "name": "Биг Спешиал",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 34100
+  },
+  {
+   "name": "Биг Спешиал Джуниор",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 29700
+  },
+  {
+   "name": "Двойной Гранд",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 34000
+  },
+  {
+   "name": "Гранд Де Люкс",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 27900
+  },
+  {
+   "name": "Гранд",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 25400
+  },
+  {
+   "name": "Двойной Чизбургер",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 18800
+  },
+  {
+   "name": "Чикен Премьер",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 21500
+  },
+  {
+   "name": "Чикен Хит",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 14200
+  },
+  {
+   "name": "Цезарь Ролл",
+   "section": "Бургеры и роллы",
+   "kind": "main",
+   "price_kop": 23100
+  },
+  {
+   "name": "Хрустящие васаби-шарики",
+   "section": "Картофель, снеки и салаты",
+   "kind": "side",
+   "price_kop": 3900
+  },
+  {
+   "name": "Картофель Фри",
+   "section": "Картофель, снеки и салаты",
+   "kind": "side",
+   "price_kop": 15200
+  },
+  {
+   "name": "Наггетсы",
+   "section": "Картофель, снеки и салаты",
+   "kind": "side",
+   "price_kop": 7200
+  },
+  {
+   "name": "Стрипсы",
+   "section": "Картофель, снеки и салаты",
+   "kind": "side",
+   "price_kop": 17200
+  },
+  {
+   "name": "Снек Бокс",
+   "section": "Картофель, снеки и салаты",
+   "kind": "side",
+   "price_kop": 20900
+  },
+  {
+   "name": "Морковные палочки",
+   "section": "Картофель, снеки и салаты",
+   "kind": "side",
+   "price_kop": 10000
+  },
+  {
+   "name": "Яблочные дольки",
+   "section": "Картофель, снеки и салаты",
+   "kind": "side",
+   "price_kop": 10000
+  },
+  {
+   "name": "Пирожок Вишневый",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 8400
+  },
+  {
+   "name": "Чизкейк Классический",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 21900
+  },
+  {
+   "name": "Клубничный Чизкейк",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 21900
+  },
+  {
+   "name": "Торт Шоколадный",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 21900
+  },
+  {
+   "name": "Макарони (1 шт.)",
+   "section": "Десерты",
+   "kind": "dessert",
+   "price_kop": 8500
+  },
+  {
+   "name": "Стикеры в помощь детям 1 шт.",
+   "section": "Кидз Комбо",
+   "kind": "main",
+   "price_kop": 5900
+  },
+  {
+   "name": "Сюрприз и фруктовые пастилки",
+   "section": "Кидз Комбо",
+   "kind": "main",
+   "price_kop": 24500
+  },
+  {
+   "name": "Фруктовые пастилки и книжка - сюрприз «Собачка Соня»",
+   "section": "Кидз Комбо",
+   "kind": "main",
+   "price_kop": 24500
+  },
+  {
+   "name": "Кидз Комбо обед с книжкой - сюрпризом «Собачка Соня»",
+   "section": "Кидз Комбо",
+   "kind": "main",
+   "price_kop": 37500
+  },
+  {
+   "name": "Соус Сырный с халапеньо",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 5000
+  },
+  {
+   "name": "Соус Кисло-сладкий",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 4600
+  },
+  {
+   "name": "Сырный соус + Кисло-Сладкий соус",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 8700
+  },
+  {
+   "name": "Соус Сырный",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 4600
+  },
+  {
+   "name": "Сырный соус + Сырный соус",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 8700
+  },
+  {
+   "name": "Кисло-сладкий соус + Кисло-сладкий соус",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 8700
+  },
+  {
+   "name": "Соус 1000 островов",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 4600
+  },
+  {
+   "name": "Соус Горчичный",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 4600
+  },
+  {
+   "name": "Кетчуп",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 4600
+  },
+  {
+   "name": "Соус Сладкий чили",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 4600
+  },
+  {
+   "name": "Соус Барбекю",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 4600
+  },
+  {
+   "name": "Соус Цезарь",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 4100
+  },
+  {
+   "name": "Оливковое масло",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 4100
+  },
+  {
+   "name": "Влажная салфетка",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 500
+  },
+  {
+   "name": "Большой пакет с ручками",
+   "section": "Соусы, пакет, салфетка",
+   "kind": "other",
+   "price_kop": 1500
+  }
+ ]
+}

@@ -45,10 +45,12 @@ class Item(BaseModel):
 
 class Snapshot(BaseModel):
     restaurant: Place
-    source: Literal["manual", "official", "open"]
+    source: Literal["manual", "official", "open", "2gis", "menio"]
     source_url: HttpUrl
     fetched_at: datetime
-    ttl_hours: int = Field(48, ge=24, le=72)
+    # 24-72 h is the production freshness policy; the wider ceiling lets a
+    # one-off demo snapshot be frozen for a year instead of expiring mid-term.
+    ttl_hours: int = Field(48, ge=24, le=8760)
     is_verified: Literal[True]
     dishes: list[Item] = Field(min_length=1, max_length=20000)
 
