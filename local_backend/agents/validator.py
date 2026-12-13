@@ -1,4 +1,4 @@
-from agents.set import TEMPLATES, pack
+﻿from agents.set import TEMPLATES, kind_of, pack
 from database.store import get_menu_batch
 
 
@@ -24,7 +24,7 @@ def validate_one(candidate, budget, catalog):
         if any(type(i) is not int for i in ids) or len(set(ids)) != len(ids):
             return None
         parts = [catalog[candidate["restaurant_id"]][i] for i in ids]
-        roles = tuple(d["section_kind"] for d in parts)
+        roles = tuple(kind_of(d) for d in parts)
         if roles != TEMPLATES[tier] and not (
             tier == "maxi" and roles == ("main", "drink", "main", "dessert")
         ):

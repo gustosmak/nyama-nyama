@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 import json
 import logging
 import os
@@ -9,11 +9,37 @@ from typing import TypedDict
 import sqlalchemy as sa
 from langgraph.graph import StateGraph, START, END
 from agents import location, preference, ranking
-from agents.matching import match_places
+from agents.matching import distance_m, match_places
 from agents.set import build_sets
 from agents.validator import validated
-from database.schema_v1 import imports
+from database.schema_v1 import imports, restaurants
 from database.store import get_menu_batch
+
+
+def db_nearby(engine, lat, lon, radius_m=2500):
+    """Заведения из нашего каталога рядом с точкой — даже если 2ГИС их не вернул."""
+    result = {}
+    with engine.connect() as conn:
+        rows = conn.execute(
+            sa.select(restaurants).where(
+                restaurants.c.is_active,
+                restaurants.c.lat.is_not(None),
+                restaurants.c.lon.is_not(None),
+            )
+        ).mappings()
+        for row in rows:
+            dist = distance_m(lat, lon, row["lat"], row["lon"])
+            if dist <= radius_m:
+                result[row["id"]] = dict(
+                    gis_id=row["gis_id"],
+                    name=row["name"],
+                    address=row["address"] or "",
+                    lat=row["lat"],
+                    lon=row["lon"],
+                    cuisine=row["cuisine"] or "",
+                    distance_m=round(dist),
+                )
+    return result
 
 log = logging.getLogger("nyama.pipeline")
 trace = ContextVar("recommendation_timings")
@@ -91,12 +117,12 @@ class Pipeline:
         node("location", self.locate, 2.6, lambda s: {"nearby": []})
         node("preference", self.profile, 2.6, lambda s: {"profile": s["request"]})
         node("menu", self.menu, 1.25, lambda s: {"matches": {}, "menus": {}})
-        node("set", self.sets, 1.15, lambda s: {"sets": {}})
+        node("set", self.sets, 2.2, lambda s: {"sets": {}})
         node(
             "ranking",
             self.rank,
             2.6,
-            lambda s: {"ranked": {b: sets[:5] for b, sets in s["sets"].items()}},
+            lambda s: {"ranked": {b: sets[:15] for b, sets in s["sets"].items()}},
         )
         node("validator", self.validate, 1.25, lambda s: {"valid": {}})
         graph.add_edge(START, "location")
@@ -156,6 +182,10 @@ class Pipeline:
 
     async def menu(self, state):
         matches = await asyncio.to_thread(match_places, self.engine, state["nearby"])
+        req = state["request"]
+        own = await asyncio.to_thread(db_nearby, self.engine, req["lat"], req["lon"])
+        for rid, place in own.items():
+            matches.setdefault(rid, place)
         if not matches:
             return {"matches": {}, "menus": {}}
 

@@ -28,9 +28,17 @@ def distance_m(a, b, c, d):
     return 12742000 * math.asin(math.sqrt(min(1, h)))
 
 
+def base_name(value):
+    """Сеть по названию до первой запятой: «Тануки, сеть японских...» -> tanuki."""
+    return normalized(str(value or "").split(",")[0])
+
+
 def match_places(engine, places):
     matched = {}
     with engine.begin() as conn:
+        all_rows = conn.execute(
+            sa.select(restaurants).where(restaurants.c.is_active)
+        ).mappings().all()
         for place in places:
             name = normalized(place["name"])
             lat, lon = place["lat"], place["lon"]
@@ -87,6 +95,24 @@ def match_places(engine, places):
                 else:
                     continue
                 scores.append((score, row["id"]))
+            if not scores:
+                # Сеть: меню одинаковое во всех точках, поэтому подхватываем
+                # ближайшую точку сети из каталога по названию до запятой.
+                base = base_name(place["name"])
+                chain, best = None, math.inf
+                for row in all_rows:
+                    if not base or base_name(row["name"]) != base or row["id"] in matched:
+                        continue
+                    dist = (
+                        math.inf
+                        if row["lat"] is None or row["lon"] is None
+                        else distance_m(lat, lon, row["lat"], row["lon"])
+                    )
+                    if dist < best:
+                        best, chain = dist, row["id"]
+                if chain is not None:
+                    matched.setdefault(chain, place)
+                    continue
             if scores:
                 best = max(s[0] for s in scores)
                 ids = [rid for score, rid in scores if score == best]

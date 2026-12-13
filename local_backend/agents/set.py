@@ -1,14 +1,25 @@
-"""Construct bounded, reproducible sets from the current catalog."""
+﻿"""Construct bounded, reproducible sets from the current catalog."""
 
 from collections import defaultdict
 from itertools import product
-from agents.roles import role
+from agents.roles import item_role, role
 
 TEMPLATES = {
     "basic": ("main", "drink"),
     "standard": ("main", "drink", "side"),
     "maxi": ("main", "drink", "side", "dessert"),
+    "mini": ("main", "dessert"),
 }
+
+
+def kind_of(dish):
+    kind = item_role(dish["name"])
+    if kind:
+        return kind
+    guessed = role(dish["section"])
+    if guessed != "other":
+        return guessed
+    return dish["section_kind"] or "other"
 
 
 def target(hunger, bias):
@@ -48,7 +59,7 @@ def pack(tier, parts):
         dict(
             dish_id=d["id"],
             name=d["name"],
-            role=d["section_kind"] or role(d["section"]),
+            role=kind_of(d),
             price_kop=d["price_kop"],
             calories=d["calories"],
             section=d["section"],
@@ -87,7 +98,7 @@ def build_sets(all_dishes, profile, hunger, budgets):
             continue
         if profile.get("no_spicy") and dish["is_spicy"] is not False:
             continue
-        kind = dish["section_kind"] or role(dish["section"])
+        kind = kind_of(dish)
         affinity = sum(
             marked(dish, profile.get(field, [])) * weight
             for field, weight in (("liked", 3), ("prefer", 2), ("history", 1))
@@ -97,17 +108,21 @@ def build_sets(all_dishes, profile, hunger, budgets):
     if not budgets:
         return result
     for group in groups.values():
-        if not group["main"] or not group["drink"]:
+        if not group["main"]:
             continue
-        # Keep both cheapest and preferred options to bound the combination search.
+        # Держим и самое дешёвое, и самое дорогое, и «под голод» — чтобы
+        # под каждый бюджет находились сеты у верхней границы, а не только копеечные.
         pools = {}
         for kind, entries in group.items():
-            cheap = sorted(entries, key=lambda x: (x[0]["price_kop"], x[0]["id"]))[:2]
+            cheap = sorted(entries, key=lambda x: (x[0]["price_kop"], x[0]["id"]))[:1]
             preferred = sorted(
                 entries,
                 key=lambda x: (-x[1], abs((x[0]["satiety"] or 0) - goal), x[0]["id"]),
-            )[:3]
-            pools[kind] = list({d["id"]: (d, w) for d, w in cheap + preferred}.values())
+            )[:2]
+            expensive = sorted(entries, key=lambda x: (-x[0]["price_kop"], x[0]["id"]))[:1]
+            pools[kind] = list(
+                {d["id"]: (d, w) for d, w in cheap + preferred + expensive}.values()
+            )
         options = []
         for tier, roles in list(TEMPLATES.items()) + [
             ("maxi", ("main", "drink", "main", "dessert"))
@@ -153,6 +168,9 @@ def build_sets(all_dishes, profile, hunger, budgets):
         options.sort(key=lambda x: x[0])
         for budget in budgets:
             eligible = [(s, c) for s, c in options if c["total_price_kop"] <= budget]
+            # Профессиональная выдача: 3 варианта не «что дешевле», а ближе к
+            # бюджету (ориентир 80% суммы), с сохранением попадания в голод.
+            budget_target = int(budget * 0.8)
             used_mains, used_tiers = set(), set()
             for _ in range(min(3, len(eligible))):
                 best = min(
@@ -160,7 +178,16 @@ def build_sets(all_dishes, profile, hunger, budgets):
                     key=lambda i: (
                         eligible[i][1]["items"][0]["dish_id"] in used_mains,
                         eligible[i][1]["tier"] in used_tiers,
-                        eligible[i][0],
+                        abs(
+                            (
+                                eligible[i][1]["satiety"]
+                                if eligible[i][1]["satiety"] is not None
+                                else goal
+                            )
+                            - goal
+                        ),
+                        abs(eligible[i][1]["total_price_kop"] - budget_target),
+                        eligible[i][1]["set_id"],
                     ),
                 )
                 quality, choice = eligible.pop(best)

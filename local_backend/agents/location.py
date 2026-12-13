@@ -7,45 +7,56 @@ from database.schema_v1 import location_cache
 from agents.matching import distance_m
 
 
+QUERIES = ("ресторан", "кафе", "фастфуд", "пицца", "суши", "кофейня", "бар", "шаурма")
+
+
 async def find_restaurants(client, latitude, longitude, radius_m=2000, limit=10):
     key = os.getenv("TWO_GIS_API_KEY")
     if not key:
         raise RuntimeError("location_key")
-    response = await client.get(
-        "https://catalog.api.2gis.com/3.0/items",
-        params={
-            "q": "ресторан",
-            "type": "branch",
-            "point": f"{longitude},{latitude}",
-            "radius": radius_m,
-            "page_size": limit,
-            "sort": "distance",
-            "fields": "items.point,items.address_name,items.rubrics",
-            "key": key,
-        },
-    )
-    response.raise_for_status()
-    data = response.json()
-    code = data.get("meta", {}).get("code")
-    if code == 404:
-        return []
-    if code != 200:
-        raise RuntimeError("location_failed")
+    fields = "items.point,items.address_name,items.rubrics"
     result = []
-    for row in data["result"]["items"]:
-        point = row.get("point") or {}
-        if (
-            not row.get("id")
-            or not row.get("name")
-            or point.get("lat") is None
-            or point.get("lon") is None
-        ):
+    seen = set()
+    for query in QUERIES:
+        try:
+            response = await client.get(
+                "https://catalog.api.2gis.com/3.0/items",
+                params={
+                    "q": query,
+                    "type": "branch",
+                    "point": f"{longitude},{latitude}",
+                    "radius": radius_m,
+                    "page_size": limit,
+                    "sort": "distance",
+                    "fields": fields,
+                    "key": key,
+                },
+            )
+            data = response.json()
+        except Exception:
             continue
-        dist = round(distance_m(latitude, longitude, point["lat"], point["lon"]))
-        if dist <= radius_m:
+        code = data.get("meta", {}).get("code")
+        if code == 404:
+            continue
+        if code != 200:
+            continue
+        for row in (data.get("result") or {}).get("items") or []:
+            gis_id = str(row.get("id") or "")
+            point = row.get("point") or {}
+            if (
+                not gis_id
+                or not row.get("name")
+                or point.get("lat") is None
+                or point.get("lon") is None
+            ):
+                continue
+            dist = round(distance_m(latitude, longitude, point["lat"], point["lon"]))
+            if dist > radius_m or gis_id in seen:
+                continue
+            seen.add(gis_id)
             result.append(
                 dict(
-                    gis_id=str(row["id"]),
+                    gis_id=gis_id,
                     name=row["name"],
                     address=row.get("address_name", ""),
                     lat=point["lat"],
