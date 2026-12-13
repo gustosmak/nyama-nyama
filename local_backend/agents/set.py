@@ -1,10 +1,11 @@
-﻿"""Construct bounded, reproducible sets from the current catalog."""
+"""Construct bounded, reproducible sets from the current catalog."""
 
 from collections import defaultdict
 from itertools import product
 from agents.roles import item_role, role
 
 TEMPLATES = {
+    "snack": ("dessert", "drink"),
     "basic": ("main", "drink"),
     "standard": ("main", "drink", "side"),
     "maxi": ("main", "drink", "side", "dessert"),
@@ -12,14 +13,64 @@ TEMPLATES = {
 }
 
 
+COMBO_PREFIXES = ("комбо", "сет ", "сет:", "пара со скидкой", "набор", "ланч")
+SIZE_BIG = (
+    "биг", "больш", "двойн", "маэстро", "гранд", "xxl", "ростмастер", "шефролл",
+    "пати", "бокс", "баскет", "ведро",
+)
+
+
 def kind_of(dish):
+    name = dish["name"].casefold()
     kind = item_role(dish["name"])
+    if name.startswith(COMBO_PREFIXES) and kind in (None, "main"):
+        # «Комбо …» — уже готовый набор, а не ингредиент для своего сета.
+        return "other"
+    if "сироп" in name:
+        return "other"
     if kind:
         return kind
     guessed = role(dish["section"])
     if guessed != "other":
         return guessed
     return dish["section_kind"] or "other"
+
+
+ESTIMATE = {"main": 60, "dessert": 32, "drink": 10, "side": 25, "other": 45}
+
+
+def satiety_of(dish):
+    """Real calories when a source provides them, otherwise a role estimate."""
+    kcal = dish.get("calories")
+    if kcal is not None:
+        return min(100, max(0, int(kcal) // 10)), "calories"
+    kind = kind_of(dish)
+    base = ESTIMATE.get(kind, 45)
+    if kind == "main":
+        # Размер порции нигде не хранится — грубо оцениваем по цене и названию.
+        price = int(dish["price_kop"] or 0)
+        if price < 150_00:
+            base = 38
+        elif price < 300_00:
+            base = 48
+        elif price < 600_00:
+            base = 60
+        else:
+            base = 70
+        if any(word in dish["name"].casefold() for word in SIZE_BIG):
+            base += 10
+    return min(100, max(0, base)), "estimate"
+
+
+def tier_preference(goal):
+    """Pick the shape of the set first, calories only refine it."""
+    if goal < 30:
+        return ("snack", "mini", "basic", "standard", "maxi", "max")
+    if goal < 60:
+        return ("basic", "mini", "snack", "standard", "maxi", "max")
+    if goal < 85:
+        return ("standard", "basic", "mini", "maxi", "snack", "max")
+    return ("maxi", "standard", "basic", "mini", "snack", "max")
 
 
 def target(hunger, bias):
@@ -75,6 +126,11 @@ def pack(tier, parts):
         if any(i["calories"] is None for i in items)
         else sum(i["calories"] for i in items)
     )
+    levels = [satiety_of(d) for d in parts]
+    satiety = min(100, sum(level for level, _ in levels))
+    satiety_source = (
+        "calories" if all(kind == "calories" for _, kind in levels) else "estimate"
+    )
     return dict(
         set_id=f"{rid}-{tier}-" + "-".join(str(i["dish_id"]) for i in items),
         restaurant_id=rid,
@@ -83,13 +139,15 @@ def pack(tier, parts):
         items=items,
         expires_at=min(d["expires_at"] for d in parts),
         total_calories=calories,
-        satiety=None if calories is None else min(100, calories // 10),
+        satiety=satiety,
+        satiety_source=satiety_source,
         total_price_kop=sum(i["price_kop"] for i in items),
     )
 
 
 def build_sets(all_dishes, profile, hunger, budgets):
     goal = target(hunger, profile.get("satiety_bias"))
+    tier_order = tier_preference(goal)
     groups = defaultdict(lambda: defaultdict(list))
     for dish in all_dishes:
         if marked(dish, profile.get("avoid", []) + profile.get("hidden", [])):
@@ -117,7 +175,7 @@ def build_sets(all_dishes, profile, hunger, budgets):
             cheap = sorted(entries, key=lambda x: (x[0]["price_kop"], x[0]["id"]))[:1]
             preferred = sorted(
                 entries,
-                key=lambda x: (-x[1], abs((x[0]["satiety"] or 0) - goal), x[0]["id"]),
+                key=lambda x: (-x[1], abs(satiety_of(x[0])[0] - goal), x[0]["id"]),
             )[:2]
             expensive = sorted(entries, key=lambda x: (-x[0]["price_kop"], x[0]["id"]))[:1]
             pools[kind] = list(
@@ -143,18 +201,7 @@ def build_sets(all_dishes, profile, hunger, budgets):
                 )
                 if candidate["total_price_kop"] > max(budgets):
                     continue
-                score = (
-                    abs(
-                        (
-                            candidate["satiety"]
-                            if candidate["satiety"] is not None
-                            else goal
-                        )
-                        - goal
-                    )
-                    if candidate["satiety"] is not None
-                    else 50
-                )
+                score = abs(candidate["satiety"] - goal)
                 options.append(
                     (
                         (
@@ -178,14 +225,8 @@ def build_sets(all_dishes, profile, hunger, budgets):
                     key=lambda i: (
                         eligible[i][1]["items"][0]["dish_id"] in used_mains,
                         eligible[i][1]["tier"] in used_tiers,
-                        abs(
-                            (
-                                eligible[i][1]["satiety"]
-                                if eligible[i][1]["satiety"] is not None
-                                else goal
-                            )
-                            - goal
-                        ),
+                        tier_order.index(eligible[i][1]["tier"]),
+                        abs(eligible[i][1]["satiety"] - goal),
                         abs(eligible[i][1]["total_price_kop"] - budget_target),
                         eligible[i][1]["set_id"],
                     ),
@@ -197,4 +238,22 @@ def build_sets(all_dishes, profile, hunger, budgets):
     return {
         budget: [choice for _, choice in sorted(options, key=lambda item: item[0])]
         for budget, options in result.items()
+    }
+
+
+def order_sets(sets_by_budget, hunger, profile):
+    """Deterministic hunger-aware ordering used when the ranking model is down."""
+    goal = target(hunger, profile.get("satiety_bias"))
+    tier_order = tier_preference(goal)
+    return {
+        budget: sorted(
+            sets,
+            key=lambda s: (
+                tier_order.index(s["tier"]),
+                abs(s["satiety"] - goal),
+                s["total_price_kop"],
+                s["set_id"],
+            ),
+        )
+        for budget, sets in sets_by_budget.items()
     }

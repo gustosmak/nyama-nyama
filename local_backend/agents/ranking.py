@@ -4,6 +4,19 @@ import os
 import httpx
 
 
+def answer(raw):
+    """Extract the JSON object from a chat answer that may be fenced in markdown."""
+    text = (raw or "").strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        if text.lower().startswith("json"):
+            text = text[4:]
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < 0:
+        raise ValueError("model answer has no JSON object")
+    return text[start : end + 1]
+
+
 async def model_json(client, system, data):
     key = os.getenv("CLOUD_RU_API_KEY")
     if not key:
@@ -27,7 +40,7 @@ async def model_json(client, system, data):
                 },
             )
             response.raise_for_status()
-            return json.loads(response.json()["choices"][0]["message"]["content"])
+            return json.loads(answer(response.json()["choices"][0]["message"]["content"]))
         except (httpx.ConnectError, httpx.ConnectTimeout):
             if attempt:
                 raise

@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 import json
 import logging
 import os
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 from langgraph.graph import StateGraph, START, END
 from agents import location, preference, ranking
 from agents.matching import distance_m, match_places
-from agents.set import build_sets
+from agents.set import build_sets, order_sets
 from agents.validator import validated
 from database.schema_v1 import imports, restaurants
 from database.store import get_menu_batch
@@ -122,7 +122,14 @@ class Pipeline:
             "ranking",
             self.rank,
             2.6,
-            lambda s: {"ranked": {b: sets[:15] for b, sets in s["sets"].items()}},
+            lambda s: {
+                "ranked": {
+                    b: sets[:15]
+                    for b, sets in order_sets(
+                        s["sets"], s["request"]["hunger"], s["profile"]
+                    ).items()
+                }
+            },
         )
         node("validator", self.validate, 1.25, lambda s: {"valid": {}})
         graph.add_edge(START, "location")
@@ -216,19 +223,19 @@ class Pipeline:
         return {"sets": sets}
 
     async def rank(self, state):
+        # Порядок задаёт эвристика по голоду: тир сета монотонно растёт с hunger.
+        # LLM-ранжирование включается только с RANK_MODEL=1 и не отменяет порядок
+        # по голоду — оно лишь сокращает пул кандидатов на бюджет.
         candidates = state["sets"]
-        if self.use_model:
-            ranked = await ranking.rank_sets(
+        if os.getenv("RANK_MODEL") and self.use_model:
+            candidates = await ranking.rank_sets(
                 lambda s, d: timed("llm.ranking", self.model(s, d)),
                 candidates,
                 state["profile"],
                 state["request"]["hunger"],
             )
-        else:
-            if any(candidates.values()):
-                trace.get()["warnings"].append("model_unconfigured")
-            ranked = {b: sets[:5] for b, sets in candidates.items()}
-        return {"ranked": ranked}
+        ordered = order_sets(candidates, state["request"]["hunger"], state["profile"])
+        return {"ranked": {b: sets[:15] for b, sets in ordered.items()}}
 
     async def validate(self, state):
         ranked = state["ranked"]

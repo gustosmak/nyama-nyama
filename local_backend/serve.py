@@ -9,6 +9,7 @@ import uvicorn
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from agents.orchestrator import Pipeline, trace
+from agents.set import satiety_of
 from agents.matching import distance_m, normalized
 from database.store import open_engine, migrate, get_menu_batch
 from database.schema_v1 import restaurants
@@ -139,10 +140,17 @@ def make_app(engine=None, find=None, model=None):
     @app.get("/menu")
     def menu():
         menus = get_menu_batch(engine)
+
+        def enrich(dish):
+            level, source = satiety_of(dish)
+            return dict(dish, satiety=level, satiety_source=source)
+
         return {
             "offers": [
                 dict(
-                    restaurant_id=rid, name=m["restaurant"]["name"], dishes=m["dishes"]
+                    restaurant_id=rid,
+                    name=m["restaurant"]["name"],
+                    dishes=[enrich(d) for d in m["dishes"]],
                 )
                 for rid, m in menus.items()
             ]
