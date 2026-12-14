@@ -22,7 +22,14 @@ async def locate_restaurant(name: str, latitude: float, longitude: float) -> Dic
     return await lookup_place(name, latitude, longitude)
 
 @mcp.tool()
-async def get_route(start_lat: float, start_lon: float, end_lat: float, end_lon: float, mode: str = "driving") -> Dict[str, Any]:
+async def get_route(start_lat: float, start_lon: float, end_lat: float, end_lon: float, mode: str = "walking") -> Dict[str, Any]:
+    if mode.casefold() in {"walking", "foot", "pedestrian", "пешком", "пеший"}:
+        from places import route_between
+
+        summary = await route_between(start_lat, start_lon, end_lat, end_lon)
+        if summary is None:
+            return {"error": "Не удалось построить пеший маршрут"}
+        return {**summary, "mode": "walking"}
     url = f"http://router.project-osrm.org/route/v1/{mode}/{start_lon},{start_lat};{end_lon},{end_lat}?overview=false"
     try:
         async with httpx.AsyncClient() as client:
