@@ -175,6 +175,25 @@
                 android:paddingBottom="10dp"
                 android:textColor="@color/white"
                 android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/dish_parts_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/dish_set_items"
+                android:textColor="@color/nyama_text_muted"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/dish_parts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clipChildren="false"
+                android:orientation="vertical"
+                android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
 

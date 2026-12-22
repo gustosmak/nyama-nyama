@@ -26,6 +26,7 @@ async def model_json(client, system, data):
             response = await client.post(
                 "https://foundation-models.api.cloud.ru/v1/chat/completions",
                 headers={"Authorization": f"Bearer {key}"},
+                timeout=httpx.Timeout(8.0, connect=2.0),
                 json={
                     "model": os.getenv("CLOUD_RU_MODEL", "ai-sage/GigaChat3-10B-A1.8B"),
                     "temperature": 0,
@@ -72,15 +73,13 @@ async def rank_sets(model, candidates, profile, hunger):
         if not sets:
             output[budget] = []
             continue
-        order = reply[str(budget)]
+        order = reply.get(str(budget)) if isinstance(reply, dict) else None
         known = {s["set_id"]: s for s in limited[str(budget)]}
-        if (
-            not isinstance(order, list)
-            or not order
-            or len(set(order)) != len(order)
-            or any(i not in known for i in order)
-        ):
-            raise ValueError("Unknown or duplicated ranking ID")
+        if not isinstance(order, list):
+            order = []
+        # Порядок модели — подсказка: берём из него только известные уникальные id,
+        # остальное добирается каталогом, чтобы один плохой ответ не ронял узел.
+        order = list(dict.fromkeys(i for i in order if i in known))
         output[budget] = (
             [known[i] for i in order] + [s for s in sets if s["set_id"] not in order]
         )[:5]

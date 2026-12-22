@@ -264,7 +264,7 @@ class CatalogTests(unittest.TestCase):
 
             p = Pipeline(self.engine, None, locate, slow)
             r = await p.run(self.req)
-            self.assertLess(r["timings_ms"]["total"], 5000)
+            self.assertLess(r["timings_ms"]["total"], 14000)
             self.assertTrue(any(r["sets_by_budget"].values()))
             with patch(
                 "agents.orchestrator.validated", side_effect=RuntimeError("unavailable")

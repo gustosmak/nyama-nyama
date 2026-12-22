@@ -98,25 +98,29 @@ public class RestaurantActivity extends AppCompatActivity {
         menu.setTypeface(regular);
         name.setText(restaurantName);
 
-        String shownTime = getIntent().getStringExtra(EXTRA_TIME);
-        if (shownTime == null || shownTime.isEmpty()) {
-            shownTime = "—";
-        }
         Integer distanceMeters = getIntent().hasExtra(EXTRA_DISTANCE)
                 ? getIntent().getIntExtra(EXTRA_DISTANCE, -1)
                 : null;
+        String shownTime = getIntent().getStringExtra(EXTRA_TIME);
+        if (shownTime == null || shownTime.isEmpty() || shownTime.equals("—")) {
+            shownTime = Offer.walkTime(distanceMeters);
+        }
+        if (shownTime == null || shownTime.isEmpty()) {
+            shownTime = "—";
+        }
         restaurant = new Offer(restaurantName, shownTime, distanceMeters);
         time.setText(shownTime);
         distance.setText(formatDistance(distanceMeters));
         new Thread(() -> {
             Offer found = restaurant;
-            String wanted = restaurantName.trim();
-            for (Offer offer : OffersRepository.load()) {
-                if (offer.name != null && offer.name.trim().equalsIgnoreCase(wanted)) {
-                    found = new Offer(offer.name, restaurant.travelTime, restaurant.distanceMeters);
-                    found.dishes.addAll(offer.dishes);
-                    break;
+            List<Offer> loaded = OffersRepository.load(restaurantName);
+            for (Offer offer : loaded) {
+                if (offer.dishes.isEmpty()) {
+                    continue;
                 }
+                found = new Offer(restaurantName, restaurant.travelTime, restaurant.distanceMeters);
+                found.dishes.addAll(offer.dishes);
+                break;
             }
             Offer ready = found;
             runOnUiThread(() -> {

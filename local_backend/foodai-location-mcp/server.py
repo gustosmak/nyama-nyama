@@ -12,7 +12,7 @@ from agents.location import find_restaurants as find
 
 @mcp.tool()
 async def find_restaurants(latitude:float,longitude:float,radius_m:int=2000,limit:int=10) -> list:
-    async with httpx.AsyncClient(timeout=2.5) as client:
+    async with httpx.AsyncClient(timeout=httpx.Timeout(3.0, connect=2.0)) as client:
         return await find(client,latitude,longitude,radius_m,limit)
 
 @mcp.tool()

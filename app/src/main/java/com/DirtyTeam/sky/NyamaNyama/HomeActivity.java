@@ -19,9 +19,11 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -126,8 +128,18 @@ public class HomeActivity extends AppCompatActivity {
                 drawerLayout.openDrawer(GravityCompat.START));
 
         NavigationView navigationView = findViewById(R.id.nav_agents);
+        Menu agentsMenu = navigationView.getMenu();
+        agentsMenu.clear();
+        String[] agents = agentNames();
+        for (int i = 0; i < agents.length; i++) {
+            agentsMenu.add(Menu.NONE, i, i, getString(R.string.agent_item, agents[i]));
+        }
         navigationView.setNavigationItemSelectedListener(item -> {
             drawerLayout.closeDrawer(GravityCompat.START);
+            int index = item.getItemId();
+            if (index >= 0 && index < agents.length) {
+                showAgentDialog(agents[index], agentDescription(index));
+            }
             return true;
         });
         findViewById(R.id.about_button).setOnClickListener(v -> showAboutDialog());
@@ -138,6 +150,11 @@ public class HomeActivity extends AppCompatActivity {
         wantButton.setOnClickListener(v ->
                 startActivity(new android.content.Intent(this, BudgetActivity.class)));
         Button recommendationsButton = findViewById(R.id.recommendations_button);
+        recommendationsButton.setOnClickListener(v -> {
+            android.content.Intent offers = new android.content.Intent(this, OffersActivity.class);
+            offers.putExtra(OffersActivity.EXTRA_RANDOM, true);
+            startActivity(offers);
+        });
         AppFonts.applyMontserratBold(wantButton, recommendationsButton);
 
         mapView = findViewById(R.id.map);
@@ -171,6 +188,14 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void showAboutDialog() {
+        showInfoDialog(getString(R.string.about_title), getString(R.string.about_message));
+    }
+
+    private void showAgentDialog(String agent, String description) {
+        showInfoDialog(getString(R.string.agent_item, agent), description);
+    }
+
+    private void showInfoDialog(String title, String message) {
         android.app.Dialog dialog = new android.app.Dialog(this);
         dialog.setContentView(R.layout.dialog_about);
         Window window = dialog.getWindow();
@@ -178,10 +203,39 @@ public class HomeActivity extends AppCompatActivity {
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
+        TextView titleView = dialog.findViewById(R.id.about_title);
+        TextView messageView = dialog.findViewById(R.id.about_message);
+        titleView.setText(title);
+        messageView.setText(message);
+        titleView.setTypeface(AppFonts.montserratBold(this));
+        messageView.setTypeface(AppFonts.montserratRegular(this));
         AppCompatButton okButton = dialog.findViewById(R.id.about_ok);
         AppFonts.applyMontserratBold(okButton);
         okButton.setOnClickListener(v -> dialog.dismiss());
         dialog.show();
+    }
+
+    private static String[] agentNames() {
+        return new String[]{
+                "orchestrator",
+                "location",
+                "preference",
+                "set",
+                "ranking",
+                "validator"
+        };
+    }
+
+    private String agentDescription(int index) {
+        int[] texts = {
+                R.string.agent_orchestrator_desc,
+                R.string.agent_location_desc,
+                R.string.agent_preference_desc,
+                R.string.agent_set_desc,
+                R.string.agent_ranking_desc,
+                R.string.agent_validator_desc
+        };
+        return getString(texts[index]);
     }
 
     private boolean hasLocationPermission() {

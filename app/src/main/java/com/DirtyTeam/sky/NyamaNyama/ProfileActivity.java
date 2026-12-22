@@ -252,7 +252,13 @@ public class ProfileActivity extends AppCompatActivity {
         price.setTypeface(bold);
         calories.setTypeface(bold);
         dishName.setText(marked.dish);
-        satiety.setText(found ? dish.satiety : "");
+        if (found && dish.hasDescription()) {
+            satiety.setVisibility(View.VISIBLE);
+            satiety.setText(dish.satiety);
+        } else {
+            satiety.setVisibility(View.GONE);
+            satiety.setText("");
+        }
         price.setText(found ? dish.priceText() : "");
         calories.setText(found ? dish.calories : "");
 

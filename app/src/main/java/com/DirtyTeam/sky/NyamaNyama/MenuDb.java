@@ -29,6 +29,14 @@ final class MenuDb {
         }
     }
 
+    static List<Offer> offers(String restaurant) {
+        try {
+            return AgentClient.menu(restaurant);
+        } catch (Exception ignored) {
+            return new ArrayList<>();
+        }
+    }
+
     static List<String> sections(String restaurant, String dish) {
         try {
             return AgentClient.sections(restaurant, dish);

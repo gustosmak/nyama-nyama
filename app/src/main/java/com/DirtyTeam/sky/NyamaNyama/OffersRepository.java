@@ -10,4 +10,8 @@ public final class OffersRepository {
     public static List<Offer> load() {
         return MenuDb.offers();
     }
+
+    public static List<Offer> load(String restaurant) {
+        return MenuDb.offers(restaurant);
+    }
 }

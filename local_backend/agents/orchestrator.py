@@ -114,14 +114,14 @@ class Pipeline:
 
             graph.add_node(name, invoke)
 
-        node("location", self.locate, 2.6, lambda s: {"nearby": []})
-        node("preference", self.profile, 2.6, lambda s: {"profile": s["request"]})
+        node("location", self.locate, 4.0, lambda s: {"nearby": []})
+        node("preference", self.profile, 8.5, lambda s: {"profile": s["request"]})
         node("menu", self.menu, 1.25, lambda s: {"matches": {}, "menus": {}})
         node("set", self.sets, 2.2, lambda s: {"sets": {}})
         node(
             "ranking",
             self.rank,
-            2.6,
+            8.5,
             lambda s: {
                 "ranked": {
                     b: sets[:15]
@@ -149,9 +149,12 @@ class Pipeline:
         lat, lon = req["lat"], req["lon"]
         key = f"{lat:.5f},{lon:.5f}"
         rows = await asyncio.to_thread(location.cached, self.engine, key)
-        if rows is None:
+        if not rows:
             rows = await timed("external.2gis", self.find(lat, lon))
-            await asyncio.to_thread(location.cache, self.engine, key, rows)
+            # Пустую выдачу не кэшируем: иначе один таймаут 2ГИС лишает
+            # пользователя заведений на все пять минут жизни записи.
+            if rows:
+                await asyncio.to_thread(location.cache, self.engine, key, rows)
         return {"nearby": rows}
 
     async def profile(self, state):
@@ -223,11 +226,10 @@ class Pipeline:
         return {"sets": sets}
 
     async def rank(self, state):
-        # Порядок задаёт эвристика по голоду: тир сета монотонно растёт с hunger.
-        # LLM-ранжирование включается только с RANK_MODEL=1 и не отменяет порядок
-        # по голоду — оно лишь сокращает пул кандидатов на бюджет.
+        # Порядок по голоду остаётся последним шагом. Модель, если ключ задан,
+        # только сужает пул кандидатов и не подменяет каталог.
         candidates = state["sets"]
-        if os.getenv("RANK_MODEL") and self.use_model:
+        if self.use_model:
             candidates = await ranking.rank_sets(
                 lambda s, d: timed("llm.ranking", self.model(s, d)),
                 candidates,
@@ -253,7 +255,7 @@ class Pipeline:
         metrics = {"ms": {"connection": 0}, "calls": {}, "warnings": []}
         token = trace.set(metrics)
         try:
-            state = await asyncio.wait_for(self.graph.ainvoke({"request": req}), 9.7)
+            state = await asyncio.wait_for(self.graph.ainvoke({"request": req}), 22)
         except TimeoutError:
             metrics["warnings"].append("pipeline_timeout")
             state = {}
@@ -263,9 +265,11 @@ class Pipeline:
         nearby, matches = state.get("nearby", []), state.get("matches", {})
         warnings = list(dict.fromkeys(metrics["warnings"]))
         degraded = bool(warnings)
-        if not nearby and not warnings:
+        # Свой каталог может выручить, когда 2ГИС пуст, поэтому пустой лентой
+        # считаем только случай, когда не нашлось ни заведений, ни совпадений.
+        if not nearby and not matches and not warnings:
             warnings.append("nothing_nearby")
-        elif nearby and not state.get("menus"):
+        elif (nearby or matches) and not state.get("menus"):
             warnings.append("no_menu")
         elif state.get("menus") and not any(valid.values()):
             warnings.append("no_sets")

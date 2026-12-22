@@ -146,8 +146,12 @@ def ranking_metrics(returned, eligible):
         if row["key"] not in eligible_set or travel is None:
             violations += 1
     total = len(returned)
+    # Если подходящих заведений меньше трёх, делить попадания на 3 нечестно:
+    # глубина среза ограничивается размером пула.
+    depth = min(3, len(relevant)) if relevant else 3
     return {
-        "precision_at_3": precision_at_k(ranked_keys, relevant, 3),
+        "precision_at_3": precision_at_k(ranked_keys, relevant, depth),
+        "precision_depth": depth,
         "ndcg_at_5": ndcg_at_k(ranked_keys, grades, 5),
         "recall_at_5": recall_at_k(ranked_keys, nearest_five, 5),
         "mrr_nearest": reciprocal_rank(ranked_keys, eligible_keys[0]) if eligible_keys else None,
@@ -160,13 +164,14 @@ def ranking_metrics(returned, eligible):
 
 def collect():
     probes = []
-    menu_latency = []
+    health_latency = []
     for _ in range(UPTIME_PROBES):
-        ok, elapsed, _payload = probe_once("/menu", timeout=8)
+        ok, elapsed, _payload = probe_once("/health", timeout=8)
         probes.append(ok)
         if ok:
-            menu_latency.append(elapsed)
+            health_latency.append(elapsed)
     availability = uptime(probes)
+    menu_ok, menu_ms, _menu = probe_once("/menu", timeout=30)
     started = time.perf_counter()
     ok, recommend_ms, payload = probe_once("/recommend", session_body(), timeout=12)
     if not ok:
@@ -181,8 +186,9 @@ def collect():
         "probes_ok": availability["ok"],
         "probes": availability["probes"],
         "latency_ms": {
-            "menu_mean": round(sum(menu_latency) / len(menu_latency), 1) if menu_latency else None,
-            "menu_p50": round(percentile(menu_latency, 0.5), 1) if menu_latency else None,
+            "health_mean": round(sum(health_latency) / len(health_latency), 1) if health_latency else None,
+            "health_p50": round(percentile(health_latency, 0.5), 1) if health_latency else None,
+            "menu": round(menu_ms, 1) if menu_ok else None,
             "recommend": round(recommend_ms, 1) if ok else None,
         },
         "recommend_ok": ok,

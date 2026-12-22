@@ -19,4 +19,12 @@ public final class Offer {
         this.travelTime = travelTime;
         this.distanceMeters = distanceMeters;
     }
+
+    public static String walkTime(Integer meters) {
+        if (meters == null || meters < 0) {
+            return "";
+        }
+        int minutes = Math.max(1, (int) Math.round(meters / 1000.0 / 5.0 * 60.0));
+        return minutes + " \u043c\u0438\u043d";
+    }
 }

@@ -38,7 +38,13 @@ public final class DishRow {
             generated.setVisibility(dish.generated ? View.VISIBLE : View.GONE);
             generated.setTypeface(regular);
         }
-        satiety.setText(dish.satiety);
+        if (dish.hasDescription()) {
+            satiety.setVisibility(View.VISIBLE);
+            satiety.setText(dish.satiety);
+        } else {
+            satiety.setVisibility(View.GONE);
+            satiety.setText("");
+        }
         price.setText(dish.priceText());
         calories.setText(dish.calories);
 

@@ -36,6 +36,7 @@ import java.util.Map;
 public class OffersActivity extends AppCompatActivity {
 
     public static final String EXTRA_FROM_DESIRE = "from_desire";
+    public static final String EXTRA_RANDOM = "random";
 
     private static String memoryRequest;
     private static long memoryExpires;
@@ -67,29 +68,35 @@ public class OffersActivity extends AppCompatActivity {
 
         findViewById(R.id.offers_back).setOnClickListener(v -> finish());
 
+        boolean randomFeed = getIntent().getBooleanExtra(EXTRA_RANDOM, false);
         DesireSelection desire = UserPrefs.getDesireSelection(this);
         Typeface bold = AppFonts.montserratBold(this);
         TextView title = findViewById(R.id.offers_title);
         title.setTypeface(bold);
-        List<BudgetCategory> budget = UserPrefs.getBudgetCategories(this);
-        if (budget.isEmpty()) {
-            budget = DishStyle.categories(this);
-        }
-        for (BudgetCategory category : budget) {
-            if (DishStyle.inFrames(category, desire.frames)) {
-                frames.add(category);
+        if (randomFeed) {
+            title.setText(R.string.recommendations);
+            findViewById(R.id.selected_categories_scroll).setVisibility(View.GONE);
+        } else {
+            List<BudgetCategory> budget = UserPrefs.getBudgetCategories(this);
+            if (budget.isEmpty()) {
+                budget = DishStyle.categories(this);
             }
-        }
-        for (BudgetCategory frame : desire.frames) {
-            if (!DishStyle.inFrames(frame, frames)) {
-                frames.add(frame);
+            for (BudgetCategory category : budget) {
+                if (DishStyle.inFrames(category, desire.frames)) {
+                    frames.add(category);
+                }
             }
+            for (BudgetCategory frame : desire.frames) {
+                if (!DishStyle.inFrames(frame, frames)) {
+                    frames.add(frame);
+                }
+            }
+            enabled = new boolean[frames.size()];
+            for (int i = 0; i < enabled.length; i++) {
+                enabled[i] = true;
+            }
+            showFilters(bold);
         }
-        enabled = new boolean[frames.size()];
-        for (int i = 0; i < enabled.length; i++) {
-            enabled[i] = true;
-        }
-        showFilters(bold);
         source = new ArrayList<>();
 
         RecyclerView list = findViewById(R.id.offers_list);
@@ -106,7 +113,10 @@ public class OffersActivity extends AppCompatActivity {
         );
         list.setLayoutManager(manager);
         list.setAdapter(adapter);
-        if (reuseMemory()) {
+        if (randomFeed) {
+            adapter.waitForAnswer();
+            loadRandomOffers();
+        } else if (reuseMemory()) {
             showMemory();
         } else {
             adapter.waitForAnswer();
@@ -173,6 +183,44 @@ public class OffersActivity extends AppCompatActivity {
         loading = false;
         source = new ArrayList<>(memoryOffers);
         adapter.show(arranged());
+    }
+
+    private void loadRandomOffers() {
+        double[] coordinates = UserPrefs.getCoordinates(this);
+        if (coordinates == null) {
+            loading = false;
+            adapter.show(arranged());
+            showWarning(R.string.need_coordinates);
+            return;
+        }
+        new Thread(() -> {
+            List<Offer> random = new ArrayList<>();
+            List<String> warnings = new ArrayList<>();
+            try {
+                AgentClient.FeedAnswer answer = AgentClient.discover(coordinates[0], coordinates[1]);
+                random = answer.offers;
+                warnings = answer.warnings;
+            } catch (Exception ignored) {
+                warnings.add("backend");
+            }
+            if (random.isEmpty() && warnings.isEmpty()) {
+                warnings.add("no_menu");
+            }
+            List<Offer> ready = random;
+            List<String> notices = warnings;
+            runOnUiThread(() -> {
+                if (isFinishing()) {
+                    return;
+                }
+                loading = false;
+                source = new ArrayList<>(ready);
+                adapter.show(arranged());
+                int message = feedWarning(notices);
+                if (message != 0) {
+                    showWarning(message);
+                }
+            });
+        }).start();
     }
 
     private void loadRankedOffers() {
@@ -731,7 +779,7 @@ public class OffersActivity extends AppCompatActivity {
             offerHolder.name.setText(offer.name);
             offerHolder.name.setTypeface(bold);
             String travel = offer.travelTime == null || offer.travelTime.isEmpty()
-                    ? (offer.distanceMeters == null ? "" : offer.distanceMeters + " м")
+                    ? Offer.walkTime(offer.distanceMeters)
                     : offer.travelTime;
             offerHolder.name.setOnClickListener(v -> RestaurantActivity.open(
                     v.getContext(),
