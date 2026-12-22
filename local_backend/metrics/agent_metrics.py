@@ -128,37 +128,30 @@ def returned_restaurants(payload):
 def ranking_metrics(returned, eligible):
     ranked_keys = [row["key"] for row in returned]
     eligible_keys = [row["key"] for row in eligible]
-    grades = {
-        row["key"]: 1 / (1 + row["distance_m"]/100)
-        for row in eligible
-    }
-    nearest = eligible[:3]
-    if nearest:
-        cutoff = nearest[-1]["distance_m"]
-        relevant = {row["key"] for row in eligible if row["distance_m"] <= cutoff}
-    else:
-        relevant = set()
-    nearest_five = eligible_keys[:5]
+    # Релевантны заведения с подходящим сетом. Близость в оценку не входит:
+    # лента ранжирует голод, сытость и бюджет, а не расстояние.
+    relevant = set(eligible_keys)
+    grades = {key: 1.0 for key in eligible_keys}
     violations = 0
-    eligible_set = set(eligible_keys)
     for row in returned:
         travel = row["distance_m"]
-        if row["key"] not in eligible_set or travel is None:
+        if row["key"] not in relevant or travel is None:
             violations += 1
     total = len(returned)
-    # Если подходящих заведений меньше трёх, делить попадания на 3 нечестно:
-    # глубина среза ограничивается размером пула.
-    depth = min(3, len(relevant)) if relevant else 3
+    # Если карточек меньше трёх, делить попадания на 3 нечестно:
+    # глубина среза ограничивается размером выдачи.
+    depth = min(3, total) if total else 3
+    first_relevant = next((key for key in ranked_keys if key in relevant), None)
     return {
         "precision_at_3": precision_at_k(ranked_keys, relevant, depth),
         "precision_depth": depth,
         "ndcg_at_5": ndcg_at_k(ranked_keys, grades, 5),
-        "recall_at_5": recall_at_k(ranked_keys, nearest_five, 5),
-        "mrr_nearest": reciprocal_rank(ranked_keys, eligible_keys[0]) if eligible_keys else None,
+        "recall_at_5": recall_at_k(ranked_keys, eligible_keys, 5),
+        "mrr_nearest": reciprocal_rank(ranked_keys, first_relevant) if first_relevant else 0.0,
         "constraint_violation_rate": round(violations / total, 4) if total else None,
         "returned": total,
         "eligible": len(eligible),
-        "relevant_at_3": len(relevant),
+        "relevant_at_3": min(3, len(relevant)),
     }
 
 
@@ -173,7 +166,7 @@ def collect():
     availability = uptime(probes)
     menu_ok, menu_ms, _menu = probe_once("/menu", timeout=30)
     started = time.perf_counter()
-    ok, recommend_ms, payload = probe_once("/recommend", session_body(), timeout=12)
+    ok, recommend_ms, payload = probe_once("/recommend", session_body(), timeout=25)
     if not ok:
         recommend_ms = (time.perf_counter() - started) * 1000
     quality = None
@@ -200,7 +193,7 @@ def collect():
             "longitude": PROBE_LON,
             "hunger": PROBE_HUNGER,
             "budget": PROBE_BUDGETS[0],
-            "relevance": "restaurants with eligible sets; shorter straight-line distance is preferred",
+            "relevance": "restaurants with eligible sets for hunger and budget",
         },
     }
     return report

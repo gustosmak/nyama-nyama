@@ -114,7 +114,7 @@ class Pipeline:
 
             graph.add_node(name, invoke)
 
-        node("location", self.locate, 4.0, lambda s: {"nearby": []})
+        node("location", self.locate, 6.5, lambda s: {"nearby": []})
         node("preference", self.profile, 8.5, lambda s: {"profile": s["request"]})
         node("menu", self.menu, 1.25, lambda s: {"matches": {}, "menus": {}})
         node("set", self.sets, 2.2, lambda s: {"sets": {}})

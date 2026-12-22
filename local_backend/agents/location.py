@@ -53,6 +53,16 @@ async def find_restaurants(client, latitude, longitude, radius_m=2000, limit=10)
             for query in QUERIES
         )
     )
+    if any(page is None for page in pages):
+        retried = await asyncio.gather(
+            *(
+                search(client, query, latitude, longitude, radius_m, limit, key)
+                if page is None
+                else asyncio.sleep(0, result=page)
+                for query, page in zip(QUERIES, pages)
+            )
+        )
+        pages = retried
     failed = sum(page is None for page in pages)
     result = []
     seen = set()
